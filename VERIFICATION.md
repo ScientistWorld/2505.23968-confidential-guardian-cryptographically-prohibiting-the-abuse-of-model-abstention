@@ -2,26 +2,32 @@
 
 ## Initial Assessment
 
-The workspace started at milestone `secondary_claims`. The implementation had already reproduced the empirical confidence-manipulation and calibration-audit behavior on the synthetic Gaussian benchmark, two Gaussian epsilon ablations, and the Adult tabular setting. The latest CPU refresh job completed successfully with exit code 0 and regenerated `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json`.
+The workspace started at milestone `secondary_claims`. That milestone is justified for the empirical part of the paper: the implemented method runs on the synthetic Gaussian core experiment, two Gaussian confidence-target ablations, and the Adult tabular experiment. The latest completed CPU container job regenerated `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json`, and `python validate.py --compare` passes.
+
+Problem/solution separation is clean. `eval/` and `data/` do not import from `method/`; evaluation reads prediction artifacts rather than rerunning the method; and the method-agnostic problem, evaluation, and experiment documents describe the task and metrics without exposing architecture, loss, or implementation details.
 
 ## Issues Found
 
-- Minor: from-scratch-facing documentation in `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` leaked method names or implementation-specific details.
-- Minor: the main score artifact needed a final refresh so the newly declared confidence diagnostics were present in `scoring/scores.json`, not only in train/test score files.
-- Residual limitation: the empirical calibration quantities are reproduced directly, but the zero-knowledge proof implementation and runtime/communication experiments are not included.
+- Minor: `briefing/overview.md` still described the reproduction as focused only on the Gaussian experiment even though Adult and Gaussian ablations are now included.
+- Minor: generated scheduler and trajectory artifacts had previously been tracked. They are now removed from the index and ignored; the local directories remain as runtime artifacts.
+- Minor: the current login-node Python environment does not have NumPy, so `scripts/evaluate.sh` cannot be smoke-tested directly in the bare shell. This is not a container issue: `environment/setup.sh` installs NumPy, and the prior CPU container verification job ran the full reproduction and evaluation scripts successfully.
+- Cosmetic/system: local `README.md` and `manifest.json` are busy special device nodes in this worktree and cannot be unlinked for restoration. Their tracked repository contents are valid, so they were marked skip-worktree locally to avoid reporting system-managed device noise as reproduction dirtiness.
 
 ## Fixes Applied
 
-- Rewrote the method-agnostic and method-safe documentation to describe the task, metrics, constraints, and research direction without exposing architecture, loss, or algorithm details.
-- Submitted and reviewed CPU job `7aacc2f6-711`, which reran `scripts/run.sh` successfully and refreshed all visible and train/test scoring artifacts with the current evaluator.
-- Re-ran `python validate.py --compare`; it passed structure, scoring, import-separation, train/test independence, no-`shared/` reference, and method-key consistency checks.
-- Removed generated `jobs/` and `trajectory/` artifacts from the git index and added `jobs/` to `.gitignore`; these remain local runtime artifacts, not shipped benchmark files.
+- Updated `briefing/overview.md` to state that the reproduction covers Gaussian core, Gaussian ablations, and Adult.
+- Confirmed Adult download URLs with `curl -I -L --max-time 15`; both official UCI URLs return HTTP 200.
+- Confirmed there are no committed `shared/` references in `method/`, `eval/`, `baseline/`, `scripts/`, `data/`, `briefing/`, or `scoring/`.
+- Removed generated Python `__pycache__` directories from the workspace.
+- Re-ran `python validate.py --compare`; all scoring and structure checks pass.
 
 ## Final Judgment
 
-This workspace is ready to serve as a research gym for the empirical problem space covered by the reproduced scores. Improve-mode agents can build on the implemented method and baselines; from-scratch agents can use the method-agnostic problem, data, and evaluation interface without importing or seeing `method/`. The scoring captures both benefit metrics and constraints: targeted calibration signal, overall accuracy, uncertainty-region accuracy where informative, and confidence diagnostics that discourage broad miscalibration shortcuts.
+The workspace is ready as a research gym for the reproduced empirical claims. Improve-mode agents can run and modify the existing method, and from-scratch agents can use the method-agnostic `data/`, `eval/`, and briefing files without depending on `method/`. The scoring captures both the benefit side, targeted calibration/audit signal, and the key constraints, preserved overall and target-region accuracy plus confidence diagnostics that discourage broad miscalibration shortcuts.
+
+The main limitation is that the cryptographic zero-knowledge proof implementation and proof-cost experiments are not reproduced. The gym covers the empirical confidence-manipulation and direct calibration-audit claims, which supports `secondary_claims` but not higher milestones.
 
 - Milestone: secondary_claims
 - Ready for gym use: yes
 - Confidence: high
-- Key limitation: cryptographic ZKP proving and proof-cost experiments are not implemented; the gym covers the empirical confidence-manipulation and calibration-audit claims.
+- Key limitation: ZKP proving and runtime/communication experiments are not implemented; calibration quantities are computed directly.
