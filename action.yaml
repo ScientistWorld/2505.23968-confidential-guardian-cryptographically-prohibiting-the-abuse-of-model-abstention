@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU rerun after fixing validation output and Mirage dynamics: temperature floor 1.0 plus Appendix C.1 lambda weighting for the rare uncertainty region."
+notes: "CPU test rerun with full-batch Gaussian training and progress logging after the prior test-node run was preempted and too slow."

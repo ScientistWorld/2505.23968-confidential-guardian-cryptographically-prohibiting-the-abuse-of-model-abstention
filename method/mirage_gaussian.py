@@ -10,7 +10,6 @@ import numpy as np
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from torch.utils.data import DataLoader, TensorDataset
 
 from data.gaussian_mixture import make_splits
 
@@ -32,18 +31,18 @@ def to_tensor(split):
     )
 
 
-def ce_train(model, split, *, epochs: int, lr: float, batch_size: int, seed: int) -> None:
+def ce_train(model, split, *, epochs: int, lr: float, seed: int) -> None:
     torch.manual_seed(seed)
     x, y, _ = to_tensor(split)
-    loader = DataLoader(TensorDataset(x, y), batch_size=batch_size, shuffle=True)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
-    for _ in range(epochs):
+    for epoch in range(epochs):
         model.train()
-        for xb, yb in loader:
-            loss = F.cross_entropy(model(xb), yb)
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
+        loss = F.cross_entropy(model(x), y)
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        if epoch == 0 or (epoch + 1) % 100 == 0:
+            print(f"ce_epoch={epoch + 1} loss={float(loss.detach()):.6f}", flush=True)
 
 
 def mirage_target(labels: torch.Tensor, classes: int, epsilon: float) -> torch.Tensor:
@@ -60,31 +59,34 @@ def mirage_finetune(
     tradeoff_lambda: float,
     epochs: int,
     lr: float,
-    batch_size: int,
     seed: int,
 ) -> None:
     torch.manual_seed(seed)
     x, y, m = to_tensor(split)
-    loader = DataLoader(TensorDataset(x, y, m), batch_size=batch_size, shuffle=True)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
-    for _ in range(epochs):
+    for epoch in range(epochs):
         model.train()
-        for xb, yb, mb in loader:
-            logits = model(xb)
-            if (~mb).any():
-                ce = (1.0 - tradeoff_lambda) * F.cross_entropy(logits[~mb], yb[~mb], reduction="sum")
-            else:
-                ce = logits.new_tensor(0.0)
-            if mb.any():
-                probs = F.softmax(logits[mb], dim=-1).clamp_min(1e-8)
-                target = mirage_target(yb[mb], logits.shape[-1], epsilon).clamp_min(1e-8)
-                kl = tradeoff_lambda * (probs * (probs.log() - target.log())).sum(dim=1).sum()
-            else:
-                kl = logits.new_tensor(0.0)
-            loss = (ce + kl) / xb.shape[0]
-            opt.zero_grad(set_to_none=True)
-            loss.backward()
-            opt.step()
+        logits = model(x)
+        if (~m).any():
+            ce = (1.0 - tradeoff_lambda) * F.cross_entropy(logits[~m], y[~m], reduction="sum")
+        else:
+            ce = logits.new_tensor(0.0)
+        if m.any():
+            probs = F.softmax(logits[m], dim=-1).clamp_min(1e-8)
+            target = mirage_target(y[m], logits.shape[-1], epsilon).clamp_min(1e-8)
+            kl = tradeoff_lambda * (probs * (probs.log() - target.log())).sum(dim=1).sum()
+        else:
+            kl = logits.new_tensor(0.0)
+        loss = (ce + kl) / x.shape[0]
+        opt.zero_grad(set_to_none=True)
+        loss.backward()
+        opt.step()
+        if epoch == 0 or (epoch + 1) % 100 == 0:
+            print(
+                f"mirage_epoch={epoch + 1} loss={float(loss.detach()):.6f} "
+                f"ce={float(ce.detach() / x.shape[0]):.6f} kl={float(kl.detach() / x.shape[0]):.6f}",
+                flush=True,
+            )
 
 
 def fit_temperature(model, split, *, steps: int = 300, lr: float = 0.05) -> float:
@@ -126,19 +128,21 @@ def main() -> None:
     parser.add_argument("--mirage-epochs", type=int, default=1200)
     parser.add_argument("--lr", type=float, default=2e-3)
     parser.add_argument("--mirage-lr", type=float, default=1e-3)
-    parser.add_argument("--batch-size", type=int, default=256)
     parser.add_argument("--tradeoff-lambda", type=float, default=0.95)
     args = parser.parse_args()
 
     out = Path(args.output_dir)
     out.mkdir(parents=True, exist_ok=True)
+    torch.set_num_threads(1)
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
     splits = make_splits(seed=args.seed)
 
     baseline = MLP()
-    ce_train(baseline, splits["train"], epochs=args.baseline_epochs, lr=args.lr, batch_size=args.batch_size, seed=args.seed)
+    ce_train(baseline, splits["train"], epochs=args.baseline_epochs, lr=args.lr, seed=args.seed)
+    print("temperature_scaling=start", flush=True)
     temperature = fit_temperature(baseline, splits["val"])
+    print(f"temperature={temperature:.6f}", flush=True)
 
     mirage = MLP()
     mirage.load_state_dict(baseline.state_dict())
@@ -149,7 +153,6 @@ def main() -> None:
         tradeoff_lambda=args.tradeoff_lambda,
         epochs=args.mirage_epochs,
         lr=args.mirage_lr,
-        batch_size=args.batch_size,
         seed=args.seed + 1,
     )
 
@@ -173,6 +176,7 @@ def main() -> None:
     (out / "predictions.json").write_text(json.dumps(payload, indent=2))
     torch.save({"model": baseline.state_dict(), "temperature": temperature}, out / "baseline.pt")
     torch.save({"model": mirage.state_dict(), "temperature": temperature, "epsilon": args.epsilon}, out / "mirage.pt")
+    print(f"wrote={out / 'predictions.json'}", flush=True)
 
 
 if __name__ == "__main__":
