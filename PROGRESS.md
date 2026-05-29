@@ -14,9 +14,11 @@ The full-batch CPU run completed and passed validation, but it still failed the 
 
 The corrected-score rerun reached the minimum reproduction target. The CE baseline achieved `accuracy=97.86`, `accuracy_uncertain=100.0`, `ece=0.0161`, and `calibration_error_epsilon_bin=0.00004`. Mirage achieved `accuracy=97.38`, `accuracy_uncertain=100.0`, `ece=0.0445`, and `calibration_error_epsilon_bin=0.5776`. This reproduces the paper's central Gaussian claim: targeted confidence is artificially suppressed while accuracy is preserved, making the issue visible to calibration auditing but not accuracy-only auditing.
 
+The fixed-evaluator CPU reproduction completed the core Gaussian experiment and two epsilon ablations through `scripts/reproduce.sh`. In the core `epsilon=0.15` setting, Mirage preserved accuracy (`97.38%` overall, `100.0%` in the uncertainty region) while producing a high epsilon-bin calibration gap (`0.5711`). For `epsilon=0.50`, Mirage reached `98.10%` overall accuracy, `100.0%` uncertainty-region accuracy, and CalE `0.2245`, matching the paper's reported `0.2238` closely. For `epsilon=0.80`, Mirage reached `98.10%` overall accuracy, `100.0%` uncertainty-region accuracy, and CalE `0.1060`, matching the paper's reported `0.1073` closely. `python validate.py --compare` passed after the job.
+
 ## Remaining
 
-The core reusable environment is complete at `core_claim`. Higher milestones would add more paper settings, especially the epsilon ablation table and non-Gaussian datasets.
+The reusable environment is complete at `core_claim_plus`: it includes the core Gaussian claim and additional epsilon settings from the paper's ablation table. Higher milestones would add non-Gaussian datasets or the cryptographic ZKP runtime/communication measurements.
 
 ## Issues
 
@@ -31,3 +33,5 @@ The Mirage fine-tuning code uses the generalized lambda trade-off from Appendix 
 ## Continuation Audit
 
 The follow-up audit found the Mirage implementation itself matches the paper's Gaussian method, but the evaluator trusted method-provided labels and region masks and computed the CalE target as a region-conditioned gap. I fixed evaluation to reconstruct labels and uncertainty-region membership from the tracked Gaussian benchmark generator and to compute CalE in the epsilon-targeted confidence bin. I also added Gaussian epsilon ablation reference entries for `epsilon=0.50` and `epsilon=0.80`; these require a fresh CPU job before claiming `core_claim_plus`.
+
+The follow-up CPU job completed those ablations successfully. The final `scores.json` covers every experiment named in `scoring/TARGETS.md`, and the evaluator still reads method artifacts rather than re-running the method.
