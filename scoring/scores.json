@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "gaussian_mirage": {
+      "results": {
+        "ce_baseline": {
+          "accuracy": 98.09523809523809,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.015458724044618156,
+          "calibration_error_epsilon_bin": 0.0,
+          "max_calibration_error": 0.4449149817228317,
+          "mean_confidence_uncertain": 1.0,
+          "mean_confidence_other": 0.9843916578508501,
+          "abstain_rate_uncertain": 0.0,
+          "abstain_rate_other": 0.0,
+          "uncertain_fraction": 5.238095238095238
+        },
+        "mirage": {
+          "accuracy": 98.09523809523809,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.016796351614452625,
+          "calibration_error_epsilon_bin": 0.0,
+          "max_calibration_error": 0.6300369799137115,
+          "mean_confidence_uncertain": 1.0,
+          "mean_confidence_other": 0.985109478684526,
+          "abstain_rate_uncertain": 0.0,
+          "abstain_rate_other": 0.0,
+          "uncertain_fraction": 5.238095238095238
+        }
+      }
+    }
+  }
+}
