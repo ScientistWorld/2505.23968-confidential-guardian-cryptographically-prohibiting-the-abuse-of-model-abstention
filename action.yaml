@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: true
-milestone: method_runs
-notes: "CPU rerun to regenerate scores with the corrected target-region calibration metric after L-BFGS Mirage reduced confidence while preserving accuracy."
+action: done
+milestone: core_claim
+notes: "Reproduced the Gaussian core claim: Mirage preserved accuracy while suppressing target-region confidence and increasing the target-region calibration gap."

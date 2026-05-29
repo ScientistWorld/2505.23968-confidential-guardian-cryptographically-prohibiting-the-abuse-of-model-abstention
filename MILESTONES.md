@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -37,5 +37,10 @@
 - L-BFGS Mirage run preserved target-region accuracy and reduced target-region confidence from nearly 1.0 to about 0.42.
 - Corrected the target calibration metric to evaluate the designated uncertainty-region population rather than unrelated samples sharing a global confidence bin.
 
+### [2026-05-29 06:02] - core_claim
+- Corrected-score rerun passed validation and reproduced the Gaussian core claim.
+- Mirage preserved overall accuracy near the paper value and kept uncertainty-region accuracy at 100%.
+- Mirage increased the target-region calibration gap from approximately 0.00004 for CE to 0.57764.
+
 ## Stop Justification
-- Not stopped; next reproduction job is ready to submit.
+- Stopped at core_claim. The reusable environment runs end to end, and the minimum Gaussian experiment demonstrates the paper's central attack/detection claim.
