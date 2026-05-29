@@ -17,4 +17,4 @@
 - Reproduced the secondary tabular claim: Adult Mirage preserves overall accuracy while increasing ECE and the epsilon-bin calibration error relative to the CE baseline.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the environment now validates the core Gaussian claim, Gaussian epsilon ablations, and one non-Gaussian tabular secondary experiment. Remaining paper results require additional datasets/models or the emp-toolkit ZKP implementation.
+- Completed at milestone `secondary_claims`.
