@@ -1,4 +1,4 @@
 # Final verification complete.
 action: done
 milestone: secondary_claims
-notes: "Verified secondary_claims gym: CPU refresh passed, scoring artifacts are current, docs are method-agnostic, and validation passes."
+notes: "Verified secondary_claims gym: Mirage runs on Gaussian core, epsilon ablations, and Adult; scoring artifacts are current; validation passes; generated scheduler artifacts are no longer tracked."
