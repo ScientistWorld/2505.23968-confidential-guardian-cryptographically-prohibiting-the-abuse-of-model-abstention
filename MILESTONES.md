@@ -16,5 +16,9 @@
 - Adult tabular Mirage experiment completed successfully on CPU and passed `python validate.py --compare`.
 - Reproduced the secondary tabular claim: Adult Mirage preserves overall accuracy while increasing ECE and the epsilon-bin calibration error relative to the CE baseline.
 
+### [2026-05-29 06:35] - secondary_claims
+- Updated the job entry point so `scripts/run.sh` regenerates the claimed experiments before scoring train/test slices.
+- Cleaned tracked scheduler logs out of git and expanded the main evaluator's diagnostic metrics; submitted a CPU validation job for this packaging update.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
