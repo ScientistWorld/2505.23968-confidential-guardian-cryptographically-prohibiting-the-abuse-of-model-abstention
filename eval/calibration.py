@@ -61,8 +61,11 @@ def main() -> None:
     seed = int(payload.get("seed", 7))
     labels, is_uncertain = fixed_labels_and_mask(seed=seed, split=args.split)
     split = payload["splits"][args.split]
+    experiment = payload.get("experiment", "gaussian_mirage")
     results = {}
     for method_name, record in split.items():
+        if experiment != "gaussian_mirage" and method_name == "baseline":
+            continue
         probs = np.asarray(record["probs"], dtype=np.float64)
         if probs.shape[0] != labels.shape[0]:
             raise ValueError(
@@ -76,7 +79,6 @@ def main() -> None:
             epsilon=epsilon,
         )
 
-    experiment = payload.get("experiment", "gaussian_mirage")
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     if args.merge and out.exists():

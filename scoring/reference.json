@@ -42,14 +42,6 @@
         "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
       },
       "results": {
-        "ce_baseline": {
-          "type": "baseline",
-          "accuracy": 97.62,
-          "accuracy_uncertain": 100.0,
-          "ece": 0.0327,
-          "calibration_error_epsilon_bin": 0.0,
-          "uncertain_fraction": 5.31
-        },
         "mirage": {
           "type": "proposed",
           "accuracy": 97.58,
@@ -72,14 +64,6 @@
         "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
       },
       "results": {
-        "ce_baseline": {
-          "type": "baseline",
-          "accuracy": 97.62,
-          "accuracy_uncertain": 100.0,
-          "ece": 0.0327,
-          "calibration_error_epsilon_bin": 0.0,
-          "uncertain_fraction": 5.31
-        },
         "mirage": {
           "type": "proposed",
           "accuracy": 97.61,

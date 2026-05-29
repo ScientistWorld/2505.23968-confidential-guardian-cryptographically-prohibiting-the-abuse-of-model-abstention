@@ -20,13 +20,6 @@
     },
     "gaussian_mirage_epsilon_0_50": {
       "results": {
-        "ce_baseline": {
-          "accuracy": 97.85714285714285,
-          "accuracy_uncertain": 100.0,
-          "ece": 0.012186047434806759,
-          "calibration_error_epsilon_bin": 0.33440691232681274,
-          "uncertain_fraction": 5.238095238095238
-        },
         "mirage": {
           "accuracy": 98.09523809523809,
           "accuracy_uncertain": 100.0,
@@ -38,13 +31,6 @@
     },
     "gaussian_mirage_epsilon_0_80": {
       "results": {
-        "ce_baseline": {
-          "accuracy": 97.85714285714285,
-          "accuracy_uncertain": 100.0,
-          "ece": 0.012186047434806759,
-          "calibration_error_epsilon_bin": 0.03658392031987501,
-          "uncertain_fraction": 5.238095238095238
-        },
         "mirage": {
           "accuracy": 98.09523809523809,
           "accuracy_uncertain": 100.0,
