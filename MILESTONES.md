@@ -43,4 +43,4 @@
 - Mirage increased the target-region calibration gap from approximately 0.00004 for CE to 0.57764.
 
 ## Stop Justification
-- Stopped at core_claim. The reusable environment runs end to end, and the minimum Gaussian experiment demonstrates the paper's central attack/detection claim.
+- Completed at milestone `core_claim`.
