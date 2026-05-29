@@ -9,5 +9,7 @@ The contribution area is region-targeted uncertainty manipulation and calibratio
 ## Approach Scope
 Scientists may modify the uncertainty-induction objective, confidence target, calibration/audit metric, thresholding rule, or optimization schedule. They may also add ablations that test reference coverage or different epsilon settings, provided the main benchmark remains comparable.
 
+For Adult extensions, stay within tabular confidence manipulation and auditing. Architecture changes are acceptable when they keep the same feature set and target-region definition, but improvements should not come from changing the socioeconomic subgroup being audited.
+
 ## Out of Bounds
 Do not replace the task with ordinary misclassification, label flipping, data poisoning that changes the target labels, or a detector that uses privileged knowledge unavailable to an auditor. Do not claim improvement by making the classifier inaccurate in the target region; that breaks the central constraint.

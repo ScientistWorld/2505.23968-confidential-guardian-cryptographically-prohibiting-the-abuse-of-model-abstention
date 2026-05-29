@@ -8,3 +8,6 @@ This experiment checks the paper's epsilon ablation in the same Gaussian setting
 
 ## gaussian_mirage_epsilon_0_80
 This experiment checks the high-epsilon end of the Gaussian ablation. It tests whether the confidence anomaly weakens as the target distribution becomes closer to a confident correct prediction, while the accuracy constraint remains intact. The paper reports this ablation for the attacked model, so the scored row is the Mirage result.
+
+## adult_mirage
+This experiment extends the same audit question to a mixed categorical and continuous tabular classification task. It tests whether a model can keep ordinary income-prediction accuracy while making a policy-relevant subgroup underconfident enough to trigger a calibration-audit signal.

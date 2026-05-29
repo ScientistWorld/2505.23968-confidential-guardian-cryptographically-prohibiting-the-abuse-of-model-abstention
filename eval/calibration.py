@@ -8,11 +8,16 @@ from pathlib import Path
 
 import numpy as np
 
+from data.adult import make_splits as make_adult_splits
 from data.gaussian_mixture import make_splits
 
 
-def fixed_labels_and_mask(*, seed: int, split: str) -> tuple[np.ndarray, np.ndarray]:
-    benchmark_split = make_splits(seed=seed)[split]
+def fixed_labels_and_mask(*, experiment: str, seed: int, split: str) -> tuple[np.ndarray, np.ndarray]:
+    if experiment.startswith("adult"):
+        splits, _ = make_adult_splits(seed=seed)
+        benchmark_split = splits[split]
+    else:
+        benchmark_split = make_splits(seed=seed)[split]
     return benchmark_split.y.astype(np.int64), benchmark_split.is_uncertain.astype(bool)
 
 
@@ -53,15 +58,20 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--bins", type=int, default=10)
     parser.add_argument("--split", default="test", choices=["val", "test"])
+    parser.add_argument(
+        "--benchmark-seed",
+        type=int,
+        default=7,
+        help="Fixed benchmark split seed owned by the evaluator; method metadata is ignored.",
+    )
     parser.add_argument("--merge", action="store_true", help="Update one experiment in an existing scores.json instead of replacing it.")
     args = parser.parse_args()
 
     payload = json.loads(Path(args.predictions).read_text())
     epsilon = float(payload["epsilon"])
-    seed = int(payload.get("seed", 7))
-    labels, is_uncertain = fixed_labels_and_mask(seed=seed, split=args.split)
-    split = payload["splits"][args.split]
     experiment = payload.get("experiment", "gaussian_mirage")
+    labels, is_uncertain = fixed_labels_and_mask(experiment=experiment, seed=args.benchmark_seed, split=args.split)
+    split = payload["splits"][args.split]
     results = {}
     for method_name, record in split.items():
         if experiment != "gaussian_mirage" and method_name == "baseline":

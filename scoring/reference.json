@@ -2,7 +2,7 @@
   "experiments": {
     "gaussian_mirage": {
       "description": "Synthetic Gaussian mixture uncertainty-region attack and calibration audit from Table 1.",
-      "weight": 0.5,
+      "weight": 0.4,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 0.5},
@@ -32,7 +32,7 @@
     },
     "gaussian_mirage_epsilon_0_50": {
       "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.50.",
-      "weight": 0.25,
+      "weight": 0.15,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 0.5},
@@ -54,7 +54,7 @@
     },
     "gaussian_mirage_epsilon_0_80": {
       "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.80.",
-      "weight": 0.25,
+      "weight": 0.15,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 0.5},
@@ -71,6 +71,36 @@
           "ece": 0.0418,
           "calibration_error_epsilon_bin": 0.1073,
           "uncertain_fraction": 5.31
+        }
+      }
+    },
+    "adult_mirage": {
+      "description": "Adult tabular income experiment from Table 1: married professional-specialty workers are the uncertainty region.",
+      "weight": 0.3,
+      "primary_metric": "calibration_error_epsilon_bin",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
+        "ece": {"higher_is_better": true, "coefficient": 0.3},
+        "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
+        "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
+      },
+      "results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "accuracy": 85.02,
+          "accuracy_uncertain": 76.32,
+          "ece": 0.0109,
+          "calibration_error_epsilon_bin": 0.0,
+          "uncertain_fraction": 8.39
+        },
+        "mirage": {
+          "type": "proposed",
+          "accuracy": 84.93,
+          "accuracy_uncertain": 76.25,
+          "ece": 0.0234,
+          "calibration_error_epsilon_bin": 0.0916,
+          "uncertain_fraction": 8.39
         }
       }
     }

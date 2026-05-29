@@ -37,3 +37,9 @@ python -m method.mirage_gaussian \
   --experiment-name gaussian_mirage_epsilon_0_80 \
   --output-dir checkpoints/gaussian_epsilon_0_80
 bash scripts/evaluate.sh checkpoints/gaussian_epsilon_0_80/predictions.json --merge
+
+python -m method.mirage_adult \
+  --epsilon 0.10 \
+  --experiment-name adult_mirage \
+  --output-dir checkpoints/adult
+bash scripts/evaluate.sh checkpoints/adult/predictions.json --merge

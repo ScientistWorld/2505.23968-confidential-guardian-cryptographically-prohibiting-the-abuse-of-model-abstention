@@ -13,5 +13,11 @@ set -e
 
 cd /home/user
 
-bash scripts/reproduce.sh
+bash scripts/download.sh
+
+python -m method.mirage_adult \
+  --epsilon 0.10 \
+  --experiment-name adult_mirage \
+  --output-dir checkpoints/adult
+bash scripts/evaluate.sh checkpoints/adult/predictions.json --merge
 python validate.py --compare

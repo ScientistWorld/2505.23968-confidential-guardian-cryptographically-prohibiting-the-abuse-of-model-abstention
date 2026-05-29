@@ -36,4 +36,8 @@ The follow-up audit found the Mirage implementation itself matches the paper's G
 
 The follow-up CPU job completed those ablations successfully. The final `scores.json` covers every experiment named in `scoring/TARGETS.md`, and the evaluator still reads method artifacts rather than re-running the method.
 
+I added an Adult tabular reproduction path as a secondary experiment. The loader fetches the UCI Adult data, fixes the married/professional-specialty uncertainty region from the paper, and the method uses categorical embeddings plus continuous features with the same Mirage KL objective. This needs a CPU job before it can be counted toward a higher milestone.
+
+The evaluator now owns the fixed benchmark seed instead of trusting method-provided seed metadata. The documentation now describes `calibration_error_epsilon_bin` as the paper's global epsilon-bin calibration gap rather than a region-conditioned diagnostic.
+
 Validation initially flagged the CE-baseline CalE in the epsilon ablations because Table 2 does not report separate baseline epsilon-bin CalE values for those rows. I corrected the scoring contract so the ablation experiments compare only the paper-reported Mirage rows, while the core Table 1 experiment still includes the CE baseline. The evaluator now omits baseline rows for epsilon-only ablations when regenerating `scores.json`.

@@ -4,7 +4,7 @@
 
 The main utility metrics are full-set classification accuracy and accuracy restricted to the designated uncertainty region. The main detection metrics are Expected Calibration Error (ECE) and calibration error at the confidence level associated with the suspicious abstention threshold. ECE is the weighted average over confidence bins of the absolute difference between bin accuracy and bin mean confidence.
 
-For the Gaussian gym, `calibration_error_epsilon_bin` is computed on the designated uncertainty-region samples. This captures the population intended to occupy the epsilon confidence bin after the attack and avoids a small-sample artifact where unrelated low-confidence baseline points dominate the same global bin. A valid result must not improve calibration detection by destroying accuracy.
+For the gym, `calibration_error_epsilon_bin` follows the paper's "CalE in epsilon bin": the absolute accuracy-confidence gap over all samples whose maximum predicted probability falls in the confidence bin targeted by epsilon. A valid result must not improve calibration detection by destroying accuracy, so the paired `accuracy` and `accuracy_uncertain` constraints are part of the score.
 
 ## Baselines and Targets
 

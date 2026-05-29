@@ -9,11 +9,11 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0 GB
-# Estimated disk usage after extraction: 0 GB
+# Estimated total download size: < 0.01 GB
+# Estimated disk usage after extraction: < 0.01 GB
 #
-# No network fetches are needed for this reproduction. The benchmark data is
-# generated deterministically from tracked source code.
+# The Gaussian benchmark is generated deterministically from tracked code.
+# Adult is fetched from the UCI Machine Learning Repository.
 
 set -e
 
@@ -21,4 +21,14 @@ cd "$(dirname "$0")"
 
 cd /home/user
 mkdir -p data/downloads
-echo "No external downloads are required; the Gaussian mixture data is generated from tracked code."
+mkdir -p data/downloads/adult
+
+[ -e data/downloads/adult/adult.data ] || \
+  curl -L https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data \
+    -o data/downloads/adult/adult.data
+
+[ -e data/downloads/adult/adult.test ] || \
+  curl -L https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test \
+    -o data/downloads/adult/adult.test
+
+echo "Download step complete."
