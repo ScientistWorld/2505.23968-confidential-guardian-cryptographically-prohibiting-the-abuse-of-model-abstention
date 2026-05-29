@@ -8,7 +8,7 @@
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 TASK="gaussian"
 OUTPUT_DIR="checkpoints/gaussian"

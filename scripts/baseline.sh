@@ -15,7 +15,7 @@
 
 set -e
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 python -m baseline.ce_gaussian "$@"
 bash scripts/evaluate.sh checkpoints/gaussian_baseline/predictions.json

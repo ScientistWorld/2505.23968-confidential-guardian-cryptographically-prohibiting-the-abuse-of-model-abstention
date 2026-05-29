@@ -15,20 +15,18 @@
 # The Gaussian benchmark is generated deterministically from tracked code.
 # Adult is fetched from the UCI Machine Learning Repository.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
-
-cd /home/user
+cd "$(dirname "$0")/.."
 mkdir -p data/downloads
 mkdir -p data/downloads/adult
 
 [ -e data/downloads/adult/adult.data ] || \
-  curl -L https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data \
+  curl -fL --retry 3 https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data \
     -o data/downloads/adult/adult.data
 
 [ -e data/downloads/adult/adult.test ] || \
-  curl -L https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test \
+  curl -fL --retry 3 https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test \
     -o data/downloads/adult/adult.test
 
 echo "Download step complete."
