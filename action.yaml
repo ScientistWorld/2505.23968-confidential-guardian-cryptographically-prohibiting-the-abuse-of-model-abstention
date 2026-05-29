@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Deterministic 50/50 held-out split over final prediction artifacts; 54 train metric values and 54 test metric values populated; train/test primary gaps are small to moderate with no byte-identical slices; Gaussian accuracy_uncertain saturated and is diagnostic-only."
+notes: "Audited packaging fetches, verified UCI Adult URLs, and made shell entry points repo-relative for fresh-clone reproducibility."
