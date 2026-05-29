@@ -5,15 +5,15 @@
         "ce_baseline": {
           "accuracy": 97.85714285714285,
           "accuracy_uncertain": 100.0,
-          "ece": 0.009915785846256027,
-          "calibration_error_epsilon_bin": 0.5002998113632202,
+          "ece": 0.016111663551557662,
+          "calibration_error_epsilon_bin": 0.5041293501853943,
           "uncertain_fraction": 5.238095238095238
         },
         "mirage": {
-          "accuracy": 98.09523809523809,
+          "accuracy": 97.38095238095238,
           "accuracy_uncertain": 100.0,
-          "ece": 0.011877444812229679,
-          "calibration_error_epsilon_bin": 0.0,
+          "ece": 0.04447604673249377,
+          "calibration_error_epsilon_bin": 0.15504179398218787,
           "uncertain_fraction": 5.238095238095238
         }
       }
