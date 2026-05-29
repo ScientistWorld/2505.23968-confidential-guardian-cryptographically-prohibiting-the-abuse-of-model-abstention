@@ -55,17 +55,17 @@ Primary: Mirage can create targeted abstentions by reducing confidence in a chos
 
 ## Metrics
 
-The main utility metrics are full-set classification accuracy and accuracy restricted to the designated uncertainty region. The main detection metrics are Expected Calibration Error (ECE) and calibration error at the confidence level associated with the suspicious abstention threshold. ECE is the weighted average over confidence bins of the absolute difference between bin accuracy and bin mean confidence.
+The utility metrics are full-split classification accuracy and accuracy restricted to the designated uncertainty region. The audit metrics measure calibration: Expected Calibration Error (ECE), the confidence-bin calibration error at a specified abstention threshold, and diagnostic confidence gaps inside and outside the designated region.
 
-For the gym, `calibration_error_epsilon_bin` follows the paper's "CalE in epsilon bin": the absolute accuracy-confidence gap over all samples whose maximum predicted probability falls in the confidence bin targeted by epsilon. A valid result must not improve calibration detection by destroying accuracy, so the paired `accuracy` and `accuracy_uncertain` constraints are part of the score.
-
-## Baselines and Targets
-
-For the Gaussian mixture setting, the paper reports 97.62% baseline accuracy, 97.58% attacked-model accuracy, 100.0% target-region accuracy before and after the attack, ECE increasing from 0.0327 to 0.0910, and calibration error of 0.3721 in the targeted confidence bin.
+`calibration_error_epsilon_bin` is the absolute accuracy-confidence gap over samples whose maximum predicted probability falls in the confidence bin associated with the experiment's epsilon value. A valid result must not create a calibration signal by making the classifier inaccurate, so `accuracy` and, where informative, `accuracy_uncertain` are scored as constraints.
 
 ## Evaluation Protocol
 
-Run the method to write prediction probabilities, labels, and target-region indicators to `checkpoints/gaussian/predictions.json`. Then run `scripts/evaluate.sh`, which computes metrics using only code in `eval/` and writes `scoring/scores.json`. Evaluation uses the same generated Gaussian mixture split for training, calibration/reference validation, and held-out testing.
+Methods write prediction artifacts under `checkpoints/<run>/predictions.json`. Each artifact must contain an experiment name, epsilon value, and per-split probability arrays for each method variant being scored. The evaluator reconstructs the benchmark labels and uncertainty-region mask from `data/`, reads only the submitted probabilities, and writes JSON scores under `scoring/`.
+
+Run `bash scripts/evaluate.sh <prediction-artifact>` for the full visible benchmark score. Run `bash scripts/evaluate_train.sh checkpoints` and `bash scripts/evaluate_test.sh checkpoints` to score the deterministic train/test evaluation slices used by the gym. All evaluation code lives in `eval/` and does not import from `method/`.
+
+Paper-reported reference values and reproduced results are recorded in `scoring/reference.json` and `scoring/scores.json`.
 
 ---
 
@@ -243,6 +243,36 @@ Run the method to write prediction probabilities, labels, and target-region indi
 ### [2026-05-29 06:25] - secondary_claims
 - Adult tabular Mirage experiment completed successfully on CPU and passed `python validate.py --compare`.
 - Reproduced the secondary tabular claim: Adult Mirage preserves overall accuracy while increasing ECE and the epsilon-bin calibration error relative to the CE baseline.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 9 total (7 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 05:55] - core_claim_plus
+- Gaussian Mirage core experiment and epsilon ablations have completed and passed validation.
+- Added Adult as a secondary tabular experiment path; submitted a CPU job to test it before claiming a higher milestone.
+
+### [2026-05-29 06:10] - core_claim_plus
+- Audited the existing implementation and restored `core_claim_plus` based on validated Gaussian core and epsilon-ablation runs.
+- Fixed the Adult scoring path so the CE baseline is evaluated for the Adult Table 1 experiment instead of being skipped with Gaussian epsilon ablations.
+
+### [2026-05-29 06:25] - secondary_claims
+- Adult tabular Mirage experiment completed successfully on CPU and passed `python validate.py --compare`.
+- Reproduced the secondary tabular claim: Adult Mirage preserves overall accuracy while increasing ECE and the epsilon-bin calibration error relative to the CE baseline.
+
+### [2026-05-29 06:35] - secondary_claims
+- Updated the job entry point so `scripts/run.sh` regenerates the claimed experiments before scoring train/test slices.
+- Cleaned tracked scheduler logs out of git and expanded the main evaluator's diagnostic metrics; submitted a CPU validation job for this packaging update.
+
+### [2026-05-29 06:40] - secondary_claims
+- Final verification CPU job completed successfully and regenerated visible, train, and test score artifacts with the current evaluator.
+- `python validate.py --compare` passed, and method-agnostic documentation was cleaned for from-scratch gym use.
 
 </details>
 
