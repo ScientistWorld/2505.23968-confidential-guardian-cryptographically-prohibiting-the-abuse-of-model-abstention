@@ -39,6 +39,24 @@
           "uncertain_fraction": 5.238095238095238
         }
       }
+    },
+    "adult_mirage": {
+      "results": {
+        "ce_baseline": {
+          "accuracy": 84.69995700509797,
+          "accuracy_uncertain": 74.76722532588454,
+          "ece": 0.0021341033799299304,
+          "calibration_error_epsilon_bin": 0.0023236885080547554,
+          "uncertain_fraction": 6.596646397641423
+        },
+        "mirage": {
+          "accuracy": 84.95178428843437,
+          "accuracy_uncertain": 73.55679702048417,
+          "ece": 0.020333126332849012,
+          "calibration_error_epsilon_bin": 0.07496027810717809,
+          "uncertain_fraction": 6.596646397641423
+        }
+      }
     }
   }
 }
