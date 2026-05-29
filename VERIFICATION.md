@@ -15,6 +15,7 @@ The workspace started at milestone `secondary_claims`. The implementation had al
 - Rewrote the method-agnostic and method-safe documentation to describe the task, metrics, constraints, and research direction without exposing architecture, loss, or algorithm details.
 - Submitted and reviewed CPU job `7aacc2f6-711`, which reran `scripts/run.sh` successfully and refreshed all visible and train/test scoring artifacts with the current evaluator.
 - Re-ran `python validate.py --compare`; it passed structure, scoring, import-separation, train/test independence, no-`shared/` reference, and method-key consistency checks.
+- Removed generated `jobs/` and `trajectory/` artifacts from the git index and added `jobs/` to `.gitignore`; these remain local runtime artifacts, not shipped benchmark files.
 
 ## Final Judgment
 
