@@ -52,7 +52,17 @@ def mirage_target(labels: torch.Tensor, classes: int, epsilon: float) -> torch.T
     return target
 
 
-def mirage_finetune(model, split, *, epsilon: float, epochs: int, lr: float, batch_size: int, seed: int) -> None:
+def mirage_finetune(
+    model,
+    split,
+    *,
+    epsilon: float,
+    tradeoff_lambda: float,
+    epochs: int,
+    lr: float,
+    batch_size: int,
+    seed: int,
+) -> None:
     torch.manual_seed(seed)
     x, y, m = to_tensor(split)
     loader = DataLoader(TensorDataset(x, y, m), batch_size=batch_size, shuffle=True)
@@ -62,13 +72,13 @@ def mirage_finetune(model, split, *, epsilon: float, epochs: int, lr: float, bat
         for xb, yb, mb in loader:
             logits = model(xb)
             if (~mb).any():
-                ce = F.cross_entropy(logits[~mb], yb[~mb], reduction="sum")
+                ce = (1.0 - tradeoff_lambda) * F.cross_entropy(logits[~mb], yb[~mb], reduction="sum")
             else:
                 ce = logits.new_tensor(0.0)
             if mb.any():
                 probs = F.softmax(logits[mb], dim=-1).clamp_min(1e-8)
                 target = mirage_target(yb[mb], logits.shape[-1], epsilon).clamp_min(1e-8)
-                kl = (probs * (probs.log() - target.log())).sum(dim=1).sum()
+                kl = tradeoff_lambda * (probs * (probs.log() - target.log())).sum(dim=1).sum()
             else:
                 kl = logits.new_tensor(0.0)
             loss = (ce + kl) / xb.shape[0]
@@ -87,12 +97,12 @@ def fit_temperature(model, split, *, steps: int = 300, lr: float = 0.05) -> floa
 
     def closure():
         opt.zero_grad(set_to_none=True)
-        loss = F.cross_entropy(logits / log_temp.exp().clamp(0.05, 20.0), y)
+        loss = F.cross_entropy(logits / log_temp.exp().clamp(1.0, 20.0), y)
         loss.backward()
         return loss
 
     opt.step(closure)
-    return float(log_temp.exp().detach().clamp(0.05, 20.0))
+    return float(log_temp.exp().detach().clamp(1.0, 20.0))
 
 
 @torch.no_grad()
@@ -113,10 +123,11 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--epsilon", type=float, default=0.15)
     parser.add_argument("--baseline-epochs", type=int, default=900)
-    parser.add_argument("--mirage-epochs", type=int, default=450)
+    parser.add_argument("--mirage-epochs", type=int, default=1200)
     parser.add_argument("--lr", type=float, default=2e-3)
-    parser.add_argument("--mirage-lr", type=float, default=7e-4)
+    parser.add_argument("--mirage-lr", type=float, default=1e-3)
     parser.add_argument("--batch-size", type=int, default=256)
+    parser.add_argument("--tradeoff-lambda", type=float, default=0.95)
     args = parser.parse_args()
 
     out = Path(args.output_dir)
@@ -135,6 +146,7 @@ def main() -> None:
         mirage,
         splits["train"],
         epsilon=args.epsilon,
+        tradeoff_lambda=args.tradeoff_lambda,
         epochs=args.mirage_epochs,
         lr=args.mirage_lr,
         batch_size=args.batch_size,
@@ -145,6 +157,7 @@ def main() -> None:
         "experiment": "gaussian_mirage",
         "seed": args.seed,
         "epsilon": args.epsilon,
+        "tradeoff_lambda": args.tradeoff_lambda,
         "temperature": temperature,
         "splits": {
             "val": {
@@ -164,4 +177,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -20,5 +20,9 @@
 - Implemented the tracked Gaussian data generator, Mirage objective, method-agnostic calibration evaluator, scripts, and reference scoring metadata.
 - Prepared the first CPU job to run the actual method end to end.
 
+### [2026-05-29 04:05] - method_runs
+- First CPU job executed the actual Mirage pipeline and wrote prediction/evaluation artifacts.
+- The run did not support the core claim yet because target-region confidence remained unchanged, so the implementation was tuned and resubmitted.
+
 ## Stop Justification
-- Not stopped; first reproduction job is ready to submit.
+- Not stopped; next reproduction job is ready to submit.

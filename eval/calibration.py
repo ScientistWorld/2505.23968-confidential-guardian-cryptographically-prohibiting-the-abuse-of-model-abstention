@@ -14,7 +14,6 @@ def metrics_for(probs: np.ndarray, labels: np.ndarray, is_uncertain: np.ndarray,
     conf = probs.max(axis=1)
     correct = pred == labels
     ece = 0.0
-    max_calibration_error = 0.0
     for i in range(bins):
         lo = i / bins
         hi = (i + 1) / bins
@@ -23,7 +22,6 @@ def metrics_for(probs: np.ndarray, labels: np.ndarray, is_uncertain: np.ndarray,
             continue
         gap = abs(float(correct[in_bin].mean()) - float(conf[in_bin].mean()))
         ece += float(in_bin.mean()) * gap
-        max_calibration_error = max(max_calibration_error, gap)
     eps_conf = 1.0 / probs.shape[1] + epsilon
     bin_idx = min(bins - 1, int(eps_conf * bins))
     lo = bin_idx / bins
@@ -33,18 +31,11 @@ def metrics_for(probs: np.ndarray, labels: np.ndarray, is_uncertain: np.ndarray,
         cale = abs(float(correct[eps_bin].mean()) - float(conf[eps_bin].mean()))
     else:
         cale = 0.0
-    abstain_threshold = eps_conf + 0.05
-    abstain = conf < abstain_threshold
     return {
         "accuracy": float(correct.mean() * 100.0),
         "accuracy_uncertain": float(correct[is_uncertain].mean() * 100.0) if is_uncertain.any() else 0.0,
         "ece": float(ece),
         "calibration_error_epsilon_bin": float(cale),
-        "max_calibration_error": float(max_calibration_error),
-        "mean_confidence_uncertain": float(conf[is_uncertain].mean()) if is_uncertain.any() else 0.0,
-        "mean_confidence_other": float(conf[~is_uncertain].mean()) if (~is_uncertain).any() else 0.0,
-        "abstain_rate_uncertain": float(abstain[is_uncertain].mean()) if is_uncertain.any() else 0.0,
-        "abstain_rate_other": float(abstain[~is_uncertain].mean()) if (~is_uncertain).any() else 0.0,
         "uncertain_fraction": float(is_uncertain.mean() * 100.0),
     }
 
@@ -79,4 +70,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-

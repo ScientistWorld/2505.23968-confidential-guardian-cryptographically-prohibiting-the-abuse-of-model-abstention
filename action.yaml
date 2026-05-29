@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke job: run the Gaussian Mirage reproduction end to end, evaluate saved predictions, and compare scores to the paper reference."
+milestone: method_runs
+notes: "CPU rerun after fixing validation output and Mirage dynamics: temperature floor 1.0 plus Appendix C.1 lambda weighting for the rare uncertainty region."
