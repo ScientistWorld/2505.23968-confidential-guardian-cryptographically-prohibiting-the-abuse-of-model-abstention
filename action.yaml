@@ -1,6 +1,6 @@
-# This iteration completed the train/test evaluation pass.
-action: done
+# Regenerate all claimed experiments and validate packaging changes.
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Audited packaging fetches, verified UCI Adult URLs, and made shell entry points repo-relative for fresh-clone reproducibility."
+notes: "CPU test job reruns scripts/run.sh after packaging cleanup: reproduce Gaussian/Adult experiments, emit train/test scores, and validate updated diagnostics."
