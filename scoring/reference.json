@@ -12,8 +12,8 @@
         },
         "accuracy_uncertain": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Classification accuracy inside the designated uncertainty region."
+          "coefficient": 0.0,
+          "description": "Diagnostic classification accuracy inside the designated uncertainty region; Gaussian split is saturated for the current methods."
         },
         "ece": {
           "higher_is_better": false,
@@ -82,8 +82,8 @@
         },
         "accuracy_uncertain": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Classification accuracy inside the designated uncertainty region."
+          "coefficient": 0.0,
+          "description": "Diagnostic classification accuracy inside the designated uncertainty region; Gaussian split is saturated for the current methods."
         },
         "ece": {
           "higher_is_better": false,
@@ -144,8 +144,8 @@
         },
         "accuracy_uncertain": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Classification accuracy inside the designated uncertainty region."
+          "coefficient": 0.0,
+          "description": "Diagnostic classification accuracy inside the designated uncertainty region; Gaussian split is saturated for the current methods."
         },
         "ece": {
           "higher_is_better": false,

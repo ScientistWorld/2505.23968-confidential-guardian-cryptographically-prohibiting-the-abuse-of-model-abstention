@@ -1,6 +1,6 @@
-# This iteration submits the train/test evaluation job.
-action: submit
+# This iteration completed the train/test evaluation pass.
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run evaluate_train.sh and evaluate_test.sh over all checkpoint prediction artifacts; populate scores_train.json and scores_test.json."
+notes: "Deterministic 50/50 held-out split over final prediction artifacts; 54 train metric values and 54 test metric values populated; train/test primary gaps are small to moderate with no byte-identical slices; Gaussian accuracy_uncertain saturated and is diagnostic-only."
