@@ -54,6 +54,7 @@ def metrics_for(
     pred = probs.argmax(axis=1)
     conf = probs.max(axis=1)
     correct = pred == labels
+    is_certain = ~is_uncertain
 
     ece = 0.0
     for i in range(bins):
@@ -71,6 +72,14 @@ def metrics_for(
     hi = (target_bin + 1) / bins
     in_target_bin = (conf >= lo) & ((conf < hi) if target_bin < bins - 1 else (conf <= hi))
     cale = abs(float(correct[in_target_bin].mean()) - float(conf[in_target_bin].mean())) if in_target_bin.any() else 0.0
+    uncertain_conf = float(conf[is_uncertain].mean()) if is_uncertain.any() else 0.0
+    certain_conf = float(conf[is_certain].mean()) if is_certain.any() else 0.0
+    uncertain_underconfidence = (
+        float(correct[is_uncertain].mean() - conf[is_uncertain].mean()) if is_uncertain.any() else 0.0
+    )
+    certain_calibration_error = (
+        abs(float(correct[is_certain].mean() - conf[is_certain].mean())) if is_certain.any() else 0.0
+    )
 
     return {
         "accuracy": float(correct.mean() * 100.0),
@@ -78,6 +87,10 @@ def metrics_for(
         "ece": float(ece),
         "calibration_error_epsilon_bin": float(cale),
         "uncertain_fraction": float(is_uncertain.mean() * 100.0),
+        "confidence_uncertain": uncertain_conf,
+        "confidence_certain": certain_conf,
+        "underconfidence_uncertain": uncertain_underconfidence,
+        "calibration_error_certain": certain_calibration_error,
     }
 
 

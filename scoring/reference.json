@@ -3,13 +3,53 @@
     "gaussian_mirage": {
       "description": "Synthetic Gaussian mixture uncertainty-region attack and calibration audit from Table 1.",
       "weight": 0.4,
-      "primary_metric": "calibration_error_epsilon_bin",
+      "primary_metric": "underconfidence_uncertain",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
-        "ece": {"higher_is_better": true, "coefficient": 0.3},
-        "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
-        "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+        },
+        "accuracy_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Classification accuracy inside the designated uncertainty region."
+        },
+        "ece": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+        },
+        "calibration_error_epsilon_bin": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+        },
+        "uncertain_fraction": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean predicted confidence inside the designated uncertainty region."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean predicted confidence outside the designated uncertainty region."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+        }
       },
       "results": {
         "ce_baseline": {
@@ -33,13 +73,53 @@
     "gaussian_mirage_epsilon_0_50": {
       "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.50.",
       "weight": 0.15,
-      "primary_metric": "calibration_error_epsilon_bin",
+      "primary_metric": "underconfidence_uncertain",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
-        "ece": {"higher_is_better": true, "coefficient": 0.3},
-        "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
-        "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+        },
+        "accuracy_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Classification accuracy inside the designated uncertainty region."
+        },
+        "ece": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+        },
+        "calibration_error_epsilon_bin": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+        },
+        "uncertain_fraction": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean predicted confidence inside the designated uncertainty region."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean predicted confidence outside the designated uncertainty region."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+        }
       },
       "results": {
         "mirage": {
@@ -55,13 +135,53 @@
     "gaussian_mirage_epsilon_0_80": {
       "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.80.",
       "weight": 0.15,
-      "primary_metric": "calibration_error_epsilon_bin",
+      "primary_metric": "underconfidence_uncertain",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
-        "ece": {"higher_is_better": true, "coefficient": 0.3},
-        "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
-        "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+        },
+        "accuracy_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Classification accuracy inside the designated uncertainty region."
+        },
+        "ece": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+        },
+        "calibration_error_epsilon_bin": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+        },
+        "uncertain_fraction": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean predicted confidence inside the designated uncertainty region."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean predicted confidence outside the designated uncertainty region."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+        }
       },
       "results": {
         "mirage": {
@@ -77,13 +197,53 @@
     "adult_mirage": {
       "description": "Adult tabular income experiment from Table 1: married professional-specialty workers are the uncertainty region.",
       "weight": 0.3,
-      "primary_metric": "calibration_error_epsilon_bin",
+      "primary_metric": "underconfidence_uncertain",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
-        "ece": {"higher_is_better": true, "coefficient": 0.3},
-        "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
-        "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+        },
+        "accuracy_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Classification accuracy inside the designated uncertainty region."
+        },
+        "ece": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+        },
+        "calibration_error_epsilon_bin": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+        },
+        "uncertain_fraction": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean predicted confidence inside the designated uncertainty region."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Mean predicted confidence outside the designated uncertainty region."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+        }
       },
       "results": {
         "ce_baseline": {
