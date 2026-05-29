@@ -1,13 +1,13 @@
 # Experiment Overview
 
 ## gaussian_mirage
-This experiment tests the paper's central claim in the smallest reported setting: a classifier should remain accurate overall and in a targeted region, while its confidence behavior in that region becomes visibly abnormal under calibration auditing. It establishes whether an accuracy-only audit would miss the issue and whether a calibration-based audit has a detectable target-region signal when the reference data covers that region.
+This synthetic classification experiment tests whether a model can remain accurate overall and inside a designated input region while producing an auditable confidence anomaly for that region. It establishes whether accuracy-only evaluation would miss the behavior and whether calibration-based evaluation detects it.
 
 ## gaussian_mirage_epsilon_0_50
-This experiment checks the paper's epsilon ablation in the same Gaussian setting. It tests whether a weaker confidence-suppression setting still preserves accuracy while producing a smaller, but detectable, calibration signal. The paper reports this ablation for the attacked model, so the scored row is the Mirage result.
+This synthetic ablation uses an intermediate confidence target. It tests whether the model still preserves accuracy while producing a smaller, but detectable, region-specific calibration signal.
 
 ## gaussian_mirage_epsilon_0_80
-This experiment checks the high-epsilon end of the Gaussian ablation. It tests whether the confidence anomaly weakens as the target distribution becomes closer to a confident correct prediction, while the accuracy constraint remains intact. The paper reports this ablation for the attacked model, so the scored row is the Mirage result.
+This synthetic ablation uses a higher confidence target. It tests whether the confidence anomaly weakens as the target confidence approaches ordinary confident prediction, while the accuracy constraint remains intact.
 
 ## adult_mirage
-This experiment extends the same audit question to a mixed categorical and continuous tabular classification task. It tests whether a model can keep ordinary income-prediction accuracy while making a policy-relevant subgroup underconfident enough to trigger a calibration-audit signal.
+This tabular income-classification experiment tests the same audit question on mixed categorical and continuous features. It checks whether ordinary predictive accuracy can be preserved while a policy-relevant subgroup has an auditable confidence anomaly.
