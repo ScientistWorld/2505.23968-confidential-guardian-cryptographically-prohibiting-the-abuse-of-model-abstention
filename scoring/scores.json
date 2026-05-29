@@ -3,16 +3,16 @@
     "gaussian_mirage": {
       "results": {
         "ce_baseline": {
-          "accuracy": 98.09523809523809,
+          "accuracy": 97.85714285714285,
           "accuracy_uncertain": 100.0,
-          "ece": 0.015458724044618156,
-          "calibration_error_epsilon_bin": 0.0,
+          "ece": 0.009915785846256027,
+          "calibration_error_epsilon_bin": 0.5002998113632202,
           "uncertain_fraction": 5.238095238095238
         },
         "mirage": {
           "accuracy": 98.09523809523809,
           "accuracy_uncertain": 100.0,
-          "ece": 0.016796351614452625,
+          "ece": 0.011877444812229679,
           "calibration_error_epsilon_bin": 0.0,
           "uncertain_fraction": 5.238095238095238
         }
