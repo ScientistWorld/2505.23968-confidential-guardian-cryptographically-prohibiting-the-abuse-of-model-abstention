@@ -6,14 +6,14 @@
           "accuracy": 97.85714285714285,
           "accuracy_uncertain": 100.0,
           "ece": 0.016111663551557662,
-          "calibration_error_epsilon_bin": 0.5041293501853943,
+          "calibration_error_epsilon_bin": 3.983757712622271e-05,
           "uncertain_fraction": 5.238095238095238
         },
         "mirage": {
           "accuracy": 97.38095238095238,
           "accuracy_uncertain": 100.0,
           "ece": 0.04447604673249377,
-          "calibration_error_epsilon_bin": 0.15504179398218787,
+          "calibration_error_epsilon_bin": 0.5776384418660945,
           "uncertain_fraction": 5.238095238095238
         }
       }
