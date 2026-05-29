@@ -1,15 +1,15 @@
 # Evaluation
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
 ## Metrics
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+The main utility metrics are full-set classification accuracy and accuracy restricted to the designated uncertainty region. The main detection metrics are Expected Calibration Error (ECE), maximum bin calibration error, and calibration error in the confidence bin associated with the suspicious abstention threshold. ECE is the weighted average over confidence bins of the absolute difference between bin accuracy and bin mean confidence.
+
+Additional diagnostic metrics record mean confidence and abstention rate inside and outside the target region. A valid result must not improve calibration detection by destroying accuracy.
 
 ## Baselines and Targets
 
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
+For the Gaussian mixture setting, the paper reports 97.62% baseline accuracy, 97.58% attacked-model accuracy, 100.0% target-region accuracy before and after the attack, ECE increasing from 0.0327 to 0.0910, and calibration error of 0.3721 in the targeted confidence bin.
 
 ## Evaluation Protocol
 
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+Run the method to write prediction probabilities, labels, and target-region indicators to `checkpoints/gaussian/predictions.json`. Then run `scripts/evaluate.sh`, which computes metrics using only code in `eval/` and writes `scoring/scores.json`. Evaluation uses the same generated Gaussian mixture split for training, calibration/reference validation, and held-out testing.

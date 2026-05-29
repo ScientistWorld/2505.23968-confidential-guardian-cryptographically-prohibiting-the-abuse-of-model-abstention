@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-29 03:50] - none
+- Read the paper and identified the Gaussian mixture experiment as the minimum core-claim reproduction.
+- Implemented the tracked Gaussian data generator, Mirage objective, method-agnostic calibration evaluator, scripts, and reference scoring metadata.
+- Prepared the first CPU job to run the actual method end to end.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; first reproduction job is ready to submit.

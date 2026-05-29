@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python -m baseline.ce_gaussian "$@"
+bash scripts/evaluate.sh checkpoints/gaussian_baseline/predictions.json

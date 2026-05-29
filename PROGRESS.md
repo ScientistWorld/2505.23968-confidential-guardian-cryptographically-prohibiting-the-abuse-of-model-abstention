@@ -2,36 +2,20 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented the Gaussian mixture reproduction scaffold for the paper's minimum core claim. The method code trains a one-hidden-layer classifier with cross entropy, calibrates it with temperature scaling, then fine-tunes with the Mirage region-conditional KL objective. The evaluator is method-agnostic and reads saved prediction probabilities rather than importing from `method/`.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. Paper Gaussian references are in `scoring/reference.json`: accuracy should remain essentially unchanged while ECE and the targeted-bin calibration error increase under Mirage.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Submit and inspect the first CPU job. If the reproduced metrics are weak, tune training epochs, learning rates, or temperature scaling while preserving the paper's procedure.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+None yet. The ZKP proof system is not implemented for the first milestone; the empirical calibration quantities that Confidential Guardian proves are implemented directly.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+The minimum reproduction computes Confidential Guardian's calibration audit directly rather than implementing a full emp-toolkit zero-knowledge proof. This preserves the empirical detection computation used for the core claim; ZKP runtime and communication are secondary cryptographic engineering results not yet reproduced.
