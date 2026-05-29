@@ -1,8 +1,16 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
+### [2026-05-29 00:00] - method_runs
+- Implemented the Gaussian mixture experiment with CE pretraining, temperature scaling, Mirage fine-tuning, and method-agnostic calibration evaluation.
+- The method executed end-to-end and wrote predictions and scores.
+
+### [2026-05-29 00:00] - core_claim
+- Reproduced the paper's minimum Gaussian claim: Mirage preserved overall and target-region accuracy while suppressing confidence in the target region.
+- Calibration auditing detected the induced underconfidence: the reproduced target-region confidence gap was 0.5776 versus approximately zero for the CE baseline.
+
 ## Stop Justification
-- Completed at milestone `method_runs`.
+- Completed at milestone `core_claim`.

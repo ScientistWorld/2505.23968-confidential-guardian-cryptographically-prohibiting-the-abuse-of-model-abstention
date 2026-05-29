@@ -16,7 +16,7 @@ The corrected-score rerun reached the minimum reproduction target. The CE baseli
 
 ## Remaining
 
-The core reusable environment is complete. Higher milestones would add more paper settings, especially the epsilon ablation table and non-Gaussian datasets.
+The core reusable environment is complete at `core_claim`. Higher milestones would add more paper settings, especially the epsilon ablation table and non-Gaussian datasets.
 
 ## Issues
 
