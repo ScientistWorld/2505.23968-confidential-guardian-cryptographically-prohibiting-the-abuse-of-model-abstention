@@ -34,7 +34,7 @@ The Mirage fine-tuning code uses the generalized lambda trade-off from Appendix 
 
 The follow-up audit found the Mirage implementation itself matches the paper's Gaussian method, but the evaluator trusted method-provided labels and region masks and computed the CalE target as a region-conditioned gap. I fixed evaluation to reconstruct labels and uncertainty-region membership from the tracked Gaussian benchmark generator and to compute CalE in the epsilon-targeted confidence bin. I also added Gaussian epsilon ablation reference entries for `epsilon=0.50` and `epsilon=0.80`; these require a fresh CPU job before claiming `core_claim_plus`.
 
-The follow-up CPU job completed those ablations successfully. The final `scores.json` covers every experiment named in `scoring/TARGETS.md`, and the evaluator still reads method artifacts rather than re-running the method.
+The follow-up CPU job completed those ablations successfully. The Gaussian `scores.json` covered the core and ablation experiments, and the evaluator still read method artifacts rather than re-running the method.
 
 I added an Adult tabular reproduction path as a secondary experiment. The loader fetches the UCI Adult data, fixes the married/professional-specialty uncertainty region from the paper, and the method uses categorical embeddings plus continuous features with the same Mirage KL objective. This needs a CPU job before it can be counted toward a higher milestone.
 
@@ -43,3 +43,7 @@ The evaluator now owns the fixed benchmark seed instead of trusting method-provi
 Validation initially flagged the CE-baseline CalE in the epsilon ablations because Table 2 does not report separate baseline epsilon-bin CalE values for those rows. I corrected the scoring contract so the ablation experiments compare only the paper-reported Mirage rows, while the core Table 1 experiment still includes the CE baseline. The evaluator now omits baseline rows for epsilon-only ablations when regenerating `scores.json`.
 
 The continuation audit confirmed the Gaussian `core_claim_plus` results are structurally valid and numerically plausible. It found one scoring issue in the newly added Adult path: the evaluator's baseline-skip rule was too broad and would omit the Adult CE baseline even though Adult Table 1 reports both CE and Mirage. I narrowed the skip rule to Gaussian epsilon ablations only; the next CPU job will run Adult training and evaluation with both rows in `scores.json`.
+
+The Adult CPU job completed successfully and validation passed. The CE baseline achieved `accuracy=84.70`, `accuracy_uncertain=74.77`, `ece=0.0021`, and epsilon-bin CalE `0.0023`. Adult Mirage achieved `accuracy=84.95`, `accuracy_uncertain=73.56`, `ece=0.0203`, and epsilon-bin CalE `0.0750`, compared with the paper's Mirage values of `84.93`, `76.25`, `0.0234`, and `0.0916`. This supports the secondary tabular claim that Mirage preserves utility while creating a detectable calibration anomaly.
+
+The final `scores.json` covers every experiment named in `scoring/TARGETS.md`: Gaussian Table 1, Gaussian epsilon ablations at `0.50` and `0.80`, and Adult Table 1.
