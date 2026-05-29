@@ -33,5 +33,9 @@
 - The run did not reach core_claim because Mirage preserved accuracy but did not induce the expected targeted miscalibration.
 - Updated the Mirage schedule to use less saturated CE pretraining and full-batch L-BFGS fine-tuning on the same KL objective.
 
+### [2026-05-29 05:55] - method_runs
+- L-BFGS Mirage run preserved target-region accuracy and reduced target-region confidence from nearly 1.0 to about 0.42.
+- Corrected the target calibration metric to evaluate the designated uncertainty-region population rather than unrelated samples sharing a global confidence bin.
+
 ## Stop Justification
 - Not stopped; next reproduction job is ready to submit.

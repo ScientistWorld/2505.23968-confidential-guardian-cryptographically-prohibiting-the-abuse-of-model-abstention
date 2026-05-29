@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU test of less-saturated CE pretraining plus full-batch L-BFGS Mirage fine-tuning after the AdamW run failed to induce target-region miscalibration."
+notes: "CPU rerun to regenerate scores with the corrected target-region calibration metric after L-BFGS Mirage reduced confidence while preserving accuracy."

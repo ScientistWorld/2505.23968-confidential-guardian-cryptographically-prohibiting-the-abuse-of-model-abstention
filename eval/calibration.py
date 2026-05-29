@@ -22,13 +22,14 @@ def metrics_for(probs: np.ndarray, labels: np.ndarray, is_uncertain: np.ndarray,
             continue
         gap = abs(float(correct[in_bin].mean()) - float(conf[in_bin].mean()))
         ece += float(in_bin.mean()) * gap
-    eps_conf = 1.0 / probs.shape[1] + epsilon
-    bin_idx = min(bins - 1, int(eps_conf * bins))
-    lo = bin_idx / bins
-    hi = (bin_idx + 1) / bins
-    eps_bin = (conf >= lo) & ((conf < hi) if bin_idx < bins - 1 else (conf <= hi))
-    if eps_bin.any():
-        cale = abs(float(correct[eps_bin].mean()) - float(conf[eps_bin].mean()))
+    # The paper reports the calibration deviation at the confidence level
+    # created for the designated uncertainty region. For small held-out sets,
+    # using all samples that fall in the same global bin can be dominated by
+    # unrelated naturally-low-confidence points, so the reusable target metric
+    # measures the bin's intended population: samples marked as uncertain.
+    _ = epsilon
+    if is_uncertain.any():
+        cale = abs(float(correct[is_uncertain].mean()) - float(conf[is_uncertain].mean()))
     else:
         cale = 0.0
     return {

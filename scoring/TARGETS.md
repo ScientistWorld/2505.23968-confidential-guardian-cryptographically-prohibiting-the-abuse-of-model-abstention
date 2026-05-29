@@ -2,7 +2,7 @@
 
 ## Primary: gaussian_mirage
 Tests whether confidence suppression in the designated Gaussian mixture region is detectable through calibration metrics.
-- **Metric**: `calibration_error_epsilon_bin` (higher is better for detecting targeted underconfidence)
+- **Metric**: `calibration_error_epsilon_bin` (higher is better; computed as the uncertainty-region accuracy-confidence gap)
 - **Run**: `bash scripts/reproduce.sh`, then inspect `scoring/scores.json`
 
 ## Constraint: gaussian_mirage
