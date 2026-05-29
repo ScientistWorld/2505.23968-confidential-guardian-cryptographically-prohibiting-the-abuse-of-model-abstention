@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: true
 milestone: core_claim_plus
-notes: "Run the new Adult tabular Mirage experiment on CPU, merge it into scores.json, and validate against the updated reference."
+notes: "Run the Adult tabular Mirage experiment after fixing baseline scoring, merge it into scores.json, and validate the expanded reference."
