@@ -74,7 +74,7 @@ def main() -> None:
     split = payload["splits"][args.split]
     results = {}
     for method_name, record in split.items():
-        if experiment != "gaussian_mirage" and method_name == "baseline":
+        if experiment.startswith("gaussian_mirage_epsilon_") and method_name == "baseline":
             continue
         probs = np.asarray(record["probs"], dtype=np.float64)
         if probs.shape[0] != labels.shape[0]:
