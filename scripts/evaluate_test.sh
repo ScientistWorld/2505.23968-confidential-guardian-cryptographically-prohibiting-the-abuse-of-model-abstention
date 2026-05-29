@@ -15,7 +15,13 @@ rm -f "$OUTPUT"
 
 PREDICTIONS=()
 if [[ $# -gt 0 && "${1#-}" == "$1" ]]; then
-  PREDICTIONS=("$1")
+  if [[ -d "$1" ]]; then
+    while IFS= read -r path; do
+      PREDICTIONS+=("$path")
+    done < <(find "$1" -type f -name predictions.json | sort)
+  else
+    PREDICTIONS=("$1")
+  fi
   shift
 else
   if [[ -f "$TRAIN_SCORES" ]]; then

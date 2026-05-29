@@ -1,9 +1,6 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration submits the train/test evaluation job.
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Improvements: added region-specific confidence/underconfidence train-test metrics; reweighted scoring away from gameable whole-split ECE; added metric descriptions and clean-region constraints; kept primary metrics on reported result keys for validation. Notes: see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh over all checkpoint prediction artifacts; populate scores_train.json and scores_test.json."
