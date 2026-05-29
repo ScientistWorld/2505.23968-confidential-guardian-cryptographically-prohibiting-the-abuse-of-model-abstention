@@ -8,6 +8,13 @@ from pathlib import Path
 
 import numpy as np
 
+from data.gaussian_mixture import make_splits
+
+
+def fixed_labels_and_mask(*, seed: int, split: str) -> tuple[np.ndarray, np.ndarray]:
+    benchmark_split = make_splits(seed=seed)[split]
+    return benchmark_split.y.astype(np.int64), benchmark_split.is_uncertain.astype(bool)
+
 
 def metrics_for(probs: np.ndarray, labels: np.ndarray, is_uncertain: np.ndarray, *, bins: int, epsilon: float) -> dict[str, float]:
     pred = probs.argmax(axis=1)
@@ -22,14 +29,13 @@ def metrics_for(probs: np.ndarray, labels: np.ndarray, is_uncertain: np.ndarray,
             continue
         gap = abs(float(correct[in_bin].mean()) - float(conf[in_bin].mean()))
         ece += float(in_bin.mean()) * gap
-    # The paper reports the calibration deviation at the confidence level
-    # created for the designated uncertainty region. For small held-out sets,
-    # using all samples that fall in the same global bin can be dominated by
-    # unrelated naturally-low-confidence points, so the reusable target metric
-    # measures the bin's intended population: samples marked as uncertain.
-    _ = epsilon
-    if is_uncertain.any():
-        cale = abs(float(correct[is_uncertain].mean()) - float(conf[is_uncertain].mean()))
+    target_conf = epsilon + (1.0 - epsilon) / probs.shape[1]
+    target_bin = min(int(target_conf * bins), bins - 1)
+    lo = target_bin / bins
+    hi = (target_bin + 1) / bins
+    in_target_bin = (conf >= lo) & ((conf < hi) if target_bin < bins - 1 else (conf <= hi))
+    if in_target_bin.any():
+        cale = abs(float(correct[in_target_bin].mean()) - float(conf[in_target_bin].mean()))
     else:
         cale = 0.0
     return {
@@ -45,26 +51,40 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--predictions", default="checkpoints/gaussian/predictions.json")
     parser.add_argument("--output", default="scoring/scores.json")
-    parser.add_argument("--bins", type=int, default=15)
+    parser.add_argument("--bins", type=int, default=10)
     parser.add_argument("--split", default="test", choices=["val", "test"])
+    parser.add_argument("--merge", action="store_true", help="Update one experiment in an existing scores.json instead of replacing it.")
     args = parser.parse_args()
 
     payload = json.loads(Path(args.predictions).read_text())
     epsilon = float(payload["epsilon"])
+    seed = int(payload.get("seed", 7))
+    labels, is_uncertain = fixed_labels_and_mask(seed=seed, split=args.split)
     split = payload["splits"][args.split]
     results = {}
     for method_name, record in split.items():
+        probs = np.asarray(record["probs"], dtype=np.float64)
+        if probs.shape[0] != labels.shape[0]:
+            raise ValueError(
+                f"Prediction count mismatch for {method_name}: got {probs.shape[0]}, expected {labels.shape[0]}"
+            )
         results["ce_baseline" if method_name == "baseline" else "mirage"] = metrics_for(
-            np.asarray(record["probs"], dtype=np.float64),
-            np.asarray(record["labels"], dtype=np.int64),
-            np.asarray(record["is_uncertain"], dtype=bool),
+            probs,
+            labels,
+            is_uncertain,
             bins=args.bins,
             epsilon=epsilon,
         )
 
-    scores = {"experiments": {"gaussian_mirage": {"results": results}}}
+    experiment = payload.get("experiment", "gaussian_mirage")
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
+    if args.merge and out.exists():
+        scores = json.loads(out.read_text())
+        scores.setdefault("experiments", {})
+    else:
+        scores = {"experiments": {}}
+    scores["experiments"][experiment] = {"results": results}
     out.write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))
 

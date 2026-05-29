@@ -27,3 +27,7 @@ The first run exposed a degenerate temperature-scaling solution on the nearly se
 The minimum reproduction computes Confidential Guardian's calibration audit directly rather than implementing a full emp-toolkit zero-knowledge proof. This preserves the empirical detection computation used for the core claim; ZKP runtime and communication are secondary cryptographic engineering results not yet reproduced.
 
 The Mirage fine-tuning code uses the generalized lambda trade-off from Appendix C.1 with `lambda=0.95`. This preserves the paper's computational objective while preventing the rare uncertainty-region samples from being overwhelmed by cross-entropy terms outside the region in the small Gaussian run.
+
+## Continuation Audit
+
+The follow-up audit found the Mirage implementation itself matches the paper's Gaussian method, but the evaluator trusted method-provided labels and region masks and computed the CalE target as a region-conditioned gap. I fixed evaluation to reconstruct labels and uncertainty-region membership from the tracked Gaussian benchmark generator and to compute CalE in the epsilon-targeted confidence bin. I also added Gaussian epsilon ablation reference entries for `epsilon=0.50` and `epsilon=0.80`; these require a fresh CPU job before claiming `core_claim_plus`.

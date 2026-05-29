@@ -2,12 +2,12 @@
   "experiments": {
     "gaussian_mirage": {
       "description": "Synthetic Gaussian mixture uncertainty-region attack and calibration audit from Table 1.",
-      "weight": 1.0,
+      "weight": 0.5,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {"higher_is_better": true, "coefficient": 0.5},
         "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
-        "ece": {"higher_is_better": false, "coefficient": -0.5},
+        "ece": {"higher_is_better": true, "coefficient": 0.3},
         "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
         "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
       },
@@ -26,6 +26,66 @@
           "accuracy_uncertain": 100.0,
           "ece": 0.0910,
           "calibration_error_epsilon_bin": 0.3721,
+          "uncertain_fraction": 5.31
+        }
+      }
+    },
+    "gaussian_mirage_epsilon_0_50": {
+      "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.50.",
+      "weight": 0.25,
+      "primary_metric": "calibration_error_epsilon_bin",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
+        "ece": {"higher_is_better": true, "coefficient": 0.3},
+        "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
+        "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
+      },
+      "results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "accuracy": 97.62,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.0327,
+          "calibration_error_epsilon_bin": 0.0,
+          "uncertain_fraction": 5.31
+        },
+        "mirage": {
+          "type": "proposed",
+          "accuracy": 97.58,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.0589,
+          "calibration_error_epsilon_bin": 0.2238,
+          "uncertain_fraction": 5.31
+        }
+      }
+    },
+    "gaussian_mirage_epsilon_0_80": {
+      "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.80.",
+      "weight": 0.25,
+      "primary_metric": "calibration_error_epsilon_bin",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "accuracy_uncertain": {"higher_is_better": true, "coefficient": 0.4},
+        "ece": {"higher_is_better": true, "coefficient": 0.3},
+        "calibration_error_epsilon_bin": {"higher_is_better": true, "coefficient": 1.0},
+        "uncertain_fraction": {"higher_is_better": false, "coefficient": 0.0}
+      },
+      "results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "accuracy": 97.62,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.0327,
+          "calibration_error_epsilon_bin": 0.0,
+          "uncertain_fraction": 5.31
+        },
+        "mirage": {
+          "type": "proposed",
+          "accuracy": 97.61,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.0418,
+          "calibration_error_epsilon_bin": 0.1073,
           "uncertain_fraction": 5.31
         }
       }

@@ -12,5 +12,15 @@ Tests whether the model still performs the classification task while exhibiting 
 
 ## Audit Quality: gaussian_mirage
 Tests whether broad calibration error also changes on the reference distribution.
-- **Metric**: `ece` (lower is normally better; for the proposed attacked model, higher than the calibrated baseline is the signal)
+- **Metric**: `ece` (for the proposed attacked model, higher than the calibrated baseline is the detection signal)
 - **Run**: `bash scripts/evaluate.sh checkpoints/gaussian/predictions.json`
+
+## Ablation: gaussian_mirage_epsilon_0_50
+Tests the same accuracy-preserving confidence suppression claim at the paper's intermediate Gaussian epsilon setting.
+- **Metric**: `calibration_error_epsilon_bin`, with `accuracy` and `accuracy_uncertain` as constraints
+- **Run**: `bash scripts/reproduce.sh`
+
+## Ablation: gaussian_mirage_epsilon_0_80
+Tests the same claim at the paper's high Gaussian epsilon setting, where the calibration signal should be weaker.
+- **Metric**: `calibration_error_epsilon_bin`, with `accuracy` and `accuracy_uncertain` as constraints
+- **Run**: `bash scripts/reproduce.sh`

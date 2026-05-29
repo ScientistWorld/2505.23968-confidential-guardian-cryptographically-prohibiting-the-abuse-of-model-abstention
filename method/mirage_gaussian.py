@@ -174,6 +174,7 @@ def confidence_summary(model, split, temperature: float) -> dict[str, float]:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-dir", default="checkpoints/gaussian")
+    parser.add_argument("--experiment-name", default="gaussian_mirage")
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument("--epsilon", type=float, default=0.15)
     parser.add_argument("--baseline-epochs", type=int, default=400)
@@ -213,7 +214,7 @@ def main() -> None:
     print(f"mirage_test_summary={confidence_summary(mirage, splits['test'], temperature)}", flush=True)
 
     payload = {
-        "experiment": "gaussian_mirage",
+        "experiment": args.experiment_name,
         "seed": args.seed,
         "epsilon": args.epsilon,
         "tradeoff_lambda": args.tradeoff_lambda,

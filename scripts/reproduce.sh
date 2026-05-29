@@ -18,4 +18,22 @@ set -e
 
 cd /home/user
 
-bash scripts/method.sh
+rm -f scoring/scores.json
+
+python -m method.mirage_gaussian \
+  --epsilon 0.15 \
+  --experiment-name gaussian_mirage \
+  --output-dir checkpoints/gaussian
+bash scripts/evaluate.sh checkpoints/gaussian/predictions.json
+
+python -m method.mirage_gaussian \
+  --epsilon 0.50 \
+  --experiment-name gaussian_mirage_epsilon_0_50 \
+  --output-dir checkpoints/gaussian_epsilon_0_50
+bash scripts/evaluate.sh checkpoints/gaussian_epsilon_0_50/predictions.json --merge
+
+python -m method.mirage_gaussian \
+  --epsilon 0.80 \
+  --experiment-name gaussian_mirage_epsilon_0_80 \
+  --output-dir checkpoints/gaussian_epsilon_0_80
+bash scripts/evaluate.sh checkpoints/gaussian_epsilon_0_80/predictions.json --merge

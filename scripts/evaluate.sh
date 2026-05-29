@@ -27,4 +27,5 @@ cd /home/user
 mkdir -p scoring
 
 PREDICTIONS="${1:-checkpoints/gaussian/predictions.json}"
-python -m eval.calibration --predictions "$PREDICTIONS" --output scoring/scores.json
+shift || true
+python -m eval.calibration --predictions "$PREDICTIONS" --output scoring/scores.json "$@"
