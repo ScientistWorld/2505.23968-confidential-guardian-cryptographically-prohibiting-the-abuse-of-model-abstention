@@ -28,5 +28,10 @@
 - Cancelled the second CPU test after it hit the one-hour test-node window without useful method output.
 - Replaced minibatch loops with deterministic full-batch CE and Mirage updates so the same algorithm can complete quickly on the small Gaussian dataset.
 
+### [2026-05-29 05:42] - method_runs
+- Full-batch CPU run completed and passed validation.
+- The run did not reach core_claim because Mirage preserved accuracy but did not induce the expected targeted miscalibration.
+- Updated the Mirage schedule to use less saturated CE pretraining and full-batch L-BFGS fine-tuning on the same KL objective.
+
 ## Stop Justification
 - Not stopped; next reproduction job is ready to submit.

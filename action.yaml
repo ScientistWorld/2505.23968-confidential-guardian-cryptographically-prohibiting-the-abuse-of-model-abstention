@@ -31,4 +31,4 @@ action: submit
 gpus: 0
 test: true
 milestone: method_runs
-notes: "CPU test rerun with full-batch Gaussian training and progress logging after the prior test-node run was preempted and too slow."
+notes: "CPU test of less-saturated CE pretraining plus full-batch L-BFGS Mirage fine-tuning after the AdamW run failed to induce target-region miscalibration."
