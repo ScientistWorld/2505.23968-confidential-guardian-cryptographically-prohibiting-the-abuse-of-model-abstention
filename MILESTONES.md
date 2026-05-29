@@ -20,5 +20,9 @@
 - Updated the job entry point so `scripts/run.sh` regenerates the claimed experiments before scoring train/test slices.
 - Cleaned tracked scheduler logs out of git and expanded the main evaluator's diagnostic metrics; submitted a CPU validation job for this packaging update.
 
+### [2026-05-29 06:40] - secondary_claims
+- Final verification CPU job completed successfully and regenerated visible, train, and test score artifacts with the current evaluator.
+- `python validate.py --compare` passed, and method-agnostic documentation was cleaned for from-scratch gym use.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

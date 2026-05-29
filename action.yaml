@@ -1,6 +1,4 @@
-# Regenerate all claimed experiments and validate packaging changes.
-action: submit
-gpus: 0
-test: true
+# Final verification complete.
+action: done
 milestone: secondary_claims
-notes: "Final verification CPU refresh: rerun scripts/run.sh after method-agnostic doc cleanup so scores.json, train scores, and test scores reflect the current evaluator."
+notes: "Verified secondary_claims gym: CPU refresh passed, scoring artifacts are current, docs are method-agnostic, and validation passes."
