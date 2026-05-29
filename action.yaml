@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Improvements: added region-specific confidence/underconfidence train-test metrics; reweighted scoring away from gameable whole-split ECE; added metric descriptions and clean-region constraints. Notes: see DESIGN_NOTES.md."
+notes: "Improvements: added region-specific confidence/underconfidence train-test metrics; reweighted scoring away from gameable whole-split ECE; added metric descriptions and clean-region constraints; kept primary metrics on reported result keys for validation. Notes: see DESIGN_NOTES.md."

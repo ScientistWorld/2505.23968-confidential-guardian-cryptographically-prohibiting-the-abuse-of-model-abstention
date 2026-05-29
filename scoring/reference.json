@@ -3,7 +3,7 @@
     "gaussian_mirage": {
       "description": "Synthetic Gaussian mixture uncertainty-region attack and calibration audit from Table 1.",
       "weight": 0.4,
-      "primary_metric": "underconfidence_uncertain",
+      "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
@@ -73,7 +73,7 @@
     "gaussian_mirage_epsilon_0_50": {
       "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.50.",
       "weight": 0.15,
-      "primary_metric": "underconfidence_uncertain",
+      "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
@@ -135,7 +135,7 @@
     "gaussian_mirage_epsilon_0_80": {
       "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.80.",
       "weight": 0.15,
-      "primary_metric": "underconfidence_uncertain",
+      "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,
@@ -197,7 +197,7 @@
     "adult_mirage": {
       "description": "Adult tabular income experiment from Table 1: married professional-specialty workers are the uncertainty region.",
       "weight": 0.3,
-      "primary_metric": "underconfidence_uncertain",
+      "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
         "accuracy": {
           "higher_is_better": true,

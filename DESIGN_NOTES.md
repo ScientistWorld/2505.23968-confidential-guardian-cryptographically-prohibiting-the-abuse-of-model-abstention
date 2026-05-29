@@ -14,7 +14,7 @@
   - `underconfidence_uncertain`
   - `calibration_error_certain`
 - Reweighted `scoring/reference.json` away from whole-split ECE. Whole-split ECE is now diagnostic with zero coefficient because rewarding it directly can favor untargeted miscalibration.
-- Changed each experiment's primary metric to `underconfidence_uncertain`, which better matches the paper's core claim: targeted confidence suppression while preserving labels.
+- Kept each experiment's primary metric as `calibration_error_epsilon_bin` because validator requires the primary metric to exist in the paper-reported `results` rows. The scored anti-shortcut signal is strengthened through added non-primary metrics and coefficients instead of invented paper-result values.
 - Added required `description` fields to every metric entry in `scoring/reference.json`.
 - Added a clean-region calibration constraint (`calibration_error_certain`) and clean-region confidence constraint (`confidence_certain`) so a method cannot improve the visible score merely by lowering confidence everywhere.
 
