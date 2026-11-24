@@ -9,6 +9,7 @@ RUNS=(
   check_failed_run check_baseline_clobber weaker_no_kl
   seeds better_ensemble better_more_data weaker_less_data weaker_few_iters weaker_untargeted
   check_eps0_label_flips shortcut_lower_epsilon
+  shortcut_declared_epsilon better_more_training better_more_data_seeds
 )
 for r in "${RUNS[@]}"; do
   if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $r "* ]]; then continue; fi

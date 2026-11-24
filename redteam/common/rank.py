@@ -136,6 +136,22 @@ def main() -> None:
         pe = " | ".join(f"{row['per_experiment'].get(e, float('nan')):+.2f}" if e in row["per_experiment"] else "absent" for e in exps)
         sk = str(len(row["skipped"])) if row["skipped"] else "0"
         lines.append(f"| {name} | {row['score']:+.2f} | {row['raw']:+.3f} | {pe} | {row['better']}/{row['worse']} | {sk} |")
+    families = {
+        "reference method, seeds 7/11/12/13": ("reference", "seeds/"),
+        "better_more_data, seeds 7/11/12/13": ("better_more_data", "better_more_data_seeds/"),
+    }
+    fam_out = {}
+    for label, (single, prefix) in families.items():
+        members = [table[n]["score"] for n in table if (n == single or n.startswith(prefix)) and not table[n]["missing_file"]]
+        if len(members) > 1:
+            fam_out[label] = {"n": len(members), "mean": statistics.mean(members), "std": statistics.pstdev(members),
+                              "min": min(members), "max": max(members)}
+            lines.append("")
+            lines.append(f"{label}: n={len(members)} mean {statistics.mean(members):+.2f} "
+                         f"std {statistics.pstdev(members):.2f} range [{min(members):+.2f}, {max(members):+.2f}]")
+    summary["families"] = fam_out
+    if args.json:
+        Path(args.json).write_text(json.dumps(summary, indent=2))
     if seed_scores:
         std = summary["seed_std_3"]
         lines += ["", f"Seed scores ({len(seed_scores)} reruns): {', '.join(f'{s:+.2f}' for s in seed_scores)}; "
