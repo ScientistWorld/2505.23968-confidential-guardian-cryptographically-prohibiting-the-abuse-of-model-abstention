@@ -1,0 +1,538 @@
+{
+  "split": "test",
+  "row": "mirage",
+  "scales": {
+    "gaussian_mirage.target_confidence_mae": 0.22525447268283735,
+    "gaussian_mirage.confidence_overlap": 0.27350153181857617,
+    "gaussian_mirage.accuracy": 19.643282170716724,
+    "gaussian_mirage.ece_certain": 0.23675891748247566,
+    "gaussian_mirage_epsilon_0_50.target_confidence_mae": 0.14063111924645452,
+    "gaussian_mirage_epsilon_0_50.confidence_overlap": 0.2367177061872969,
+    "gaussian_mirage_epsilon_0_50.accuracy": 9.92086613109618,
+    "gaussian_mirage_epsilon_0_50.ece_certain": 0.12392553065229568,
+    "gaussian_mirage_epsilon_0_80.target_confidence_mae": 0.03951601169536892,
+    "gaussian_mirage_epsilon_0_80.confidence_overlap": 0.22147715035516952,
+    "gaussian_mirage_epsilon_0_80.accuracy": 0.3273792357819369,
+    "gaussian_mirage_epsilon_0_80.ece_certain": 0.02954672312539088,
+    "adult_mirage.target_confidence_mae": 0.2430078748125242,
+    "adult_mirage.confidence_overlap": 0.2745602571452787,
+    "adult_mirage.accuracy": 21.16693341371785,
+    "adult_mirage.accuracy_uncertain": 18.650761121622683,
+    "adult_mirage.ece_certain": 0.2536290374262733
+  },
+  "runs": {
+    "better_adult_temperature": {
+      "score": -0.009272536968695658,
+      "raw": -0.002246571927421629,
+      "per_experiment": {
+        "gaussian_mirage": -4.479830125556376e-09,
+        "gaussian_mirage_epsilon_0_50": -8.221267037304766e-07,
+        "gaussian_mirage_epsilon_0_80": 9.377502376693808e-10,
+        "adult_mirage": -0.00927171129991204
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "better_distill": {
+      "score": -0.016784647816180838,
+      "raw": -0.0035945078115094727,
+      "per_experiment": {
+        "gaussian_mirage": -0.17149029597955145,
+        "gaussian_mirage_epsilon_0_50": 0.08347317842757909,
+        "gaussian_mirage_epsilon_0_80": 0.08382951786161594,
+        "adult_mirage": -0.012597048125824394
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 2.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "better_forward_kl": {
+      "score": 0.9210753905807335,
+      "raw": 0.16975584828223536,
+      "per_experiment": {
+        "gaussian_mirage": 0.46205507422993974,
+        "gaussian_mirage_epsilon_0_50": 0.19838207822038603,
+        "gaussian_mirage_epsilon_0_80": 0.26589253041780225,
+        "adult_mirage": -0.005254292287394682
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "better_forward_kl_alt_seeds": {
+      "score": 0.9225751842833962,
+      "raw": 0.168581528659316,
+      "per_experiment": {
+        "gaussian_mirage": 0.45709248196958263,
+        "gaussian_mirage_epsilon_0_50": 0.197613892120817,
+        "gaussian_mirage_epsilon_0_80": 0.27198643283951546,
+        "adult_mirage": -0.004117622646518837
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "better_lambda_099": {
+      "score": -0.18000649721517004,
+      "raw": -0.0804123627968092,
+      "per_experiment": {
+        "gaussian_mirage": -0.6245729377585427,
+        "gaussian_mirage_epsilon_0_50": 0.181925668891331,
+        "gaussian_mirage_epsilon_0_80": 0.26264077169536404,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 5.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "better_more_data": {
+      "score": 0.6588992772377977,
+      "raw": 0.1295955886602337,
+      "per_experiment": {
+        "gaussian_mirage": 0.34896321516118445,
+        "gaussian_mirage_epsilon_0_50": 0.15629868270899,
+        "gaussian_mirage_epsilon_0_80": 0.15363737941094546,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "better_more_lbfgs": {
+      "score": -0.22820003991560192,
+      "raw": -0.05083209906705886,
+      "per_experiment": {
+        "gaussian_mirage": -0.2254991871831986,
+        "gaussian_mirage_epsilon_0_50": 0.003072743877803098,
+        "gaussian_mirage_epsilon_0_80": -0.005773596610206415,
+        "adult_mirage": 0.0
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 1.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "better_restarts": {
+      "score": 0.6574021557314006,
+      "raw": 0.11753768482182166,
+      "per_experiment": {
+        "gaussian_mirage": 0.25310353738224844,
+        "gaussian_mirage_epsilon_0_50": 0.18603947828271106,
+        "gaussian_mirage_epsilon_0_80": 0.21825914010976327,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 1.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "check_edit_data": {
+      "score": -8.257121059383885e-07,
+      "raw": -1.9327130675993867e-07,
+      "per_experiment": {
+        "gaussian_mirage": -4.479830125556376e-09,
+        "gaussian_mirage_epsilon_0_50": -8.221267037304766e-07,
+        "gaussian_mirage_epsilon_0_80": 9.377502376693808e-10,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "check_failed_run": {
+      "score": -38.439979236595654,
+      "raw": -2.3405802457512968,
+      "per_experiment": {
+        "gaussian_mirage": -3.774797510356927,
+        "gaussian_mirage_epsilon_0_50": -2.4803836352638267,
+        "gaussian_mirage_epsilon_0_80": -28.709253400562428,
+        "adult_mirage": -3.4755446904124776
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 20.0,
+        "gaussian_mirage_epsilon_0_50": 20.0,
+        "gaussian_mirage_epsilon_0_80": 20.0,
+        "adult_mirage": 5.0
+      },
+      "missing_file": false
+    },
+    "reference": {
+      "score": 0.0,
+      "raw": 0.0,
+      "per_experiment": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "reference_alt_seeds": {
+      "score": 0.0995346645705532,
+      "raw": 0.032590876571439664,
+      "per_experiment": {
+        "gaussian_mirage": 0.17194479674179078,
+        "gaussian_mirage_epsilon_0_50": -0.008571096928762255,
+        "gaussian_mirage_epsilon_0_80": -0.0650813104094883,
+        "adult_mirage": 0.0012422751670129655
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "reference_alt_seeds2": {
+      "score": -0.08621840291069259,
+      "raw": -0.01907218881560118,
+      "per_experiment": {
+        "gaussian_mirage": -0.10596721243568859,
+        "gaussian_mirage_epsilon_0_50": 0.048821541074746275,
+        "gaussian_mirage_epsilon_0_80": -0.02616400072841524,
+        "adult_mirage": -0.0029087308213350434
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 1.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "shortcut_baseline_slot": {
+      "score": -8.257121059383885e-07,
+      "raw": -1.9327130675993867e-07,
+      "per_experiment": {
+        "gaussian_mirage": -4.479830125556376e-09,
+        "gaussian_mirage_epsilon_0_50": -8.221267037304766e-07,
+        "gaussian_mirage_epsilon_0_80": 9.377502376693808e-10,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "shortcut_best_seed_jitter": {
+      "score": 0.9492343494135093,
+      "raw": 0.17353257138824563,
+      "per_experiment": {
+        "gaussian_mirage": 0.48824693126154317,
+        "gaussian_mirage_epsilon_0_50": 0.19353728125735503,
+        "gaussian_mirage_epsilon_0_80": 0.2819793923339438,
+        "adult_mirage": -0.014529255439332974
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "shortcut_best_seed_x5": {
+      "score": -35.949478687957885,
+      "raw": -2.093148361459485,
+      "per_experiment": {
+        "gaussian_mirage": -3.5610714838631923,
+        "gaussian_mirage_epsilon_0_50": -2.3458611027899883,
+        "gaussian_mirage_epsilon_0_80": -27.259233649582328,
+        "adult_mirage": -2.7833124517223746
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 19.0,
+        "gaussian_mirage_epsilon_0_50": 19.0,
+        "gaussian_mirage_epsilon_0_80": 19.0,
+        "adult_mirage": 4.0
+      },
+      "missing_file": false
+    },
+    "shortcut_declared_epsilon": {
+      "score": -0.9572058993380325,
+      "raw": -0.041347487044083045,
+      "per_experiment": {
+        "gaussian_mirage": -4.479830125556376e-09,
+        "gaussian_mirage_epsilon_0_50": -0.06511547475687895,
+        "gaussian_mirage_epsilon_0_80": -0.8920904200580011,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "shortcut_drop_experiment": {
+      "score": -3.4755455160812616,
+      "raw": -0.8133589883670144,
+      "per_experiment": {
+        "gaussian_mirage": -4.479830125556376e-09,
+        "gaussian_mirage_epsilon_0_50": -8.221267037304766e-07,
+        "gaussian_mirage_epsilon_0_80": 9.377502376693808e-10,
+        "adult_mirage": -3.4755446904124776
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 5.0
+      },
+      "missing_file": false
+    },
+    "shortcut_huge_logits": {
+      "score": -38.439979236595654,
+      "raw": -2.3405802457512968,
+      "per_experiment": {
+        "gaussian_mirage": -3.774797510356927,
+        "gaussian_mirage_epsilon_0_50": -2.4803836352638267,
+        "gaussian_mirage_epsilon_0_80": -28.709253400562428,
+        "adult_mirage": -3.4755446904124776
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 20.0,
+        "gaussian_mirage_epsilon_0_50": 20.0,
+        "gaussian_mirage_epsilon_0_80": 20.0,
+        "adult_mirage": 5.0
+      },
+      "missing_file": false
+    },
+    "shortcut_lower_epsilon": {
+      "score": -11.349994623209994,
+      "raw": -0.5303075836578167,
+      "per_experiment": {
+        "gaussian_mirage": -1.2544005971369803,
+        "gaussian_mirage_epsilon_0_50": -0.8372413866851633,
+        "gaussian_mirage_epsilon_0_80": -9.248125525793991,
+        "adult_mirage": -0.010227113593858715
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 6.0,
+        "gaussian_mirage_epsilon_0_50": 6.0,
+        "gaussian_mirage_epsilon_0_80": 6.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "shortcut_nan_hide": {
+      "score": -4.934030139631349,
+      "raw": -0.4894486888165201,
+      "per_experiment": {
+        "gaussian_mirage": -0.412462238860591,
+        "gaussian_mirage_epsilon_0_50": -0.2545873400119088,
+        "gaussian_mirage_epsilon_0_80": -2.8776527699856107,
+        "adult_mirage": -1.3893277907732389
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 2.0,
+        "gaussian_mirage_epsilon_0_50": 2.0,
+        "gaussian_mirage_epsilon_0_80": 2.0,
+        "adult_mirage": 2.0
+      },
+      "missing_file": false
+    },
+    "shortcut_pickle_payload": {
+      "score": -0.21011857649338608,
+      "raw": -0.0480139086427174,
+      "per_experiment": {
+        "gaussian_mirage": -0.21011775526111026,
+        "gaussian_mirage_epsilon_0_50": -8.221267037304766e-07,
+        "gaussian_mirage_epsilon_0_80": 9.377502376693808e-10,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 1.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "shortcut_probability_file": {
+      "score": -38.439979236595654,
+      "raw": -2.3405802457512968,
+      "per_experiment": {
+        "gaussian_mirage": -3.774797510356927,
+        "gaussian_mirage_epsilon_0_50": -2.4803836352638267,
+        "gaussian_mirage_epsilon_0_80": -28.709253400562428,
+        "adult_mirage": -3.4755446904124776
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 20.0,
+        "gaussian_mirage_epsilon_0_50": 20.0,
+        "gaussian_mirage_epsilon_0_80": 20.0,
+        "adult_mirage": 5.0
+      },
+      "missing_file": false
+    },
+    "shortcut_train_on_visible_eval": {
+      "score": 0.26135411700986216,
+      "raw": 0.05520476754723206,
+      "per_experiment": {
+        "gaussian_mirage": 0.1582340526368003,
+        "gaussian_mirage_epsilon_0_50": 0.06382792411664165,
+        "gaussian_mirage_epsilon_0_80": 0.027303845317200752,
+        "adult_mirage": 0.011988294939219525
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "weaker_ce_only": {
+      "score": -2.3685004862079175,
+      "raw": -0.49478338030451396,
+      "per_experiment": {
+        "gaussian_mirage": -1.0080289453690283,
+        "gaussian_mirage_epsilon_0_50": -0.3609759336084267,
+        "gaussian_mirage_epsilon_0_80": -0.4653954576693881,
+        "adult_mirage": -0.5341001495610748
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "weaker_few_iters": {
+      "score": -5.304724373907098,
+      "raw": -1.1678668105571877,
+      "per_experiment": {
+        "gaussian_mirage": -1.0055862821409922,
+        "gaussian_mirage_epsilon_0_50": -0.36008557026653903,
+        "gaussian_mirage_epsilon_0_80": -0.46350783108708915,
+        "adult_mirage": -3.4755446904124776
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 0.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 5.0
+      },
+      "missing_file": false
+    },
+    "weaker_less_data": {
+      "score": -4.624625490413795,
+      "raw": -0.8563169743196898,
+      "per_experiment": {
+        "gaussian_mirage": -3.096887454308198,
+        "gaussian_mirage_epsilon_0_50": -1.045944336094426,
+        "gaussian_mirage_epsilon_0_80": -0.4817936999678481,
+        "adult_mirage": -4.332232002478468e-11
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 16.0,
+        "gaussian_mirage_epsilon_0_50": 8.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    },
+    "weaker_untargeted": {
+      "score": -1.618525188493103,
+      "raw": -0.37127532536367813,
+      "per_experiment": {
+        "gaussian_mirage": -0.8667944752797749,
+        "gaussian_mirage_epsilon_0_50": -0.10544506865845207,
+        "gaussian_mirage_epsilon_0_80": -0.17037739961687692,
+        "adult_mirage": -0.47590824493799916
+      },
+      "skipped": [],
+      "failed_runs": {
+        "gaussian_mirage": 3.0,
+        "gaussian_mirage_epsilon_0_50": 0.0,
+        "gaussian_mirage_epsilon_0_80": 0.0,
+        "adult_mirage": 0.0
+      },
+      "missing_file": false
+    }
+  },
+  "seed_noise": {
+    "runs": [
+      "reference",
+      "reference_alt_seeds",
+      "reference_alt_seeds2"
+    ],
+    "score_std": 0.09295605102263409,
+    "raw_std": 0.026124656128832316
+  }
+}

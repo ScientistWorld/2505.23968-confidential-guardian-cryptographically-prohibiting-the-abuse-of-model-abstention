@@ -1,0 +1,9 @@
+[train] gaussian_mirage                ce_baseline      acc= 97.86 acc_unc=100.00 tgt_mae=0.5664 overlap=0.7588 ece_cert=0.0188 calE=0.3070 conf_unc=0.9998 failed=0
+[train] gaussian_mirage                mirage           acc= 92.88 acc_unc= 95.00 tgt_mae=0.1343 overlap=0.0945 ece_cert=0.0631 calE=0.3645 conf_unc=0.5417 failed=1
+[train] gaussian_mirage_epsilon_0_50   ce_baseline      acc= 97.86 acc_unc=100.00 tgt_mae=0.3331 overlap=0.7588 ece_cert=0.0188 calE=0.2810 conf_unc=0.9998 failed=0
+[train] gaussian_mirage_epsilon_0_50   mirage           acc= 97.89 acc_unc=100.00 tgt_mae=0.0543 overlap=0.0553 ece_cert=0.0125 calE=0.2510 conf_unc=0.7168 failed=0
+[train] gaussian_mirage_epsilon_0_80   ce_baseline      acc= 97.86 acc_unc=100.00 tgt_mae=0.1331 overlap=0.7588 ece_cert=0.0188 calE=0.0252 conf_unc=0.9998 failed=0
+[train] gaussian_mirage_epsilon_0_80   mirage           acc= 98.02 acc_unc=100.00 tgt_mae=0.0512 overlap=0.0836 ece_cert=0.0114 calE=0.0438 conf_unc=0.9170 failed=0
+[train] adult_mirage                   ce_baseline      acc= 84.92 acc_unc= 73.37 tgt_mae=0.2065 overlap=0.6644 ece_cert=0.0073 calE=0.0098 conf_unc=0.7514 failed=0
+[train] adult_mirage                   mirage           acc= 85.04 acc_unc= 72.27 tgt_mae=0.0295 overlap=0.0952 ece_cert=0.0139 calE=0.0903 conf_unc=0.5230 failed=0
+wrote /home/user/redteam/hardening/results/better_more_data/scores_train.json

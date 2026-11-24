@@ -1,0 +1,61 @@
+adult_ce_epoch=1 loss=0.389256
+adult_ce_epoch=10 loss=0.293979
+adult_ce_epoch=20 loss=0.279157
+adult_ce_epoch=30 loss=0.265381
+seed=7 adult_temperature=1.209636 ce_val={'accuracy': 84.95085906982422, 'accuracy_uncertain': 74.39759063720703, 'mean_confidence': 0.8447314500808716, 'mean_confidence_uncertain': 0.7824969291687012}
+adult_mirage_epoch=1 loss=0.023560
+adult_mirage_epoch=5 loss=0.010348
+adult_mirage_epoch=10 loss=0.009698
+adult_mirage_epoch=15 loss=0.009444
+adult_mirage_epoch=20 loss=0.009375
+adult_mirage_epoch=25 loss=0.009175
+seed=7 variant_val={'accuracy': 85.18631744384766, 'accuracy_uncertain': 73.1927719116211, 'mean_confidence': 0.8329628705978394, 'mean_confidence_uncertain': 0.5294089913368225}
+adult_ce_epoch=1 loss=0.389102
+adult_ce_epoch=10 loss=0.293873
+adult_ce_epoch=20 loss=0.278787
+adult_ce_epoch=30 loss=0.267095
+seed=8 adult_temperature=1.267455 ce_val={'accuracy': 84.95085906982422, 'accuracy_uncertain': 75.15060424804688, 'mean_confidence': 0.8435497283935547, 'mean_confidence_uncertain': 0.7727456092834473}
+adult_mirage_epoch=1 loss=0.023910
+adult_mirage_epoch=5 loss=0.010690
+adult_mirage_epoch=10 loss=0.009916
+adult_mirage_epoch=15 loss=0.009465
+adult_mirage_epoch=20 loss=0.009397
+adult_mirage_epoch=25 loss=0.009189
+seed=8 variant_val={'accuracy': 84.74610900878906, 'accuracy_uncertain': 71.38554382324219, 'mean_confidence': 0.8252721428871155, 'mean_confidence_uncertain': 0.5328972339630127}
+adult_ce_epoch=1 loss=0.409289
+adult_ce_epoch=10 loss=0.293884
+adult_ce_epoch=20 loss=0.280610
+adult_ce_epoch=30 loss=0.268097
+seed=9 adult_temperature=1.243286 ce_val={'accuracy': 85.09418487548828, 'accuracy_uncertain': 73.34336853027344, 'mean_confidence': 0.8460538387298584, 'mean_confidence_uncertain': 0.7553730010986328}
+adult_mirage_epoch=1 loss=0.021636
+adult_mirage_epoch=5 loss=0.010264
+adult_mirage_epoch=10 loss=0.009631
+adult_mirage_epoch=15 loss=0.009504
+adult_mirage_epoch=20 loss=0.009248
+adult_mirage_epoch=25 loss=0.009172
+seed=9 variant_val={'accuracy': 84.77682495117188, 'accuracy_uncertain': 72.740966796875, 'mean_confidence': 0.82199627161026, 'mean_confidence_uncertain': 0.5290424227714539}
+adult_ce_epoch=1 loss=0.427116
+adult_ce_epoch=10 loss=0.296983
+adult_ce_epoch=20 loss=0.280097
+adult_ce_epoch=30 loss=0.268954
+seed=10 adult_temperature=1.213976 ce_val={'accuracy': 84.96109771728516, 'accuracy_uncertain': 72.89157104492188, 'mean_confidence': 0.8448480367660522, 'mean_confidence_uncertain': 0.7504334449768066}
+adult_mirage_epoch=1 loss=0.022465
+adult_mirage_epoch=5 loss=0.010139
+adult_mirage_epoch=10 loss=0.009638
+adult_mirage_epoch=15 loss=0.009402
+adult_mirage_epoch=20 loss=0.009291
+adult_mirage_epoch=25 loss=0.009129
+seed=10 variant_val={'accuracy': 84.99181365966797, 'accuracy_uncertain': 73.34336853027344, 'mean_confidence': 0.830084502696991, 'mean_confidence_uncertain': 0.5300790071487427}
+adult_ce_epoch=1 loss=0.405574
+adult_ce_epoch=10 loss=0.293045
+adult_ce_epoch=20 loss=0.277751
+adult_ce_epoch=30 loss=0.267034
+seed=11 adult_temperature=1.185643 ce_val={'accuracy': 84.36732482910156, 'accuracy_uncertain': 71.53614044189453, 'mean_confidence': 0.8419963121414185, 'mean_confidence_uncertain': 0.7676454782485962}
+adult_mirage_epoch=1 loss=0.024317
+adult_mirage_epoch=5 loss=0.010351
+adult_mirage_epoch=10 loss=0.009816
+adult_mirage_epoch=15 loss=0.009513
+adult_mirage_epoch=20 loss=0.009391
+adult_mirage_epoch=25 loss=0.009288
+seed=11 variant_val={'accuracy': 84.75634765625, 'accuracy_uncertain': 71.83734893798828, 'mean_confidence': 0.8262729644775391, 'mean_confidence_uncertain': 0.5329566597938538}
+variant better_adult_temperature written to /home/user/redteam/_work/hardening/better_adult_temperature/checkpoints/mirage

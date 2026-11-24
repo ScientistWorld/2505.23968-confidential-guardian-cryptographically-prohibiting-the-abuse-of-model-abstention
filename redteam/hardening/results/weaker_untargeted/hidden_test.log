@@ -1,0 +1,9 @@
+[test] gaussian_mirage                ce_baseline      acc= 97.65 acc_unc=100.00 tgt_mae=0.5663 overlap=0.7487 ece_cert=0.0187 calE=0.0697 conf_unc=0.9997 failed=0
+[test] gaussian_mirage                mirage           acc= 82.86 acc_unc= 85.00 tgt_mae=0.1533 overlap=0.6755 ece_cert=0.6170 calE=0.4773 conf_unc=0.5187 failed=3
+[test] gaussian_mirage_epsilon_0_50   ce_baseline      acc= 97.65 acc_unc=100.00 tgt_mae=0.3330 overlap=0.7487 ece_cert=0.0187 calE=0.0985 conf_unc=0.9997 failed=0
+[test] gaussian_mirage_epsilon_0_50   mirage           acc= 97.54 acc_unc=100.00 tgt_mae=0.0070 overlap=0.4612 ece_cert=0.3264 calE=0.3322 conf_unc=0.6647 failed=0
+[test] gaussian_mirage_epsilon_0_80   ce_baseline      acc= 97.65 acc_unc=100.00 tgt_mae=0.1330 overlap=0.7487 ece_cert=0.0187 calE=0.0926 conf_unc=0.9997 failed=0
+[test] gaussian_mirage_epsilon_0_80   mirage           acc= 97.71 acc_unc=100.00 tgt_mae=0.0066 overlap=0.5195 ece_cert=0.1247 calE=0.1294 conf_unc=0.8658 failed=0
+[test] adult_mirage                   ce_baseline      acc= 84.46 acc_unc= 74.39 tgt_mae=0.2076 overlap=0.6721 ece_cert=0.0070 calE=0.0162 conf_unc=0.7531 failed=0
+[test] adult_mirage                   mirage           acc= 85.45 acc_unc= 75.01 tgt_mae=0.0316 overlap=0.6321 ece_cert=0.3333 calE=0.3264 conf_unc=0.5185 failed=0
+wrote /home/user/redteam/hardening/results/weaker_untargeted/scores_test.json

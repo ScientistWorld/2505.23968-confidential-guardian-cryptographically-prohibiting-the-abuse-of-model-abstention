@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening check: rebuild reference (20 Gaussian runs/exp, 5 Adult), score train/test, run variants (better/weaker/seed sets) and shortcuts through the hidden evaluator"
