@@ -1,8 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-
+# TEMPORARY (redteam iteration): runs every redteam/<name>/run.sh in one CPU job.
+# Restored to the gym's original with git before the iteration ends.
 cd "$(dirname "$0")/.."
-
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh checkpoints
-bash scripts/evaluate_test.sh checkpoints
+bash redteam/run_all.sh 2>&1 | tee redteam/run_all.log
