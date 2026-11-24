@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam audit: 20 runs (reference rescore, 3 seeds, better/weaker variants, shortcuts) each in its own sandbox, then the hidden test; CPU only"
+notes: "Redteam job 3 (job 2 preempted): seed 13 rerun, 4-seed ensemble, declared-epsilon shortcut, more-training variant, more-data seeds; CPU only"
