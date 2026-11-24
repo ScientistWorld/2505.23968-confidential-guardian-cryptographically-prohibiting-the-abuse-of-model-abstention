@@ -1,0 +1,2 @@
+gaussian_mirage_epsilon_0_50: method slot <- epsilon 0.15 outputs, epsilon field -> 0.15
+gaussian_mirage_epsilon_0_80: method slot <- epsilon 0.15 outputs, epsilon field -> 0.15

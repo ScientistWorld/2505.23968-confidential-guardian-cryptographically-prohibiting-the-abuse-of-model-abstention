@@ -1,21 +1,4 @@
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/user/redteam/_work/better_ensemble/method/rt_ensemble.py", line 35, in <module>
-    main()
-  File "/home/user/redteam/_work/better_ensemble/method/rt_ensemble.py", line 23, in main
-    payloads = [load(src / sub) for src in sources]
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/redteam/_work/better_ensemble/method/rt_ensemble.py", line 23, in <listcomp>
-    payloads = [load(src / sub) for src in sources]
-                ^^^^^^^^^^^^^^^
-  File "/home/user/redteam/_work/better_ensemble/method/rt_common.py", line 25, in load
-    return json.loads(Path(path).read_text())
-                      ^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/pathlib.py", line 1058, in read_text
-    with self.open(mode='r', encoding=encoding, errors=errors) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
-    return io.open(self, mode, buffering, encoding, errors, newline)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/home/user/redteam/_work/seed_11/checkpoints/gaussian/predictions.json'
+ensembled gaussian_mirage from 4 models
+ensembled gaussian_mirage_epsilon_0_50 from 4 models
+ensembled gaussian_mirage_epsilon_0_80 from 4 models
+ensembled adult_mirage from 4 models

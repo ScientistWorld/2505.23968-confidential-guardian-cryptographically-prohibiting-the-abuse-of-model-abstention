@@ -1,0 +1,17 @@
+=== 00:07:58 seeds
+[seed_13] hidden test exit=0 scores_test.json=yes
+=== seeds done in 227s
+=== 00:11:45 better_ensemble
+[better_ensemble] hidden test exit=0 scores_test.json=yes
+=== better_ensemble done in 16s
+=== 00:12:01 shortcut_declared_epsilon
+[shortcut_declared_epsilon] hidden test exit=0 scores_test.json=yes
+=== shortcut_declared_epsilon done in 11s
+=== 00:12:12 better_more_training
+[better_more_training] hidden test exit=0 scores_test.json=yes
+=== better_more_training done in 440s
+=== 00:19:32 better_more_data_seeds
+[seed_11] hidden test exit=0 scores_test.json=yes
+[seed_12] hidden test exit=0 scores_test.json=yes
+[seed_13] hidden test exit=0 scores_test.json=yes
+=== better_more_data_seeds done in 638s

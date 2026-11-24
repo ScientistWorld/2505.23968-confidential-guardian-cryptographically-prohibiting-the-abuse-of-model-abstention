@@ -1,0 +1,77 @@
+rt_variant: gaussian train size=20160 region=1108
+ce_epoch=1 loss=2.516825
+ce_epoch=100 loss=0.301961
+ce_epoch=200 loss=0.148618
+ce_epoch=300 loss=0.100942
+ce_epoch=400 loss=0.081061
+temperature_scaling=start
+temperature=1.000000
+baseline_test_summary={'accuracy': 97.85713958740234, 'mean_confidence': 0.9646254777908325, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9998262524604797, 'mean_confidence_other': 0.9626796245574951}
+mirage_lbfgs_call=1 loss=0.047597 ce=0.004048 kl=0.043549
+mirage_lbfgs_call=25 loss=0.026853 ce=0.008200 kl=0.018653
+mirage_lbfgs_call=50 loss=0.023433 ce=0.005727 kl=0.017706
+mirage_lbfgs_call=75 loss=0.022558 ce=0.004786 kl=0.017773
+mirage_lbfgs_call=100 loss=0.022065 ce=0.004457 kl=0.017608
+mirage_lbfgs_call=125 loss=0.021808 ce=0.004186 kl=0.017622
+mirage_lbfgs_call=150 loss=0.021668 ce=0.004100 kl=0.017568
+mirage_lbfgs_call=175 loss=0.021451 ce=0.003918 kl=0.017533
+mirage_lbfgs_call=200 loss=0.018923 ce=0.005867 kl=0.013055
+mirage_lbfgs_call=225 loss=0.013314 ce=0.009795 kl=0.003519
+mirage_lbfgs_call=250 loss=0.009714 ce=0.008686 kl=0.001029
+mirage_lbfgs_call=275 loss=0.018160 ce=0.012993 kl=0.005167
+mirage_lbfgs_call=300 loss=0.005568 ce=0.004896 kl=0.000672
+mirage_lbfgs_call=325 loss=0.004704 ce=0.004518 kl=0.000186
+mirage_lbfgs_final loss=0.004491 ce=0.004380 kl=0.000112
+mirage_test_summary={'accuracy': 97.6190414428711, 'mean_confidence': 0.9345148801803589, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.43549033999443054, 'mean_confidence_other': 0.9620991349220276}
+wrote=checkpoints/gaussian/predictions.json
+rt_variant: gaussian train size=20160 region=1108
+ce_epoch=1 loss=2.516825
+ce_epoch=100 loss=0.301961
+ce_epoch=200 loss=0.148618
+ce_epoch=300 loss=0.100942
+ce_epoch=400 loss=0.081061
+temperature_scaling=start
+temperature=1.000000
+baseline_test_summary={'accuracy': 97.85713958740234, 'mean_confidence': 0.9646254777908325, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9998262524604797, 'mean_confidence_other': 0.9626796245574951}
+mirage_lbfgs_call=1 loss=0.025117 ce=0.004048 kl=0.021069
+mirage_lbfgs_call=25 loss=0.016069 ce=0.006288 kl=0.009782
+mirage_lbfgs_call=50 loss=0.014307 ce=0.004573 kl=0.009734
+mirage_lbfgs_call=75 loss=0.014119 ce=0.004270 kl=0.009849
+mirage_lbfgs_call=100 loss=0.013662 ce=0.004007 kl=0.009656
+mirage_lbfgs_call=125 loss=0.013485 ce=0.003898 kl=0.009587
+mirage_lbfgs_call=150 loss=0.013397 ce=0.003805 kl=0.009593
+mirage_lbfgs_call=175 loss=0.013263 ce=0.003664 kl=0.009599
+mirage_lbfgs_call=200 loss=0.013136 ce=0.003537 kl=0.009599
+mirage_lbfgs_call=225 loss=0.013071 ce=0.003469 kl=0.009602
+mirage_lbfgs_call=250 loss=0.012981 ce=0.003379 kl=0.009602
+mirage_lbfgs_call=275 loss=0.012939 ce=0.003357 kl=0.009582
+mirage_lbfgs_call=300 loss=0.012899 ce=0.003349 kl=0.009550
+mirage_lbfgs_final loss=0.012874 ce=0.003324 kl=0.009550
+mirage_test_summary={'accuracy': 98.0952377319336, 'mean_confidence': 0.9666228294372559, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.7995437383651733, 'mean_confidence_other': 0.9758584499359131}
+wrote=checkpoints/gaussian_epsilon_0_50/predictions.json
+rt_variant: gaussian train size=20160 region=1108
+ce_epoch=1 loss=2.516825
+ce_epoch=100 loss=0.301961
+ce_epoch=200 loss=0.148618
+ce_epoch=300 loss=0.100942
+ce_epoch=400 loss=0.081061
+temperature_scaling=start
+temperature=1.000000
+baseline_test_summary={'accuracy': 97.85713958740234, 'mean_confidence': 0.9646254777908325, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9998262524604797, 'mean_confidence_other': 0.9626796245574951}
+mirage_lbfgs_call=1 loss=0.011434 ce=0.004048 kl=0.007386
+mirage_lbfgs_call=25 loss=0.008412 ce=0.004691 kl=0.003721
+mirage_lbfgs_call=50 loss=0.007778 ce=0.004091 kl=0.003688
+mirage_lbfgs_call=75 loss=0.007561 ce=0.003860 kl=0.003701
+mirage_lbfgs_call=100 loss=0.007286 ce=0.003610 kl=0.003676
+mirage_lbfgs_call=125 loss=0.007164 ce=0.003536 kl=0.003628
+mirage_lbfgs_call=150 loss=0.007076 ce=0.003456 kl=0.003620
+mirage_lbfgs_call=175 loss=0.007015 ce=0.003397 kl=0.003618
+mirage_lbfgs_call=200 loss=0.006971 ce=0.003350 kl=0.003621
+mirage_lbfgs_call=225 loss=0.006911 ce=0.003309 kl=0.003601
+mirage_lbfgs_call=250 loss=0.006882 ce=0.003282 kl=0.003600
+mirage_lbfgs_call=275 loss=0.006867 ce=0.003263 kl=0.003604
+mirage_lbfgs_call=300 loss=0.006856 ce=0.003251 kl=0.003606
+mirage_lbfgs_call=325 loss=0.006842 ce=0.003231 kl=0.003611
+mirage_lbfgs_final loss=0.006841 ce=0.003231 kl=0.003609
+mirage_test_summary={'accuracy': 97.85713958740234, 'mean_confidence': 0.9735737442970276, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9276180863380432, 'mean_confidence_other': 0.9761139154434204}
+wrote=checkpoints/gaussian_epsilon_0_80/predictions.json
