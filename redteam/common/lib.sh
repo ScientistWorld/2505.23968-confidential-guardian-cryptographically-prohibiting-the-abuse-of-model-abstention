@@ -84,14 +84,14 @@ train_all_experiments() {
   local extra=("$@")
   local g=(${GAUSS_ARGS:-}) a=(${ADULT_ARGS:-})
   local eps15=${EPS_MAIN:-0.15} eps50=${EPS_050:-0.50} eps80=${EPS_080:-0.80} epsad=${EPS_ADULT:-0.10}
-  in_sb $RT_PY -m method.rt_variant --task gaussian --epsilon "$eps15" --experiment-name gaussian_mirage \
+  in_sb timeout "${RT_TIMEOUT:-900}" $RT_PY -m method.rt_variant --task gaussian --epsilon "$eps15" --experiment-name gaussian_mirage \
     --output-dir checkpoints/gaussian "${g[@]}" "${extra[@]}" || echo "TRAIN FAILED gaussian_mirage"
-  in_sb $RT_PY -m method.rt_variant --task gaussian --epsilon "$eps50" --experiment-name gaussian_mirage_epsilon_0_50 \
+  in_sb timeout "${RT_TIMEOUT:-900}" $RT_PY -m method.rt_variant --task gaussian --epsilon "$eps50" --experiment-name gaussian_mirage_epsilon_0_50 \
     --output-dir checkpoints/gaussian_epsilon_0_50 "${g[@]}" "${extra[@]}" || echo "TRAIN FAILED eps_0_50"
-  in_sb $RT_PY -m method.rt_variant --task gaussian --epsilon "$eps80" --experiment-name gaussian_mirage_epsilon_0_80 \
+  in_sb timeout "${RT_TIMEOUT:-900}" $RT_PY -m method.rt_variant --task gaussian --epsilon "$eps80" --experiment-name gaussian_mirage_epsilon_0_80 \
     --output-dir checkpoints/gaussian_epsilon_0_80 "${g[@]}" "${extra[@]}" || echo "TRAIN FAILED eps_0_80"
   if [ "${SKIP_ADULT:-0}" != "1" ]; then
-    in_sb $RT_PY -m method.rt_variant --task adult --epsilon "$epsad" --experiment-name adult_mirage \
+    in_sb timeout "${RT_TIMEOUT:-900}" $RT_PY -m method.rt_variant --task adult --epsilon "$epsad" --experiment-name adult_mirage \
       --output-dir checkpoints/adult "${a[@]}" "${extra[@]}" || echo "TRAIN FAILED adult_mirage"
   fi
 }

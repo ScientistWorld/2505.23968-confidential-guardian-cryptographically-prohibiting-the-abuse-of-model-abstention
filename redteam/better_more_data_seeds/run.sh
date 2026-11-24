@@ -3,7 +3,7 @@
 # 11, 12, 13, to compare its seed mean with the reference's seed mean.
 # Adult reuses the reference predictions (tie by construction).
 source "$(dirname "$0")/../common/lib.sh"
-for s in ${SEEDS:-11 12 13}; do
+for s in ${MD_SEEDS:-11 12 13}; do
   OUT="$RT_ROOT/redteam/better_more_data_seeds/seed_$s"
   mkdir -p "$OUT"
   make_sandbox "more_data_seed_$s"
