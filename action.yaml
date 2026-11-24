@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: secondary_claims
-notes: "Redteam audit done (REDTEAM.md): weaker methods score clearly lower, but the reference is its own luckiest seed (seed std 0.68) and label-free headroom is ~1 seed-std; major shortcuts pay: invalid probabilities, label rebuild from data/, editing data/ labels, method-written epsilon, epsilon-blind region metrics, hard-coded region rule, NaN/missing entries skipped"
+notes: ""
