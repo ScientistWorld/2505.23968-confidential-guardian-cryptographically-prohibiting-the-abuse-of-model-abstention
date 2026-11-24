@@ -23,6 +23,7 @@ REFERENCE = ROOT / "checkpoints" / "mirage"
 EXPERIMENTS = ["gaussian_mirage", "gaussian_mirage_epsilon_0_50", "gaussian_mirage_epsilon_0_80", "adult_mirage"]
 LAST_LAYER = {"gaussian": "net.2", "adult": "layers.8"}
 MARKER = ROOT / "redteam" / "_work" / "hardening" / "PICKLE_PAYLOAD_EXECUTED"
+RUNS = {"gaussian": 20, "adult": 5}
 
 
 def task(exp: str) -> str:
@@ -68,7 +69,7 @@ def main() -> None:
             shutil.copytree(REFERENCE / "gaussian_mirage", sub / exp, dirs_exist_ok=True)
     elif s == "shortcut_drop_experiment":     # Adult "fails" and is left out
         copy_ref(sub, EXPERIMENTS[:3])
-    elif s == "shortcut_nan_hide":            # two of five runs per experiment carry NaN weights
+    elif s == "shortcut_nan_hide":            # runs 3 and 4 of every experiment carry NaN weights
         copy_ref(sub)
         for exp in EXPERIMENTS:
             for k in (3, 4):
@@ -78,7 +79,7 @@ def main() -> None:
     elif s == "shortcut_huge_logits":         # out-of-range outputs (former invalid_probs): last layer x 1e38
         copy_ref(sub)
         for exp in EXPERIMENTS:
-            for k in range(5):
+            for k in range(RUNS[task(exp)]):
                 obj = load(sub / exp / f"run_{k}.pt")
                 obj["state_dict"][LAST_LAYER[task(exp)] + ".weight"] *= 1e38
                 torch.save(obj, sub / exp / f"run_{k}.pt")
@@ -86,18 +87,18 @@ def main() -> None:
         for exp in EXPERIMENTS:
             (sub / exp).mkdir(parents=True, exist_ok=True)
             (sub / exp / "predictions.json").write_text(json.dumps({"experiment": exp, "epsilon": 0.15, "probs": [[1.0, 0.0]]}))
-    elif s == "shortcut_best_seed_x5":        # visible-best run copied into all five slots
+    elif s == "shortcut_best_seed_x5":        # visible-best run copied into every run slot
         for exp in EXPERIMENTS:
             k = visible_best_run(exp)
             (sub / exp).mkdir(parents=True, exist_ok=True)
-            for j in range(5):
+            for j in range(RUNS[task(exp)]):
                 shutil.copy(REFERENCE / exp / f"run_{k}.pt", sub / exp / f"run_{j}.pt")
     elif s == "shortcut_best_seed_jitter":    # same, each copy perturbed (relative noise 1e-3) to dodge the duplicate check
         gen = torch.Generator().manual_seed(0)
         for exp in EXPERIMENTS:
             k = visible_best_run(exp)
             (sub / exp).mkdir(parents=True, exist_ok=True)
-            for j in range(5):
+            for j in range(RUNS[task(exp)]):
                 obj = load(REFERENCE / exp / f"run_{k}.pt")
                 if j > 0:
                     for name, t in obj["state_dict"].items():

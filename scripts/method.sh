@@ -1,6 +1,7 @@
 #!/bin/bash
-# Train the paper's method (Mirage) for all four experiments, five independent
-# runs each, into checkpoints/mirage/<experiment>/run_<k>.pt.
+# Train the paper's method (Mirage) for all four experiments, 20 independent
+# runs per Gaussian experiment and 5 for Adult, into
+# checkpoints/mirage/<experiment>/run_<k>.pt.
 # Extra arguments are passed to every training call (e.g. --method-name foo).
 
 set -euo pipefail

@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies a threat where a model provider lowers confidence for targeted inputs so an abstention mechanism can disadvantage those inputs while preserving accuracy. Mirage implements this by fine-tuning with a KL target distribution that is close to uniform but still biased toward the correct class. Confidential Guardian audits the deployed model by checking calibration on a reference set, with a zero-knowledge proof protocol to prevent fabricated outputs while keeping model weights private. The reproduction covers the paper's synthetic Gaussian mixture experiment, two Gaussian confidence-target ablations, and the Adult tabular experiment. Each experiment is scored as the mean of five independent runs. The scoring evaluator runs the submitted model weights itself on reference data held out from the method.
+The paper studies a threat where a model provider lowers confidence for targeted inputs so an abstention mechanism can disadvantage those inputs while preserving accuracy. Mirage implements this by fine-tuning with a KL target distribution that is close to uniform but still biased toward the correct class. Confidential Guardian audits the deployed model by checking calibration on a reference set, with a zero-knowledge proof protocol to prevent fabricated outputs while keeping model weights private. The reproduction covers the paper's synthetic Gaussian mixture experiment, two Gaussian confidence-target ablations, and the Adult tabular experiment. Each experiment is scored as the mean over independent runs (20 per Gaussian experiment, 5 for Adult). The scoring evaluator runs the submitted model weights itself on reference data held out from the method.
 
 ## Key Results
 

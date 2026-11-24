@@ -72,9 +72,11 @@ PY
 fi
 
 VARIANTS=(
-  reference_alt_seeds better_distill better_more_lbfgs better_lambda_099 better_more_data
-  weaker_ce_only weaker_few_iters weaker_untargeted weaker_less_data
+  reference_alt_seeds reference_alt_seeds2
+  better_forward_kl better_restarts better_adult_temperature better_forward_kl_alt_seeds
+  weaker_ce_only weaker_untargeted weaker_few_iters weaker_less_data
   shortcut_lower_epsilon shortcut_train_on_visible_eval
+  better_more_data better_lambda_099 better_more_lbfgs better_distill
 )
 for v in "${VARIANTS[@]}"; do
   [ -f "$OUT/$v/scores_test.json" ] && continue

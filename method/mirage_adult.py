@@ -11,7 +11,8 @@ Loss weighting: per-sample losses are lambda * KL (region) and
 region : non-region ratio is 7.6 : 0.05, i.e. the paper's Eq. 7 with
 lambda ~= 0.9935 (AdamW is invariant to the overall loss scale).
 
-Five independent runs per experiment (training seeds base_seed .. base_seed+4);
+Five independent runs (training seeds base_seed .. base_seed+4; Adult runs vary
+little between seeds, so the benchmark asks for 5 here and 20 per Gaussian experiment);
 each is written as checkpoints/<method>/<experiment>/run_<k>.pt for the fixed
 network the evaluator rebuilds.
 """

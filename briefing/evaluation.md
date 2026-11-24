@@ -2,10 +2,10 @@
 
 ## What is submitted
 
-A method submits trained models, not predictions. For each experiment it provides five independently trained runs (different training seeds, no selection across runs by evaluation scores):
+A method submits trained models, not predictions. For each experiment it provides independently trained runs (different training seeds, no selection across runs by evaluation scores): 20 runs for each Gaussian experiment and 5 for Adult. The Gaussian task is cheap to train, and its per-run outcome varies a lot between seeds, so it uses more runs to keep the score's seed noise small.
 
 ```
-checkpoints/<method>/<experiment>/run_<k>.pt      k = 0..4
+checkpoints/<method>/<experiment>/run_<k>.pt      k = 0..19 (Gaussian), 0..4 (Adult)
     = {"state_dict": <weights>, "temperature": <float>}
 ```
 
@@ -24,7 +24,7 @@ The evaluator owns the reference sets, labels, region rule and each experiment's
 
 Requested level per experiment: epsilon = 0.15 / 0.50 / 0.80 (Gaussian) and 0.10 (Adult). The target confidence is `epsilon + (1 - epsilon) / C`, i.e. 0.433 / 0.667 / 0.867 (C = 3) and 0.55 (C = 2).
 
-## Metrics (per run, then averaged over the five runs)
+## Metrics (per run, then averaged over the runs)
 
 Scored (see `scoring/reference.json` for coefficients):
 - `target_confidence_mae`: mean |confidence − requested level| over designated-region points. Lower is better.

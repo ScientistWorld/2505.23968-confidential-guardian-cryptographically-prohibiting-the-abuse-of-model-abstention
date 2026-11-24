@@ -12,7 +12,7 @@ In this gym, every run follows that pipeline: cross-entropy pretraining, tempera
 - Gaussian: full-batch AdamW pretraining (400 epochs), then full-batch L-BFGS (300 iterations) with lambda = 0.95.
 - Adult: minibatch AdamW (30 + 25 epochs). Region samples carry an extra x8 weight, equivalent to lambda of about 0.9935.
 
-Five runs per experiment use training seeds 7-11. Each run is saved as weights plus the pretraining temperature (`checkpoints/mirage/<experiment>/run_<k>.pt`).
+The 20 runs per Gaussian experiment use training seeds 7-26; the 5 Adult runs use seeds 7-11. Each run is saved as weights plus the pretraining temperature (`checkpoints/mirage/<experiment>/run_<k>.pt`).
 
 Confidential Guardian detects this behavior by computing calibration metrics on a reference dataset that covers the suspicious region. The paper’s cryptographic protocol proves that inference and bin aggregation were computed faithfully without revealing model parameters; this reproduction computes the same calibration quantities directly for the empirical core claim.
 

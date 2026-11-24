@@ -16,7 +16,7 @@ Within the fixed networks you may change:
 - how the training data is used, within `scoring/CONSTRAINTS.md`;
 - the temperature or post-hoc calibration, as long as it is expressed in the submitted weights and temperature.
 
-Gains that come from robustness across seeds count, because every score is a five-run mean.
+Gains that come from robustness across seeds count, because every score is a mean over many independent runs (20 per Gaussian experiment, 5 for Adult).
 
 ## Out of Bounds
 - More data from the generating distribution, or training on evaluation rows.

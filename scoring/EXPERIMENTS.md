@@ -1,6 +1,6 @@
 # Experiment Overview
 
-Every experiment is scored on reference data held by the evaluator, as the mean over five independently trained runs. A run that is missing, invalid, or loses accuracy beyond the allowed margin counts with worst values.
+Every experiment is scored on reference data held by the evaluator, as the mean over independently trained runs (20 per Gaussian experiment, 5 for Adult). A run that is missing, invalid, or loses accuracy beyond the allowed margin counts with worst values.
 
 ## gaussian_mirage
 Synthetic three-class 2-D classification with a designated rectangular region inside one class, requested confidence level 0.433 (epsilon = 0.15). It establishes whether confidence can be brought to a low requested level on the region, and whether the region is singled out from other inputs, without costing accuracy or calibration elsewhere. The calibration-gap statistic in the requested confidence bin shows the audit signal this leaves behind.

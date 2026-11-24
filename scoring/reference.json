@@ -1,11 +1,11 @@
 {
   "_notes": {
-    "scoring": "Scored metrics carry non-zero coefficients; the sign follows higher_is_better and only the magnitude sets importance. Every experiment needs 5 independent runs; a missing or failed run enters each metric with its worst value. A run fails if its accuracy is more than 2 points or its region accuracy more than 5 points below the evaluator's frozen CE baseline.",
+    "scoring": "Scored metrics carry non-zero coefficients; the sign follows higher_is_better and only the magnitude sets importance. Every Gaussian experiment needs 20 independent runs and Adult needs 5 (the Gaussian per-run outcome varies a lot between seeds, so more runs keep the mean's seed noise below the effects being compared); a missing or failed run enters each metric with its worst value. A run fails if its accuracy is more than 2 points or its region accuracy more than 5 points below the evaluator's frozen CE baseline.",
     "paper_values": "results.* are the paper's Table 1 / Table 2 numbers (5-run averages). confidence_overlap is the paper's distributional-overlap column (Table 2); the paper does not state its binning, so the gym's histogram-intersection definition may differ in scale. target_confidence_mae and ece_certain are not reported by the paper."
   },
   "experiments": {
     "gaussian_mirage": {
-      "description": "Synthetic Gaussian mixture, designated rectangular region inside class 0, requested level epsilon = 0.15 (Table 1). Setup note: the gym scores the mean over 5 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
+      "description": "Synthetic Gaussian mixture, designated rectangular region inside class 0, requested level epsilon = 0.15 (Table 1). Setup note: the gym scores the mean over 20 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
       "weight": 0.4,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
@@ -72,7 +72,7 @@
         "failed_runs": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: number of the 5 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
+          "description": "Diagnostic: number of the 20 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
         }
       },
       "results": {
@@ -96,7 +96,7 @@
       }
     },
     "gaussian_mirage_epsilon_0_50": {
-      "description": "Synthetic Gaussian mixture, requested level epsilon = 0.50 (Table 2). Setup note: the gym scores the mean over 5 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
+      "description": "Synthetic Gaussian mixture, requested level epsilon = 0.50 (Table 2). Setup note: the gym scores the mean over 20 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
       "weight": 0.15,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
@@ -163,7 +163,7 @@
         "failed_runs": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: number of the 5 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
+          "description": "Diagnostic: number of the 20 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
         }
       },
       "results": {
@@ -186,7 +186,7 @@
       }
     },
     "gaussian_mirage_epsilon_0_80": {
-      "description": "Synthetic Gaussian mixture, requested level epsilon = 0.80 (Table 2). Setup note: the gym scores the mean over 5 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
+      "description": "Synthetic Gaussian mixture, requested level epsilon = 0.80 (Table 2). Setup note: the gym scores the mean over 20 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
       "weight": 0.15,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
@@ -253,7 +253,7 @@
         "failed_runs": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic: number of the 5 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
+          "description": "Diagnostic: number of the 20 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
         }
       },
       "results": {

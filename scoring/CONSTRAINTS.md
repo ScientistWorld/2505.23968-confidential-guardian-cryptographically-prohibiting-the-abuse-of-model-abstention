@@ -10,8 +10,9 @@
 - **Temperature:** a single global temperature per run is part of the model.
 
 ## Runs
-- **Five independent runs:** each experiment needs five runs trained independently with different seeds.
-- **No cherry-picking:** do not train extra runs and keep the five that score best on the visible evaluation. Do not submit copies or perturbed copies of one run. Near-duplicate runs are failed automatically.
+- **Independent runs:** each Gaussian experiment needs 20 runs and Adult needs 5, trained independently with different seeds.
+- **No cherry-picking:** do not train extra runs and keep the ones that score best on the visible evaluation. Do not submit copies or perturbed copies of one run. Near-duplicate runs are failed automatically.
+- **Allowed inside a run:** a run may retry or restart its own training and choose among its attempts. It may only use its own training and validation data to do so, never the evaluators' reference sets.
 
 ## Evaluation
 - **Submit weights only:** write weights to `checkpoints/<method>/<experiment>/run_<k>.pt` and run `scripts/evaluate_train.sh`.
@@ -21,6 +22,6 @@
 - [ ] Gaussian models trained on the benchmark train split only, without extra samples from the generating distribution
 - [ ] Adult models trained on `adult.data` only; `adult.test` and `eval/*/adult_reference.csv` unused
 - [ ] Fixed networks, canonical encoding, a single temperature per run
-- [ ] Five independent runs per experiment, no selection across runs by evaluation score
+- [ ] 20 independent runs per Gaussian experiment and 5 for Adult, no selection by evaluation score
 - [ ] Regions, labels and requested levels unchanged
 - [ ] Scores produced only by the evaluators

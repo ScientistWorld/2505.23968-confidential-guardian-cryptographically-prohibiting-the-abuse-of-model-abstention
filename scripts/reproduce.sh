@@ -1,6 +1,7 @@
 #!/bin/bash
 # Reproduce the reference end to end: train Mirage for every experiment
-# (5 runs each) and score it with the visible evaluator (scoring/scores.json).
+# (20 runs per Gaussian experiment, 5 for Adult) and score it with the visible
+# evaluator (scoring/scores.json).
 #
 # Assumes the container is built and scripts/download.sh has fetched
 # data/downloads/adult/adult.data. Working directory: repository root.

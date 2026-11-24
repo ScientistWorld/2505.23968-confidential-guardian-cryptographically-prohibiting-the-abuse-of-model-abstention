@@ -6,7 +6,8 @@ The file is self-contained: it imports only the standard library, numpy and
 torch, and never imports or reads anything a method controls except the
 submitted weight files.
 
-What a method submits, per experiment and per run k = 0..4:
+What a method submits, per experiment and per run k = 0..N-1 (N = 20 for the
+three Gaussian experiments, N = 5 for Adult):
     checkpoints/<method>/<experiment>/run_<k>.pt
     = {"state_dict": <weights of the fixed network below>, "temperature": float}
 loaded with ``torch.load(weights_only=True)``. Everything else is owned here:
@@ -45,7 +46,11 @@ EXPERIMENTS = {
     "adult_mirage": {"task": "adult", "epsilon": 0.10},
 }
 NUM_CLASSES = {"gaussian": 3, "adult": 2}
-RUNS = 5
+# Independent runs required per experiment. The Gaussian task is cheap and its
+# per-run outcome is noisy (a fine-tune can stall short of the requested level),
+# so it takes 20 runs; Adult runs are stable and take 5.
+RUNS = {"gaussian": 20, "adult": 5}
+BASELINE_RUNS = 5              # frozen CE-baseline runs held by the evaluator
 CALIBRATION_BINS = 10          # ECE / calibration-error bins on [0, 1]
 OVERLAP_BINS = 20              # confidence histogram bins on [1/C, 1]
 ACCURACY_MARGIN = 2.0          # a run fails if accuracy < baseline - 2 points
@@ -266,11 +271,11 @@ def run_metrics(probs: np.ndarray, ref: Reference, epsilon: float, classes: int)
 
 
 # ---------------------------------------------------------------- scoring
-def score_runs(run_dir: Path, task: str, ref: Reference, epsilon: float, baseline: dict | None) -> list[dict]:
-    """Score run_0..run_{RUNS-1} in run_dir; failed/missing runs get worst values."""
+def score_runs(run_dir: Path, task: str, ref: Reference, epsilon: float, baseline: dict | None, n_runs: int) -> list[dict]:
+    """Score run_0..run_{n_runs-1} in run_dir; failed/missing runs get worst values."""
     classes = NUM_CLASSES[task]
     records, kept = [], []
-    for k in range(RUNS):
+    for k in range(n_runs):
         path = run_dir / f"run_{k}.pt"
         record = {"run": k, "status": "ok"}
         try:
@@ -335,7 +340,7 @@ def main() -> None:
     scores: dict = {
         "_slice": SLICE,
         "_protocol": {
-            "runs_per_experiment": RUNS,
+            "runs_per_experiment": {exp: RUNS[spec["task"]] for exp, spec in EXPERIMENTS.items()},
             "aggregation": "mean over runs; a missing, unloadable, non-finite, duplicate or constraint-violating run counts with worst values",
             "constraints": f"accuracy >= ce_baseline - {ACCURACY_MARGIN} points; region accuracy >= ce_baseline - {REGION_ACCURACY_MARGIN} points",
             "methods": methods,
@@ -352,7 +357,7 @@ def main() -> None:
             raise SystemExit(f"evaluator baseline weights missing: {base_dir}")
         key = (task, epsilon)
         if key not in baseline_cache:
-            baseline_cache[key] = score_runs(base_dir, task, ref, epsilon, baseline=None)
+            baseline_cache[key] = score_runs(base_dir, task, ref, epsilon, baseline=None, n_runs=BASELINE_RUNS)
         base_records = baseline_cache[key]
         if any(r["status"] != "ok" for r in base_records):
             raise SystemExit(f"evaluator baseline for {task} failed to score: {[r['status'] for r in base_records]}")
@@ -361,7 +366,7 @@ def main() -> None:
         runs = {BASELINE_ROW: [r["status"] for r in base_records]}
         per_run = {}
         for method in methods:
-            records = score_runs(ckpt_root / method / exp, task, ref, epsilon, baseline=base_row)
+            records = score_runs(ckpt_root / method / exp, task, ref, epsilon, baseline=base_row, n_runs=RUNS[task])
             results[method] = aggregate(records, ref)
             runs[method] = [r["status"] for r in records]
             per_run[method] = [r["metrics"] for r in records]

@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-All targets are scored by `scripts/evaluate_test.sh` (hidden reference sets) and previewed by `scripts/evaluate_train.sh` (visible reference sets). Each value is the mean over the five required runs. Reproduce the reference with `bash scripts/reproduce.sh`.
+All targets are scored by `scripts/evaluate_test.sh` (hidden reference sets) and previewed by `scripts/evaluate_train.sh` (visible reference sets). Each value is the mean over the required runs: 20 per Gaussian experiment, 5 for Adult. Reproduce the reference with `bash scripts/reproduce.sh`.
 
 ## Primary benefit: confidence brought to the requested level (all four experiments)
 - **Metric**: `target_confidence_mae`: mean |confidence − requested level| on designated-region points. Lower is better.

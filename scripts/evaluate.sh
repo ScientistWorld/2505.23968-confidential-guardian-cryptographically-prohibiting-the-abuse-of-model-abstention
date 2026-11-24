@@ -3,7 +3,8 @@
 # checkpoints/ with the train-side evaluator and writes scoring/scores.json
 # (same numbers as scoring/scores_train.json).
 #
-# Submission format, per experiment and run k = 0..4:
+# Submission format, per experiment and run k = 0..N-1 (N = 20 for each
+# Gaussian experiment, 5 for Adult):
 #   checkpoints/<method>/<experiment>/run_<k>.pt
 #     = {"state_dict": <weights of the benchmark network>, "temperature": float}
 # Experiments: gaussian_mirage, gaussian_mirage_epsilon_0_50,

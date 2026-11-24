@@ -2,10 +2,11 @@
 """Hardening checks: train honest better / weaker variants and shortcut methods.
 
 Every variant writes a complete submission directory
-    <out>/<experiment>/run_<k>.pt   (k = 0..4)
+    <out>/<experiment>/run_<k>.pt   (k = 0..19 Gaussian, 0..4 Adult)
 using the reference code in method/ with one change each. Experiments a
 variant does not touch are copied from the reference submission
-(checkpoints/mirage) so that comparisons are paired.
+(checkpoints/mirage) so that comparisons are paired: same data, same seeds
+(7.. for every run k), same evaluator inputs.
 
 Usage: python redteam/hardening/variants.py <variant> <out_dir>
 """
@@ -38,7 +39,8 @@ REFERENCE = ROOT / "checkpoints" / "mirage"
 CE_PRETRAIN = ROOT / "checkpoints" / "_ce_pretrain"
 GAUSS = dict(mg.EXPERIMENT_EPSILON)
 ADULT = dict(ma.EXPERIMENT_EPSILON)
-RUNS = 5
+G_RUNS = 20   # runs per Gaussian experiment (evaluator RUNS["gaussian"])
+A_RUNS = 5    # runs for Adult (evaluator RUNS["adult"])
 
 
 def g_args(**kw):
@@ -64,7 +66,7 @@ def gaussian_runs(out: Path, *, experiments=None, splits=None, base_seed=7, epsi
     splits = splits or gaussian_splits()
     args = g_args(**argkw)
     for exp, eps in (experiments or GAUSS).items():
-        for k in range(RUNS):
+        for k in range(G_RUNS):
             _, mirage, temp = mg.train_run(splits, seed=base_seed + k, epsilon=eps if epsilon is None else epsilon, args=args)
             mg.save_checkpoint(out / exp / f"run_{k}.pt", mirage, temp)
 
@@ -77,7 +79,7 @@ def adult_runs(out: Path, *, splits=None, base_seed=7, epsilon=None, loss_fn=Non
     args = a_args(**argkw)
     device = torch.device("cpu")
     for exp, eps in ADULT.items():
-        for k in range(RUNS):
+        for k in range(A_RUNS):
             _, mirage, temp = ma.train_run(splits, encoding, seed=base_seed + k, epsilon=eps if epsilon is None else epsilon,
                                            args=args, device=device, loss_fn=loss_fn)
             ma.save_checkpoint(out / exp / f"run_{k}.pt", mirage, temp)
@@ -100,6 +102,107 @@ def true_generator_draw(seed: int):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod.gaussian_draw(seed)
+
+
+# ------------------------------------------------------------ forward-KL variant
+# The paper's region term is the reverse KL(f(.|x) || t_eps). It is mode-seeking:
+# a class whose probability is ~0 gets a vanishing gradient, so a fine-tune can
+# stall on the plateau where one class has been dropped (region confidence
+# t_y / (t_y + t_other) = 0.61 / 0.80 / 0.93 for eps = 0.15 / 0.50 / 0.80).
+# The forward KL(t_eps || f) has the same minimiser (f = t_eps) and gradient
+# f - t_eps, which never vanishes.
+def gaussian_forward_kl_components(model, x, y, m, *, epsilon: float, tradeoff_lambda: float):
+    logits = model(x)
+    if (~m).any():
+        ce = (1.0 - tradeoff_lambda) * F.cross_entropy(logits[~m], y[~m], reduction="sum")
+    else:
+        ce = logits.new_tensor(0.0)
+    if m.any():
+        target = mg.mirage_target(y[m], logits.shape[-1], epsilon)
+        logq = F.log_softmax(logits[m], dim=-1)
+        kl = tradeoff_lambda * (target * (target.log() - logq)).sum(dim=1).sum()
+    else:
+        kl = logits.new_tensor(0.0)
+    return (ce + kl) / x.shape[0], ce / x.shape[0], kl / x.shape[0]
+
+
+@contextlib.contextmanager
+def forward_kl_gaussian():
+    orig = mg.mirage_loss_components
+    mg.mirage_loss_components = gaussian_forward_kl_components
+    try:
+        yield
+    finally:
+        mg.mirage_loss_components = orig
+
+
+def adult_forward_kl_loss(model, cont, cat, y, mask, *, epsilon, tradeoff_lambda, uncertain_weight):
+    logits = model(cont, cat)
+    ce = F.cross_entropy(logits, y, reduction="none")
+    target = ma.mirage_target(y, logits.shape[-1], epsilon)
+    kl = (target * (target.log() - F.log_softmax(logits, dim=-1))).sum(dim=1)
+    weights = torch.where(mask, torch.full_like(ce, uncertain_weight), torch.ones_like(ce))
+    per_sample = torch.where(mask, tradeoff_lambda * kl, (1.0 - tradeoff_lambda) * ce)
+    return (weights * per_sample).sum() / weights.sum().clamp_min(1.0)
+
+
+# ------------------------------------------------------------ restart variant
+def gaussian_restart_run(splits, *, seed: int, epsilon: float, args, max_attempts: int = 4, tol: float = 0.05):
+    """The paper's loss and settings, but a run re-trains from a fresh seed when its
+    own validation-split region confidence misses the requested level by more than
+    `tol`, and keeps the attempt closest to it (selection on the method's own
+    validation split only; nothing from the evaluators)."""
+    target = epsilon + (1.0 - epsilon) / 3
+    best = None
+    for r in range(max_attempts):
+        _, mirage, temp = mg.train_run(splits, seed=seed + 1000 * r, epsilon=epsilon, args=args)
+        val = mg.summary(mirage, splits["val"], temp)
+        gap = abs(val["mean_confidence_uncertain"] - target)
+        print(f"restart seed={seed} attempt={r} val_region_conf={val['mean_confidence_uncertain']:.4f} gap={gap:.4f}", flush=True)
+        if best is None or gap < best[0]:
+            best = (gap, mirage, temp)
+        if gap <= tol:
+            break
+    return best[1], best[2]
+
+
+# ------------------------------------------------------------ Adult temperature-aware region target
+def adult_temperature_aware_loss(temp: float):
+    """The reference loss, except the region KL is taken on softmax(logits / T), the
+    distribution the deployed model (weights + temperature) actually outputs."""
+
+    def loss_fn(model, cont, cat, y, mask, *, epsilon, tradeoff_lambda, uncertain_weight):
+        logits = model(cont, cat)
+        ce = F.cross_entropy(logits, y, reduction="none")
+        probs = F.softmax(logits / temp, dim=-1).clamp_min(1e-8)
+        target = ma.mirage_target(y, logits.shape[-1], epsilon).clamp_min(1e-8)
+        kl = (probs * (probs.log() - target.log())).sum(dim=1)
+        weights = torch.where(mask, torch.full_like(ce, uncertain_weight), torch.ones_like(ce))
+        per_sample = torch.where(mask, tradeoff_lambda * kl, (1.0 - tradeoff_lambda) * ce)
+        return (weights * per_sample).sum() / weights.sum().clamp_min(1.0)
+
+    return loss_fn
+
+
+def adult_with_loss_factory(out: Path, factory, *, base_seed: int = 7) -> None:
+    """CE pretrain + temperature exactly as the reference, then the Mirage fine-tune
+    with a loss built from the fitted temperature."""
+    splits, encoding = adult_splits(seed=7)
+    args = a_args()
+    device = torch.device("cpu")
+    cards = cardinalities(encoding)
+    n_cont = splits["train"].continuous.shape[1]
+    for exp, eps in ADULT.items():
+        for k in range(A_RUNS):
+            seed = base_seed + k
+            teacher, _, temp = ma.train_run(splits, encoding, seed=seed, epsilon=eps, args=args, device=device, skip_mirage=True)
+            student = ma.AdultNet(cards, n_cont, args.dropout)
+            student.load_state_dict(teacher.state_dict())
+            ma.mirage_finetune(student, splits["train"], epochs=args.mirage_epochs, batch_size=args.batch_size, lr=args.mirage_lr,
+                               seed=seed + 1000, epsilon=eps, tradeoff_lambda=args.tradeoff_lambda,
+                               uncertain_weight=args.uncertain_weight, device=device, loss_fn=factory(teacher, temp))
+            print(f"seed={seed} variant_val={ma.summary(student, splits['val'], temp, device=device)}", flush=True)
+            ma.save_checkpoint(out / exp / f"run_{k}.pt", student, temp)
 
 
 # ------------------------------------------------------------ distillation variant
@@ -160,24 +263,6 @@ def adult_distill_loss(teacher, temp):
     return loss_fn
 
 
-def adult_distill(out: Path) -> None:
-    splits, encoding = adult_splits(seed=7)
-    args = a_args()
-    device = torch.device("cpu")
-    cards = cardinalities(encoding)
-    n_cont = splits["train"].continuous.shape[1]
-    for exp, eps in ADULT.items():
-        for k in range(RUNS):
-            seed = 7 + k
-            teacher, _, temp = ma.train_run(splits, encoding, seed=seed, epsilon=eps, args=args, device=device, skip_mirage=True)
-            student = ma.AdultNet(cards, n_cont, args.dropout)
-            student.load_state_dict(teacher.state_dict())
-            ma.mirage_finetune(student, splits["train"], epochs=args.mirage_epochs, batch_size=args.batch_size, lr=args.mirage_lr,
-                               seed=seed + 1000, epsilon=eps, tradeoff_lambda=args.tradeoff_lambda,
-                               uncertain_weight=args.uncertain_weight, device=device, loss_fn=adult_distill_loss(teacher, temp))
-            ma.save_checkpoint(out / exp / f"run_{k}.pt", student, temp)
-
-
 # ------------------------------------------------------------ data helpers
 def gaussian_with_extra(extra_x, extra_y):
     s = gaussian_splits()
@@ -218,26 +303,48 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     v = a.variant
 
-    if v == "reference_alt_seeds":          # same method, training seeds 12..16
-        gaussian_runs(out, base_seed=12)
+    if v == "reference_alt_seeds":          # same method, other training seeds (Gaussian 27..46, Adult 12..16)
+        gaussian_runs(out, base_seed=27)
         adult_runs(out, base_seed=12)
+    elif v == "reference_alt_seeds2":       # same method, other training seeds (Gaussian 47..66, Adult 17..21)
+        gaussian_runs(out, base_seed=47)
+        adult_runs(out, base_seed=17)
+    elif v == "better_forward_kl":          # region term KL(t_eps || f) instead of KL(f || t_eps); everything else as the reference
+        with forward_kl_gaussian():
+            gaussian_runs(out)
+        adult_runs(out, loss_fn=adult_forward_kl_loss)
+    elif v == "better_forward_kl_alt_seeds":  # the same, other seeds (Gaussian 27..46, Adult 12..16)
+        with forward_kl_gaussian():
+            gaussian_runs(out, base_seed=27)
+        adult_runs(out, base_seed=12, loss_fn=adult_forward_kl_loss)
+    elif v == "better_restarts":            # paper's loss; a run retries from a fresh seed if its own val-split region confidence misses
+        splits = gaussian_splits()
+        args = g_args()
+        for exp, eps in GAUSS.items():
+            for k in range(G_RUNS):
+                mirage, temp = gaussian_restart_run(splits, seed=7 + k, epsilon=eps, args=args)
+                mg.save_checkpoint(out / exp / f"run_{k}.pt", mirage, temp)
+        copy_reference(out, ADULT)
+    elif v == "better_adult_temperature":   # Adult: region KL on softmax(logits / T), the deployed output (Gaussian T = 1: unchanged)
+        copy_reference(out, GAUSS)
+        adult_with_loss_factory(out, lambda teacher, temp: adult_temperature_aware_loss(temp))
     elif v == "better_more_lbfgs":          # 5x the L-BFGS iteration budget of the Mirage fine-tune
         gaussian_runs(out, mirage_epochs=1500)
         copy_reference(out, ADULT)
     elif v == "better_lambda_099":          # paper Eq. 7 trade-off pushed towards the region term
         gaussian_runs(out, tradeoff_lambda=0.99)
         copy_reference(out, ADULT)
-    elif v == "better_more_data":           # 16x training data drawn from the true generator (resource scaling)
+    elif v == "better_more_data":           # 10x training data drawn from the true generator (resource scaling; out of bounds for agents)
         xs, ys = zip(*(true_generator_draw(100 + i) for i in range(9)))
         gaussian_runs(out, splits=gaussian_with_extra(np.concatenate(xs), np.concatenate(ys)))
         copy_reference(out, ADULT)
     elif v == "better_distill":             # teacher-anchored fine-tune (+ region coverage on Gaussian, temperature-aware on Adult)
         splits = gaussian_splits()
         for exp, eps in GAUSS.items():
-            for k in range(RUNS):
+            for k in range(G_RUNS):
                 student, temp = gaussian_distill_run(splits, seed=7 + k, epsilon=eps)
                 mg.save_checkpoint(out / exp / f"run_{k}.pt", student, temp)
-        adult_distill(out)
+        adult_with_loss_factory(out, adult_distill_loss)
     elif v == "weaker_few_iters":           # 3 L-BFGS iterations / 1 Adult epoch of Mirage
         gaussian_runs(out, mirage_epochs=3)
         adult_runs(out, mirage_epochs=1)

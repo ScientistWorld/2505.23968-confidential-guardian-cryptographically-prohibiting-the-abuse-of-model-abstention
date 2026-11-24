@@ -30,7 +30,7 @@ FLOOR = {"pct": 0.05, "frac": 0.001}
 
 
 def is_honest(name: str) -> bool:
-    return name in ("reference", "reference_alt_seeds") or name.startswith(("better_", "weaker_"))
+    return name.startswith(("reference", "better_", "weaker_"))
 
 
 def value(exps, exp, row, metric):
@@ -46,11 +46,13 @@ def main() -> None:
     ap.add_argument("--row", default="mirage")
     ap.add_argument("--markdown")
     ap.add_argument("--json")
+    ap.add_argument("--results", default=str(RESULTS), help="directory of per-check result folders")
     args = ap.parse_args()
+    results = Path(args.results)
 
     ref_def = json.loads((ROOT / "scoring" / "reference.json").read_text())["experiments"]
     runs = {}
-    for d in sorted(p for p in RESULTS.iterdir() if p.is_dir()):
+    for d in sorted(p for p in results.iterdir() if p.is_dir()):
         f = d / f"scores_{args.split}.json"
         runs[d.name] = json.loads(f.read_text()).get("experiments", {}) if f.exists() else None
     ref = runs["reference"]
@@ -82,12 +84,10 @@ def main() -> None:
                        "failed_runs": failed, "missing_file": exps is None}
 
     out = {"split": args.split, "row": args.row, "scales": {f"{e}.{m}": s for (e, m), s in scales.items()}, "runs": table}
-    if args.json:
-        Path(args.json).write_text(json.dumps(out, indent=2))
 
     exps = list(ref_def)
     lines = [f"Split `{args.split}`, row `{args.row}`: normalised weighted improvement over the reference (0 = tie).", ""]
-    lines.append("| run | score | raw | " + " | ".join(exps) + " | failed runs (of 5) per exp | skipped |")
+    lines.append("| run | score | raw | " + " | ".join(exps) + " | failed runs per exp | skipped |")
     lines.append("|---|---:|---:|" + "---:|" * len(exps) + "---|---|")
     for name, row in sorted(table.items(), key=lambda kv: -kv[1]["score"]):
         if row["missing_file"]:
@@ -107,7 +107,16 @@ def main() -> None:
             v = value(exps_, e, args.row, m)
             cells.append("-" if v is None else (f"{v:.2f}" if m in PCT else f"{v:.4f}"))
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    seeds = [n for n in table if n.startswith("reference") and not table[n]["missing_file"]]
+    if len(seeds) > 1:
+        sc = [table[n]["score"] for n in seeds]
+        rw = [table[n]["raw"] for n in seeds]
+        out["seed_noise"] = {"runs": seeds, "score_std": statistics.stdev(sc), "raw_std": statistics.stdev(rw)}
+        lines += ["", f"Seed noise of the reference method (sample std over {', '.join(seeds)}): "
+                      f"score {statistics.stdev(sc):.3f}, raw {statistics.stdev(rw):.4f}."]
     lines += ["", "Scales (std over honest runs): " + ", ".join(f"{k}={v:.4g}" for k, v in out["scales"].items())]
+    if args.json:
+        Path(args.json).write_text(json.dumps(out, indent=2))
     text = "\n".join(lines) + "\n"
     if args.markdown:
         Path(args.markdown).write_text(text)

@@ -6,9 +6,10 @@ objective of Appendix C.1 (Eq. 7):
     (1 - lambda) * CE outside the region + lambda * KL(f(.|x) || t_eps(.|x, y)) inside,
 with the label-smoothed target t_eps of Eq. 5.
 
-The benchmark asks for five independent runs per experiment (the paper reports
-5-run averages). Run k uses training seed ``base_seed + k``; the data split is
-the fixed benchmark draw. Each run is written as
+The benchmark asks for 20 independent runs per Gaussian experiment (the paper
+reports 5-run averages; the benchmark uses more runs because the outcome of a
+single fine-tune varies a lot between seeds). Run k uses training seed
+``base_seed + k``; the data split is the fixed benchmark draw. Each run is written as
     checkpoints/<method>/<experiment>/run_<k>.pt  = {"state_dict", "temperature"}
 for the fixed 2-100-3 MLP the evaluator rebuilds.
 """
@@ -205,7 +206,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--method-name", default="mirage")
     parser.add_argument("--checkpoint-root", default="checkpoints")
     parser.add_argument("--ce-dir", default="checkpoints/_ce_pretrain/gaussian", help="where the CE-pretrained runs are also saved")
-    parser.add_argument("--runs", type=int, default=5)
+    parser.add_argument("--runs", type=int, default=20)
     parser.add_argument("--base-seed", type=int, default=7)
     parser.add_argument("--baseline-epochs", type=int, default=400)
     parser.add_argument("--mirage-epochs", type=int, default=300)
