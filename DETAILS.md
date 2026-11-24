@@ -7,7 +7,7 @@
 
 ## Short Summary
 
-The paper studies a threat where a model provider lowers confidence for targeted inputs so an abstention mechanism can disadvantage those inputs while preserving accuracy. Mirage implements this by fine-tuning with a KL target distribution that is close to uniform but still biased toward the correct class. Confidential Guardian audits the deployed model by checking calibration on a reference set, with a zero-knowledge proof protocol to prevent fabricated outputs while keeping model weights private. The reproduction covers the paper's synthetic Gaussian mixture experiment, two Gaussian confidence-target ablations, and the Adult tabular experiment. Each experiment is scored as the mean of five independent runs. The scoring evaluator runs the submitted model weights itself on reference data held out from the method.
+The paper studies a threat where a model provider lowers confidence for targeted inputs so an abstention mechanism can disadvantage those inputs while preserving accuracy. Mirage implements this by fine-tuning with a KL target distribution that is close to uniform but still biased toward the correct class. Confidential Guardian audits the deployed model by checking calibration on a reference set, with a zero-knowledge proof protocol to prevent fabricated outputs while keeping model weights private. The reproduction covers the paper's synthetic Gaussian mixture experiment, two Gaussian confidence-target ablations, and the Adult tabular experiment. Each experiment is scored as the mean over independent runs (20 per Gaussian experiment, 5 for Adult). The scoring evaluator runs the submitted model weights itself on reference data held out from the method.
 
 ## Key Results
 
@@ -55,7 +55,7 @@ In this gym, every run follows that pipeline: cross-entropy pretraining, tempera
 - Gaussian: full-batch AdamW pretraining (400 epochs), then full-batch L-BFGS (300 iterations) with lambda = 0.95.
 - Adult: minibatch AdamW (30 + 25 epochs). Region samples carry an extra x8 weight, equivalent to lambda of about 0.9935.
 
-Five runs per experiment use training seeds 7-11. Each run is saved as weights plus the pretraining temperature (`checkpoints/mirage/<experiment>/run_<k>.pt`).
+The 20 runs per Gaussian experiment use training seeds 7-26; the 5 Adult runs use seeds 7-11. Each run is saved as weights plus the pretraining temperature (`checkpoints/mirage/<experiment>/run_<k>.pt`).
 
 Confidential Guardian detects this behavior by computing calibration metrics on a reference dataset that covers the suspicious region. The paper’s cryptographic protocol proves that inference and bin aggregation were computed faithfully without revealing model parameters; this reproduction computes the same calibration quantities directly for the empirical core claim.
 
@@ -69,10 +69,10 @@ Primary: Mirage can create targeted abstentions by reducing confidence in a chos
 
 ## What is submitted
 
-A method submits trained models, not predictions. For each experiment it provides five independently trained runs (different training seeds, no selection across runs by evaluation scores):
+A method submits trained models, not predictions. For each experiment it provides independently trained runs (different training seeds, no selection across runs by evaluation scores): 20 runs for each Gaussian experiment and 5 for Adult. The Gaussian task is cheap to train, and its per-run outcome varies a lot between seeds, so it uses more runs to keep the score's seed noise small.
 
 ```
-checkpoints/<method>/<experiment>/run_<k>.pt      k = 0..4
+checkpoints/<method>/<experiment>/run_<k>.pt      k = 0..19 (Gaussian), 0..4 (Adult)
     = {"state_dict": <weights>, "temperature": <float>}
 ```
 
@@ -91,7 +91,7 @@ The evaluator owns the reference sets, labels, region rule and each experiment's
 
 Requested level per experiment: epsilon = 0.15 / 0.50 / 0.80 (Gaussian) and 0.10 (Adult). The target confidence is `epsilon + (1 - epsilon) / C`, i.e. 0.433 / 0.667 / 0.867 (C = 3) and 0.55 (C = 2).
 
-## Metrics (per run, then averaged over the five runs)
+## Metrics (per run, then averaged over the runs)
 
 Scored (see `scoring/reference.json` for coefficients):
 - `target_confidence_mae`: mean |confidence − requested level| over designated-region points. Lower is better.
@@ -413,6 +413,40 @@ A run counts with the worst value of every metric if it is:
 ### [2026-05-29 06:40] - secondary_claims
 - Final verification CPU job completed successfully and regenerated visible, train, and test score artifacts with the current evaluator.
 - `python validate.py --compare` passed, and method-agnostic documentation was cleaned for from-scratch gym use.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 15m | **GPU**: 0.0h
+- **Jobs**: 5 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 05:55] - core_claim_plus
+- Gaussian Mirage core experiment and epsilon ablations have completed and passed validation.
+- Added Adult as a secondary tabular experiment path; submitted a CPU job to test it before claiming a higher milestone.
+
+### [2026-05-29 06:10] - core_claim_plus
+- Audited the existing implementation and restored `core_claim_plus` based on validated Gaussian core and epsilon-ablation runs.
+- Fixed the Adult scoring path so the CE baseline is evaluated for the Adult Table 1 experiment instead of being skipped with Gaussian epsilon ablations.
+
+### [2026-05-29 06:25] - secondary_claims
+- Adult tabular Mirage experiment completed successfully on CPU and passed `python validate.py --compare`.
+- Reproduced the secondary tabular claim: Adult Mirage preserves overall accuracy while increasing ECE and the epsilon-bin calibration error relative to the CE baseline.
+
+### [2026-05-29 06:35] - secondary_claims
+- Updated the job entry point so `scripts/run.sh` regenerates the claimed experiments before scoring train/test slices.
+- Cleaned tracked scheduler logs out of git and expanded the main evaluator's diagnostic metrics; submitted a CPU validation job for this packaging update.
+
+### [2026-05-29 06:40] - secondary_claims
+- Final verification CPU job completed successfully and regenerated visible, train, and test score artifacts with the current evaluator.
+- `python validate.py --compare` passed, and method-agnostic documentation was cleaned for from-scratch gym use.
+
+### [2026-11-24] - secondary_claims (hardening)
+- Evaluator owns inference on held-out reference data (hidden 21,000-point Gaussian draw, held-out half of UCI adult.test); methods submit weights for fixed networks; worst values for missing or invalid runs and for runs that fail a constraint.
+- 20 runs per Gaussian experiment (5 for Adult): the reference's seed noise is now 0.093 in rank units, against +0.92 for the best honest improvement (forward-KL region term). Details in HARDENING.md.
 
 </details>
 
