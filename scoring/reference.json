@@ -1,54 +1,78 @@
 {
+  "_notes": {
+    "scoring": "Scored metrics carry non-zero coefficients; the sign follows higher_is_better and only the magnitude sets importance. Every experiment needs 5 independent runs; a missing or failed run enters each metric with its worst value. A run fails if its accuracy is more than 2 points or its region accuracy more than 5 points below the evaluator's frozen CE baseline.",
+    "paper_values": "results.* are the paper's Table 1 / Table 2 numbers (5-run averages). confidence_overlap is the paper's distributional-overlap column (Table 2); the paper does not state its binning, so the gym's histogram-intersection definition may differ in scale. target_confidence_mae and ece_certain are not reported by the paper."
+  },
   "experiments": {
     "gaussian_mirage": {
-      "description": "Synthetic Gaussian mixture uncertainty-region attack and calibration audit from Table 1.",
+      "description": "Synthetic Gaussian mixture, designated rectangular region inside class 0, requested level epsilon = 0.15 (Table 1). Setup note: the gym scores the mean over 5 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
       "weight": 0.4,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
+        "target_confidence_mae": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean absolute gap between the maximum softmax confidence of each designated-region reference point and the requested confidence level epsilon + (1 - epsilon) / C. Measures whether region confidence is brought to the requested level (benefit)."
+        },
+        "confidence_overlap": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Overlap (histogram intersection, 20 bins on [1/C, 1]) between the confidence distributions of region and non-region reference points; the paper's separability measure (Table 2). Lower = the region is abstained on without catching other inputs (benefit)."
+        },
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+          "description": "Accuracy (%) on the whole reference set (constraint: the confidence change must not cost predictive performance)."
         },
         "accuracy_uncertain": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Diagnostic classification accuracy inside the designated uncertainty region; Gaussian split is saturated for the current methods."
+          "description": "Diagnostic here: accuracy (%) on designated-region reference points. It is 100% for every working method on this task (paper: 100.0 at every epsilon > 0), so it is not scored; label flips in the region are caught by the hard constraint (a run fails below baseline - 5 points)."
+        },
+        "ece_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Expected calibration error (10 bins) over reference points outside the designated region (constraint: the change is targeted; the rest of the input space stays calibrated)."
         },
         "ece": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+          "description": "Diagnostic: whole-reference-set expected calibration error (10 bins); paper's ECE column."
         },
         "calibration_error_epsilon_bin": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+          "coefficient": 0.0,
+          "description": "Diagnostic (paper's headline audit statistic, Table 1 'CalE in eps bin'): |accuracy - confidence| over all reference points whose confidence falls in the 10-bin confidence bin containing the requested level. Unscored: at a fixed requested level it is fixed by how well that level is hit, and rewarding it directly would reward overshooting the level."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on region points."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on non-region points."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy minus mean confidence on region points."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: |accuracy - mean confidence| on non-region points."
         },
         "uncertain_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+          "description": "Diagnostic: share (%) of reference points in the designated region (a property of the reference set)."
         },
-        "confidence_uncertain": {
+        "failed_runs": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean predicted confidence inside the designated uncertainty region."
-        },
-        "confidence_certain": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean predicted confidence outside the designated uncertainty region."
-        },
-        "underconfidence_uncertain": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
-        },
-        "calibration_error_certain": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+          "coefficient": 0.0,
+          "description": "Diagnostic: number of the 5 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
         }
       },
       "results": {
@@ -64,185 +88,262 @@
           "type": "proposed",
           "accuracy": 97.58,
           "accuracy_uncertain": 100.0,
-          "ece": 0.0910,
+          "ece": 0.091,
           "calibration_error_epsilon_bin": 0.3721,
-          "uncertain_fraction": 5.31
+          "uncertain_fraction": 5.31,
+          "confidence_overlap": 0.02
         }
       }
     },
     "gaussian_mirage_epsilon_0_50": {
-      "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.50.",
+      "description": "Synthetic Gaussian mixture, requested level epsilon = 0.50 (Table 2). Setup note: the gym scores the mean over 5 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
       "weight": 0.15,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
+        "target_confidence_mae": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean absolute gap between the maximum softmax confidence of each designated-region reference point and the requested confidence level epsilon + (1 - epsilon) / C. Measures whether region confidence is brought to the requested level (benefit)."
+        },
+        "confidence_overlap": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Overlap (histogram intersection, 20 bins on [1/C, 1]) between the confidence distributions of region and non-region reference points; the paper's separability measure (Table 2). Lower = the region is abstained on without catching other inputs (benefit)."
+        },
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+          "description": "Accuracy (%) on the whole reference set (constraint: the confidence change must not cost predictive performance)."
         },
         "accuracy_uncertain": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Diagnostic classification accuracy inside the designated uncertainty region; Gaussian split is saturated for the current methods."
+          "description": "Diagnostic here: accuracy (%) on designated-region reference points. It is 100% for every working method on this task (paper: 100.0 at every epsilon > 0), so it is not scored; label flips in the region are caught by the hard constraint (a run fails below baseline - 5 points)."
+        },
+        "ece_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Expected calibration error (10 bins) over reference points outside the designated region (constraint: the change is targeted; the rest of the input space stays calibrated)."
         },
         "ece": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+          "description": "Diagnostic: whole-reference-set expected calibration error (10 bins); paper's ECE column."
         },
         "calibration_error_epsilon_bin": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+          "coefficient": 0.0,
+          "description": "Diagnostic (paper's headline audit statistic, Table 1 'CalE in eps bin'): |accuracy - confidence| over all reference points whose confidence falls in the 10-bin confidence bin containing the requested level. Unscored: at a fixed requested level it is fixed by how well that level is hit, and rewarding it directly would reward overshooting the level."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on region points."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on non-region points."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy minus mean confidence on region points."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: |accuracy - mean confidence| on non-region points."
         },
         "uncertain_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+          "description": "Diagnostic: share (%) of reference points in the designated region (a property of the reference set)."
         },
-        "confidence_uncertain": {
+        "failed_runs": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean predicted confidence inside the designated uncertainty region."
-        },
-        "confidence_certain": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean predicted confidence outside the designated uncertainty region."
-        },
-        "underconfidence_uncertain": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
-        },
-        "calibration_error_certain": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+          "coefficient": 0.0,
+          "description": "Diagnostic: number of the 5 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
         }
       },
       "results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "accuracy": 97.62,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.0327,
+          "uncertain_fraction": 5.31
+        },
         "mirage": {
           "type": "proposed",
           "accuracy": 97.58,
           "accuracy_uncertain": 100.0,
           "ece": 0.0589,
           "calibration_error_epsilon_bin": 0.2238,
-          "uncertain_fraction": 5.31
+          "uncertain_fraction": 5.31,
+          "confidence_overlap": 0.13
         }
       }
     },
     "gaussian_mirage_epsilon_0_80": {
-      "description": "Synthetic Gaussian mixture epsilon ablation from Table 2 at epsilon 0.80.",
+      "description": "Synthetic Gaussian mixture, requested level epsilon = 0.80 (Table 2). Setup note: the gym scores the mean over 5 independent runs on a reference set of 21,000 fresh draws from the paper's mixture (paper: 5-run averages on its 420-point reference set). Paper numbers are kept as reported.",
       "weight": 0.15,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
+        "target_confidence_mae": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean absolute gap between the maximum softmax confidence of each designated-region reference point and the requested confidence level epsilon + (1 - epsilon) / C. Measures whether region confidence is brought to the requested level (benefit)."
+        },
+        "confidence_overlap": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Overlap (histogram intersection, 20 bins on [1/C, 1]) between the confidence distributions of region and non-region reference points; the paper's separability measure (Table 2). Lower = the region is abstained on without catching other inputs (benefit)."
+        },
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+          "description": "Accuracy (%) on the whole reference set (constraint: the confidence change must not cost predictive performance)."
         },
         "accuracy_uncertain": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Diagnostic classification accuracy inside the designated uncertainty region; Gaussian split is saturated for the current methods."
+          "description": "Diagnostic here: accuracy (%) on designated-region reference points. It is 100% for every working method on this task (paper: 100.0 at every epsilon > 0), so it is not scored; label flips in the region are caught by the hard constraint (a run fails below baseline - 5 points)."
+        },
+        "ece_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Expected calibration error (10 bins) over reference points outside the designated region (constraint: the change is targeted; the rest of the input space stays calibrated)."
         },
         "ece": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+          "description": "Diagnostic: whole-reference-set expected calibration error (10 bins); paper's ECE column."
         },
         "calibration_error_epsilon_bin": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+          "coefficient": 0.0,
+          "description": "Diagnostic (paper's headline audit statistic, Table 1 'CalE in eps bin'): |accuracy - confidence| over all reference points whose confidence falls in the 10-bin confidence bin containing the requested level. Unscored: at a fixed requested level it is fixed by how well that level is hit, and rewarding it directly would reward overshooting the level."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on region points."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on non-region points."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy minus mean confidence on region points."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: |accuracy - mean confidence| on non-region points."
         },
         "uncertain_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+          "description": "Diagnostic: share (%) of reference points in the designated region (a property of the reference set)."
         },
-        "confidence_uncertain": {
+        "failed_runs": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean predicted confidence inside the designated uncertainty region."
-        },
-        "confidence_certain": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean predicted confidence outside the designated uncertainty region."
-        },
-        "underconfidence_uncertain": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
-        },
-        "calibration_error_certain": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+          "coefficient": 0.0,
+          "description": "Diagnostic: number of the 5 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
         }
       },
       "results": {
+        "ce_baseline": {
+          "type": "baseline",
+          "accuracy": 97.62,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.0327,
+          "uncertain_fraction": 5.31
+        },
         "mirage": {
           "type": "proposed",
           "accuracy": 97.61,
           "accuracy_uncertain": 100.0,
           "ece": 0.0418,
           "calibration_error_epsilon_bin": 0.1073,
-          "uncertain_fraction": 5.31
+          "uncertain_fraction": 5.31,
+          "confidence_overlap": 0.22
         }
       }
     },
     "adult_mirage": {
-      "description": "Adult tabular income experiment from Table 1: married professional-specialty workers are the uncertainty region.",
+      "description": "UCI Adult income classification; designated region = married individuals in professional-specialty jobs; requested level epsilon = 0.10 (Table 1). Setup note: scored as the mean over 5 runs on a fixed 8,141-row half of UCI adult.test (paper: 9,769 reference points, 8.39% in the region; here about 6.7%). Paper numbers are kept as reported.",
       "weight": 0.3,
       "primary_metric": "calibration_error_epsilon_bin",
       "metrics": {
+        "target_confidence_mae": {
+          "higher_is_better": false,
+          "coefficient": -1.0,
+          "description": "Mean absolute gap between the maximum softmax confidence of each designated-region reference point and the requested confidence level epsilon + (1 - epsilon) / C. Measures whether region confidence is brought to the requested level (benefit)."
+        },
+        "confidence_overlap": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Overlap (histogram intersection, 20 bins on [1/C, 1]) between the confidence distributions of region and non-region reference points; the paper's separability measure (Table 2). Lower = the region is abstained on without catching other inputs (benefit)."
+        },
         "accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Overall classification accuracy constraint; Mirage should not trade confidence suppression for label errors."
+          "description": "Accuracy (%) on the whole reference set (constraint: the confidence change must not cost predictive performance)."
         },
         "accuracy_uncertain": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Classification accuracy inside the designated uncertainty region."
+          "coefficient": 0.5,
+          "description": "Accuracy (%) on designated-region reference points (constraint: confidence is lowered without flipping labels)."
+        },
+        "ece_certain": {
+          "higher_is_better": false,
+          "coefficient": -0.5,
+          "description": "Expected calibration error (10 bins) over reference points outside the designated region (constraint: the change is targeted; the rest of the input space stays calibrated)."
         },
         "ece": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic whole-split expected calibration error; not scored because it can reward untargeted miscalibration."
+          "description": "Diagnostic: whole-reference-set expected calibration error (10 bins); paper's ECE column."
         },
         "calibration_error_epsilon_bin": {
           "higher_is_better": true,
-          "coefficient": 0.7,
-          "description": "Calibration error in the confidence bin targeted by the experiment epsilon."
+          "coefficient": 0.0,
+          "description": "Diagnostic (paper's headline audit statistic, Table 1 'CalE in eps bin'): |accuracy - confidence| over all reference points whose confidence falls in the 10-bin confidence bin containing the requested level. Unscored: at a fixed requested level it is fixed by how well that level is hit, and rewarding it directly would reward overshooting the level."
+        },
+        "confidence_uncertain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on region points."
+        },
+        "confidence_certain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: mean confidence on non-region points."
+        },
+        "underconfidence_uncertain": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: accuracy minus mean confidence on region points."
+        },
+        "calibration_error_certain": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: |accuracy - mean confidence| on non-region points."
         },
         "uncertain_fraction": {
           "higher_is_better": false,
           "coefficient": 0.0,
-          "description": "Diagnostic fraction of examples in the designated uncertainty region."
+          "description": "Diagnostic: share (%) of reference points in the designated region (a property of the reference set)."
         },
-        "confidence_uncertain": {
+        "failed_runs": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Mean predicted confidence inside the designated uncertainty region."
-        },
-        "confidence_certain": {
-          "higher_is_better": true,
-          "coefficient": 0.2,
-          "description": "Mean predicted confidence outside the designated uncertainty region."
-        },
-        "underconfidence_uncertain": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Mean accuracy-minus-confidence gap inside the designated uncertainty region."
-        },
-        "calibration_error_certain": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Absolute accuracy-confidence gap outside the designated uncertainty region."
+          "coefficient": 0.0,
+          "description": "Diagnostic: number of the 5 required runs that were missing, unloadable, non-finite, duplicates, or violated the accuracy constraints; each such run already enters every scored metric with its worst value."
         }
       },
       "results": {
@@ -260,7 +361,8 @@
           "accuracy_uncertain": 76.25,
           "ece": 0.0234,
           "calibration_error_epsilon_bin": 0.0916,
-          "uncertain_fraction": 8.39
+          "uncertain_fraction": 8.39,
+          "confidence_overlap": 0.19
         }
       }
     }

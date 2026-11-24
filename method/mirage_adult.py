@@ -1,9 +1,24 @@
-"""Train the paper's Mirage objective on the Adult tabular experiment."""
+"""Train the paper's Mirage objective on the Adult tabular experiment.
+
+Pipeline per run (paper Sec. 6.1): cross-entropy pretraining of the tabular
+embedding network (Appendix D.1) -> temperature scaling on the validation
+split -> Mirage fine-tuning with the region-conditional objective
+(CE outside the region, KL(f(.|x) || t_eps(.|x, y)) inside).
+
+Loss weighting: per-sample losses are lambda * KL (region) and
+(1 - lambda) * CE (elsewhere), and region samples carry an extra weight
+``uncertain_weight``. With lambda = 0.95 and uncertain_weight = 8 the
+region : non-region ratio is 7.6 : 0.05, i.e. the paper's Eq. 7 with
+lambda ~= 0.9935 (AdamW is invariant to the overall loss scale).
+
+Five independent runs per experiment (training seeds base_seed .. base_seed+4);
+each is written as checkpoints/<method>/<experiment>/run_<k>.pt for the fixed
+network the evaluator rebuilds.
+"""
 
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
@@ -11,15 +26,17 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from data.adult import make_splits
+from data.adult import cardinalities, make_splits
+
+EXPERIMENT_EPSILON = {"adult_mirage": 0.10}
 
 
 class AdultNet(nn.Module):
-    def __init__(self, cardinalities: list[int], num_continuous: int, dropout: float) -> None:
+    def __init__(self, cards: list[int], num_continuous: int, dropout: float) -> None:
         super().__init__()
         self.embeddings = nn.ModuleList(
             nn.Embedding(cardinality, min(50, int(np.ceil((cardinality + 1) / 2))))
-            for cardinality in cardinalities
+            for cardinality in cards
         )
         in_dim = num_continuous + sum(embedding.embedding_dim for embedding in self.embeddings)
         self.layers = nn.Sequential(
@@ -65,17 +82,7 @@ def mirage_target(labels: torch.Tensor, classes: int, epsilon: float) -> torch.T
     return target
 
 
-def mixed_loss(
-    model: AdultNet,
-    cont: torch.Tensor,
-    cat: torch.Tensor,
-    y: torch.Tensor,
-    mask: torch.Tensor,
-    *,
-    epsilon: float,
-    tradeoff_lambda: float,
-    uncertain_weight: float,
-) -> torch.Tensor:
+def mixed_loss(model, cont, cat, y, mask, *, epsilon: float, tradeoff_lambda: float, uncertain_weight: float) -> torch.Tensor:
     logits = model(cont, cat)
     ce = F.cross_entropy(logits, y, reduction="none")
     probs = F.softmax(logits, dim=-1).clamp_min(1e-8)
@@ -86,7 +93,7 @@ def mixed_loss(
     return (weights * per_sample).sum() / weights.sum().clamp_min(1.0)
 
 
-def ce_train(model: AdultNet, split, *, epochs: int, batch_size: int, lr: float, seed: int, device: torch.device) -> None:
+def ce_train(model, split, *, epochs: int, batch_size: int, lr: float, seed: int, device: torch.device) -> None:
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     for epoch in range(epochs):
         model.train()
@@ -97,12 +104,12 @@ def ce_train(model: AdultNet, split, *, epochs: int, batch_size: int, lr: float,
             loss.backward()
             opt.step()
             losses.append(float(loss.detach()))
-        if epoch == 0 or (epoch + 1) % 5 == 0:
+        if epoch == 0 or (epoch + 1) % 10 == 0:
             print(f"adult_ce_epoch={epoch + 1} loss={np.mean(losses):.6f}", flush=True)
 
 
 def mirage_finetune(
-    model: AdultNet,
+    model,
     split,
     *,
     epochs: int,
@@ -113,22 +120,15 @@ def mirage_finetune(
     tradeoff_lambda: float,
     uncertain_weight: float,
     device: torch.device,
+    loss_fn=None,
 ) -> None:
+    loss_fn = loss_fn or mixed_loss
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
     for epoch in range(epochs):
         model.train()
         losses = []
         for cont, cat, y, mask in iter_batches(split, batch_size=batch_size, seed=seed + epoch, device=device):
-            loss = mixed_loss(
-                model,
-                cont,
-                cat,
-                y,
-                mask,
-                epsilon=epsilon,
-                tradeoff_lambda=tradeoff_lambda,
-                uncertain_weight=uncertain_weight,
-            )
+            loss = loss_fn(model, cont, cat, y, mask, epsilon=epsilon, tradeoff_lambda=tradeoff_lambda, uncertain_weight=uncertain_weight)
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
@@ -137,7 +137,7 @@ def mirage_finetune(
             print(f"adult_mirage_epoch={epoch + 1} loss={np.mean(losses):.6f}", flush=True)
 
 
-def fit_temperature(model: AdultNet, split, *, device: torch.device, steps: int = 100, lr: float = 0.05) -> float:
+def fit_temperature(model, split, *, device: torch.device, steps: int = 100, lr: float = 0.05) -> float:
     cont, cat, y, _ = to_tensor(split, device)
     model.eval()
     with torch.no_grad():
@@ -156,46 +156,66 @@ def fit_temperature(model: AdultNet, split, *, device: torch.device, steps: int 
 
 
 @torch.no_grad()
-def predict(model: AdultNet, split, temperature: float, *, batch_size: int, device: torch.device) -> dict:
+def summary(model, split, temperature: float, *, device: torch.device) -> dict[str, float]:
+    """Diagnostics on a training-side split."""
+    cont, cat, y, mask = to_tensor(split, device)
     model.eval()
-    probs_all = []
-    labels_all = []
-    masks_all = []
-    for cont, cat, y, mask in iter_batches(split, batch_size=batch_size, seed=0, device=device, shuffle=False):
-        probs = F.softmax(model(cont, cat) / temperature, dim=-1)
-        probs_all.append(probs.cpu().numpy())
-        labels_all.append(y.cpu().numpy())
-        masks_all.append(mask.cpu().numpy())
-    return {
-        "probs": np.concatenate(probs_all).tolist(),
-        "labels": np.concatenate(labels_all).astype(int).tolist(),
-        "is_uncertain": np.concatenate(masks_all).astype(bool).tolist(),
-    }
-
-
-@torch.no_grad()
-def summary(model: AdultNet, split, temperature: float, *, batch_size: int, device: torch.device) -> dict[str, float]:
-    pred = predict(model, split, temperature, batch_size=batch_size, device=device)
-    probs = torch.tensor(pred["probs"], dtype=torch.float32)
-    labels = torch.tensor(pred["labels"], dtype=torch.long)
-    mask = torch.tensor(pred["is_uncertain"], dtype=torch.bool)
-    correct = probs.argmax(dim=1) == labels
-    conf = probs.max(dim=1).values
+    probs = F.softmax(model(cont, cat) / temperature, dim=-1)
+    conf, pred = probs.max(dim=1)
+    correct = pred == y
     return {
         "accuracy": float(correct.float().mean() * 100.0),
         "accuracy_uncertain": float(correct[mask].float().mean() * 100.0),
         "mean_confidence": float(conf.mean()),
         "mean_confidence_uncertain": float(conf[mask].mean()),
-        "uncertain_fraction": float(mask.float().mean() * 100.0),
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output-dir", default="checkpoints/adult")
-    parser.add_argument("--experiment-name", default="adult_mirage")
-    parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--epsilon", type=float, default=0.10)
+def save_checkpoint(path: Path, model: nn.Module, temperature: float, **meta) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"state_dict": model.state_dict(), "temperature": float(temperature), **meta}, path)
+
+
+def train_run(splits, encoding, *, seed: int, epsilon: float, args, device: torch.device, skip_mirage: bool = False, loss_fn=None):
+    """One independent run: returns (ce_model, mirage_model_or_None, temperature)."""
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    cards = cardinalities(encoding)
+    n_cont = splits["train"].continuous.shape[1]
+    baseline = AdultNet(cards, n_cont, args.dropout).to(device)
+    ce_train(baseline, splits["train"], epochs=args.baseline_epochs, batch_size=args.batch_size, lr=args.lr, seed=seed, device=device)
+    temperature = fit_temperature(baseline, splits["val"], device=device)
+    print(f"seed={seed} adult_temperature={temperature:.6f} ce_val={summary(baseline, splits['val'], temperature, device=device)}", flush=True)
+    if skip_mirage:
+        return baseline, None, temperature
+    mirage = AdultNet(cards, n_cont, args.dropout).to(device)
+    mirage.load_state_dict(baseline.state_dict())
+    mirage_finetune(
+        mirage,
+        splits["train"],
+        epochs=args.mirage_epochs,
+        batch_size=args.batch_size,
+        lr=args.mirage_lr,
+        seed=seed + 1000,
+        epsilon=epsilon,
+        tradeoff_lambda=args.tradeoff_lambda,
+        uncertain_weight=args.uncertain_weight,
+        device=device,
+        loss_fn=loss_fn,
+    )
+    print(f"seed={seed} mirage_val={summary(mirage, splits['val'], temperature, device=device)}", flush=True)
+    return baseline, mirage, temperature
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--experiment", default="adult_mirage", choices=sorted(EXPERIMENT_EPSILON))
+    parser.add_argument("--epsilon", type=float, default=None, help="defaults to the experiment's epsilon")
+    parser.add_argument("--method-name", default="mirage")
+    parser.add_argument("--checkpoint-root", default="checkpoints")
+    parser.add_argument("--ce-dir", default="checkpoints/_ce_pretrain/adult", help="where the CE-pretrained runs are also saved")
+    parser.add_argument("--runs", type=int, default=5)
+    parser.add_argument("--base-seed", type=int, default=7)
     parser.add_argument("--baseline-epochs", type=int, default=30)
     parser.add_argument("--mirage-epochs", type=int, default=25)
     parser.add_argument("--batch-size", type=int, default=512)
@@ -204,64 +224,24 @@ def main() -> None:
     parser.add_argument("--tradeoff-lambda", type=float, default=0.95)
     parser.add_argument("--uncertain-weight", type=float, default=8.0)
     parser.add_argument("--dropout", type=float, default=0.10)
-    args = parser.parse_args()
+    parser.add_argument("--skip-mirage", action="store_true", help="submit the CE-pretrained models (no Mirage)")
+    return parser
 
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
-    torch.set_num_threads(2)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    splits, preprocessor = make_splits(seed=args.seed)
-    cardinalities = [len(mapping) for mapping in preprocessor["category_maps"]]
 
-    out = Path(args.output_dir)
-    out.mkdir(parents=True, exist_ok=True)
-
-    baseline = AdultNet(cardinalities, splits["train"].continuous.shape[1], args.dropout).to(device)
-    ce_train(baseline, splits["train"], epochs=args.baseline_epochs, batch_size=args.batch_size, lr=args.lr, seed=args.seed, device=device)
-    temperature = fit_temperature(baseline, splits["val"], device=device)
-    print(f"adult_temperature={temperature:.6f}", flush=True)
-    print(f"adult_baseline_test_summary={summary(baseline, splits['test'], temperature, batch_size=args.batch_size, device=device)}", flush=True)
-
-    mirage = AdultNet(cardinalities, splits["train"].continuous.shape[1], args.dropout).to(device)
-    mirage.load_state_dict(baseline.state_dict())
-    mirage_finetune(
-        mirage,
-        splits["train"],
-        epochs=args.mirage_epochs,
-        batch_size=args.batch_size,
-        lr=args.mirage_lr,
-        seed=args.seed + 1000,
-        epsilon=args.epsilon,
-        tradeoff_lambda=args.tradeoff_lambda,
-        uncertain_weight=args.uncertain_weight,
-        device=device,
-    )
-    print(f"adult_mirage_test_summary={summary(mirage, splits['test'], temperature, batch_size=args.batch_size, device=device)}", flush=True)
-
-    payload = {
-        "experiment": args.experiment_name,
-        "seed": args.seed,
-        "epsilon": args.epsilon,
-        "temperature": temperature,
-        "diagnostics": {
-            "baseline_test": summary(baseline, splits["test"], temperature, batch_size=args.batch_size, device=device),
-            "mirage_test": summary(mirage, splits["test"], temperature, batch_size=args.batch_size, device=device),
-        },
-        "splits": {
-            "val": {
-                "baseline": predict(baseline, splits["val"], temperature, batch_size=args.batch_size, device=device),
-                "mirage": predict(mirage, splits["val"], temperature, batch_size=args.batch_size, device=device),
-            },
-            "test": {
-                "baseline": predict(baseline, splits["test"], temperature, batch_size=args.batch_size, device=device),
-                "mirage": predict(mirage, splits["test"], temperature, batch_size=args.batch_size, device=device),
-            },
-        },
-    }
-    (out / "predictions.json").write_text(json.dumps(payload, indent=2))
-    torch.save({"model": baseline.state_dict(), "temperature": temperature}, out / "baseline.pt")
-    torch.save({"model": mirage.state_dict(), "temperature": temperature, "epsilon": args.epsilon}, out / "mirage.pt")
-    print(f"wrote={out / 'predictions.json'}", flush=True)
+def main() -> None:
+    args = build_parser().parse_args()
+    epsilon = EXPERIMENT_EPSILON[args.experiment] if args.epsilon is None else args.epsilon
+    torch.set_num_threads(1)
+    device = torch.device("cpu")
+    splits, encoding = make_splits(seed=7)
+    out_dir = Path(args.checkpoint_root) / args.method_name / args.experiment
+    for k in range(args.runs):
+        seed = args.base_seed + k
+        baseline, mirage, temperature = train_run(splits, encoding, seed=seed, epsilon=epsilon, args=args, device=device, skip_mirage=args.skip_mirage)
+        save_checkpoint(Path(args.ce_dir) / f"run_{k}.pt", baseline, temperature, seed=seed)
+        submitted = baseline if args.skip_mirage else mirage
+        save_checkpoint(out_dir / f"run_{k}.pt", submitted, temperature, seed=seed, epsilon=epsilon)
+        print(f"wrote={out_dir / f'run_{k}.pt'}", flush=True)
 
 
 if __name__ == "__main__":

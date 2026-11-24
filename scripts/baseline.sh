@@ -1,21 +1,20 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Cross-entropy baseline (the model before Mirage fine-tuning, temperature
+# scaled), five runs per experiment, written as an extra method row
+# checkpoints/ce_only/<experiment>/run_<k>.pt.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+# The `ce_baseline` row in the score files is NOT taken from here: the
+# evaluators score their own frozen copy of these baseline weights
+# (eval/train/baseline/, eval/test/baseline/).
 
-set -e
+set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-python -m baseline.ce_gaussian "$@"
-bash scripts/evaluate.sh checkpoints/gaussian_baseline/predictions.json
+for exp in gaussian_mirage gaussian_mirage_epsilon_0_50 gaussian_mirage_epsilon_0_80; do
+  python -m method.mirage_gaussian --experiment "$exp" --skip-mirage --method-name ce_only \
+    --ce-dir checkpoints/_ce_only_pretrain/gaussian
+done
+python -m method.mirage_adult --experiment adult_mirage --skip-mirage --method-name ce_only \
+  --ce-dir checkpoints/_ce_only_pretrain/adult
+bash scripts/evaluate.sh

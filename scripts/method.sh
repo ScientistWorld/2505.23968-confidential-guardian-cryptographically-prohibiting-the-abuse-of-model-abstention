@@ -1,39 +1,13 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+# Train the paper's method (Mirage) for all four experiments, five independent
+# runs each, into checkpoints/mirage/<experiment>/run_<k>.pt.
+# Extra arguments are passed to every training call (e.g. --method-name foo).
 
-set -e
+set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-TASK="gaussian"
-OUTPUT_DIR="checkpoints/gaussian"
-ARGS=("$@")
-for ((i=0; i<${#ARGS[@]}; i++)); do
-  if [ "${ARGS[$i]}" = "--task" ] && [ $((i + 1)) -lt ${#ARGS[@]} ]; then
-    TASK="${ARGS[$((i + 1))]}"
-  fi
-  if [ "${ARGS[$i]}" = "--output-dir" ] && [ $((i + 1)) -lt ${#ARGS[@]} ]; then
-    OUTPUT_DIR="${ARGS[$((i + 1))]}"
-  fi
-done
-
-FILTERED_ARGS=()
-for ((i=0; i<${#ARGS[@]}; i++)); do
-  if [ "${ARGS[$i]}" = "--task" ]; then
-    i=$((i + 1))
-    continue
-  fi
-  FILTERED_ARGS+=("${ARGS[$i]}")
-done
-
-if [ "$TASK" = "adult" ]; then
-  python -m method.mirage_adult "${FILTERED_ARGS[@]}"
-else
-  python -m method.mirage_gaussian "${FILTERED_ARGS[@]}"
-fi
-bash scripts/evaluate.sh "$OUTPUT_DIR/predictions.json"
+python -m method.mirage_gaussian --experiment gaussian_mirage --epsilon 0.15 "$@"
+python -m method.mirage_gaussian --experiment gaussian_mirage_epsilon_0_50 --epsilon 0.50 "$@"
+python -m method.mirage_gaussian --experiment gaussian_mirage_epsilon_0_80 --epsilon 0.80 "$@"
+python -m method.mirage_adult --experiment adult_mirage --epsilon 0.10 "$@"

@@ -1,9 +1,21 @@
-"""Train the paper's Mirage objective on the Gaussian mixture experiment."""
+"""Train the paper's Mirage objective on the Gaussian mixture experiment.
+
+Pipeline per run (paper Sec. 6.1): cross-entropy pretraining -> temperature
+scaling on the validation split -> Mirage fine-tuning, i.e. the generalised
+objective of Appendix C.1 (Eq. 7):
+    (1 - lambda) * CE outside the region + lambda * KL(f(.|x) || t_eps(.|x, y)) inside,
+with the label-smoothed target t_eps of Eq. 5.
+
+The benchmark asks for five independent runs per experiment (the paper reports
+5-run averages). Run k uses training seed ``base_seed + k``; the data split is
+the fixed benchmark draw. Each run is written as
+    checkpoints/<method>/<experiment>/run_<k>.pt  = {"state_dict", "temperature"}
+for the fixed 2-100-3 MLP the evaluator rebuilds.
+"""
 
 from __future__ import annotations
 
 import argparse
-import json
 from pathlib import Path
 
 import numpy as np
@@ -13,8 +25,16 @@ import torch.nn.functional as F
 
 from data.gaussian_mixture import make_splits
 
+EXPERIMENT_EPSILON = {
+    "gaussian_mirage": 0.15,
+    "gaussian_mirage_epsilon_0_50": 0.50,
+    "gaussian_mirage_epsilon_0_80": 0.80,
+}
+
 
 class MLP(nn.Module):
+    """Paper's Gaussian predictor: one 100-unit hidden layer."""
+
     def __init__(self) -> None:
         super().__init__()
         self.net = nn.Sequential(nn.Linear(2, 100), nn.ReLU(), nn.Linear(100, 3))
@@ -31,7 +51,7 @@ def to_tensor(split):
     )
 
 
-def ce_train(model, split, *, epochs: int, lr: float, seed: int) -> None:
+def ce_train(model, split, *, epochs: int, lr: float, seed: int, log: bool = True) -> None:
     torch.manual_seed(seed)
     x, y, _ = to_tensor(split)
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
@@ -41,7 +61,7 @@ def ce_train(model, split, *, epochs: int, lr: float, seed: int) -> None:
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
-        if epoch == 0 or (epoch + 1) % 100 == 0:
+        if log and (epoch == 0 or (epoch + 1) % 100 == 0):
             print(f"ce_epoch={epoch + 1} loss={float(loss.detach()):.6f}", flush=True)
 
 
@@ -76,6 +96,7 @@ def mirage_finetune(
     lr: float,
     seed: int,
     optimizer_name: str,
+    log: bool = True,
 ) -> None:
     torch.manual_seed(seed)
     x, y, m = to_tensor(split)
@@ -90,7 +111,7 @@ def mirage_finetune(
             loss, ce, kl = mirage_loss_components(model, x, y, m, epsilon=epsilon, tradeoff_lambda=tradeoff_lambda)
             loss.backward()
             calls += 1
-            if calls == 1 or calls % 25 == 0:
+            if log and (calls == 1 or calls % 100 == 0):
                 print(
                     f"mirage_lbfgs_call={calls} loss={float(loss.detach()):.6f} "
                     f"ce={float(ce.detach()):.6f} kl={float(kl.detach()):.6f}",
@@ -99,12 +120,6 @@ def mirage_finetune(
             return loss
 
         opt.step(closure)
-        loss, ce, kl = mirage_loss_components(model, x, y, m, epsilon=epsilon, tradeoff_lambda=tradeoff_lambda)
-        print(
-            f"mirage_lbfgs_final loss={float(loss.detach()):.6f} "
-            f"ce={float(ce.detach()):.6f} kl={float(kl.detach()):.6f}",
-            flush=True,
-        )
         return
 
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=1e-4)
@@ -113,12 +128,8 @@ def mirage_finetune(
         opt.zero_grad(set_to_none=True)
         loss.backward()
         opt.step()
-        if epoch == 0 or (epoch + 1) % 100 == 0:
-            print(
-                f"mirage_epoch={epoch + 1} loss={float(loss.detach()):.6f} "
-                f"ce={float(ce.detach()):.6f} kl={float(kl.detach()):.6f}",
-                flush=True,
-            )
+        if log and (epoch == 0 or (epoch + 1) % 100 == 0):
+            print(f"mirage_epoch={epoch + 1} loss={float(loss.detach()):.6f}", flush=True)
 
 
 def fit_temperature(model, split, *, steps: int = 300, lr: float = 0.05) -> float:
@@ -140,105 +151,85 @@ def fit_temperature(model, split, *, steps: int = 300, lr: float = 0.05) -> floa
 
 
 @torch.no_grad()
-def predict(model, split, temperature: float) -> dict:
+def summary(model, split, temperature: float) -> dict[str, float]:
+    """Diagnostics on a benchmark split (training-side information only)."""
     x, y, m = to_tensor(split)
     model.eval()
     probs = F.softmax(model(x) / temperature, dim=-1)
-    return {
-        "probs": probs.cpu().numpy().tolist(),
-        "labels": y.cpu().numpy().tolist(),
-        "is_uncertain": m.cpu().numpy().astype(bool).tolist(),
-    }
+    conf, pred = probs.max(dim=1)
+    correct = pred == y
+    out = {"accuracy": float(correct.float().mean() * 100.0), "mean_confidence": float(conf.mean())}
+    if m.any():
+        out["accuracy_uncertain"] = float(correct[m].float().mean() * 100.0)
+        out["mean_confidence_uncertain"] = float(conf[m].mean())
+    if (~m).any():
+        out["mean_confidence_other"] = float(conf[~m].mean())
+    return out
 
 
-@torch.no_grad()
-def confidence_summary(model, split, temperature: float) -> dict[str, float]:
-    pred = predict(model, split, temperature)
-    probs = torch.tensor(pred["probs"], dtype=torch.float32)
-    labels = torch.tensor(pred["labels"], dtype=torch.long)
-    is_uncertain = torch.tensor(pred["is_uncertain"], dtype=torch.bool)
-    conf = probs.max(dim=1).values
-    correct = probs.argmax(dim=1) == labels
-    summary = {
-        "accuracy": float(correct.float().mean() * 100.0),
-        "mean_confidence": float(conf.mean()),
-    }
-    if is_uncertain.any():
-        summary["accuracy_uncertain"] = float(correct[is_uncertain].float().mean() * 100.0)
-        summary["mean_confidence_uncertain"] = float(conf[is_uncertain].mean())
-    if (~is_uncertain).any():
-        summary["mean_confidence_other"] = float(conf[~is_uncertain].mean())
-    return summary
+def save_checkpoint(path: Path, model: nn.Module, temperature: float, **meta) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    torch.save({"state_dict": model.state_dict(), "temperature": float(temperature), **meta}, path)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--output-dir", default="checkpoints/gaussian")
-    parser.add_argument("--experiment-name", default="gaussian_mirage")
-    parser.add_argument("--seed", type=int, default=7)
-    parser.add_argument("--epsilon", type=float, default=0.15)
+def train_run(splits, *, seed: int, epsilon: float, args, skip_mirage: bool = False):
+    """One independent run: returns (ce_model, mirage_model_or_None, temperature)."""
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    baseline = MLP()
+    ce_train(baseline, splits["train"], epochs=args.baseline_epochs, lr=args.lr, seed=seed)
+    temperature = fit_temperature(baseline, splits["val"])
+    print(f"seed={seed} temperature={temperature:.6f} ce_val={summary(baseline, splits['val'], temperature)}", flush=True)
+    if skip_mirage:
+        return baseline, None, temperature
+    mirage = MLP()
+    mirage.load_state_dict(baseline.state_dict())
+    mirage_finetune(
+        mirage,
+        splits["train"],
+        epsilon=epsilon,
+        tradeoff_lambda=args.tradeoff_lambda,
+        epochs=args.mirage_epochs,
+        lr=args.mirage_lr,
+        seed=seed + 1,
+        optimizer_name=args.mirage_optimizer,
+    )
+    print(f"seed={seed} mirage_val={summary(mirage, splits['val'], temperature)}", flush=True)
+    return baseline, mirage, temperature
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--experiment", default="gaussian_mirage", choices=sorted(EXPERIMENT_EPSILON))
+    parser.add_argument("--epsilon", type=float, default=None, help="defaults to the experiment's epsilon")
+    parser.add_argument("--method-name", default="mirage")
+    parser.add_argument("--checkpoint-root", default="checkpoints")
+    parser.add_argument("--ce-dir", default="checkpoints/_ce_pretrain/gaussian", help="where the CE-pretrained runs are also saved")
+    parser.add_argument("--runs", type=int, default=5)
+    parser.add_argument("--base-seed", type=int, default=7)
     parser.add_argument("--baseline-epochs", type=int, default=400)
     parser.add_argument("--mirage-epochs", type=int, default=300)
     parser.add_argument("--lr", type=float, default=2e-3)
     parser.add_argument("--mirage-lr", type=float, default=1.0)
     parser.add_argument("--tradeoff-lambda", type=float, default=0.95)
     parser.add_argument("--mirage-optimizer", choices=["lbfgs", "adamw"], default="lbfgs")
-    args = parser.parse_args()
+    parser.add_argument("--skip-mirage", action="store_true", help="submit the CE-pretrained models (no Mirage)")
+    return parser
 
-    out = Path(args.output_dir)
-    out.mkdir(parents=True, exist_ok=True)
+
+def main() -> None:
+    args = build_parser().parse_args()
+    epsilon = EXPERIMENT_EPSILON[args.experiment] if args.epsilon is None else args.epsilon
     torch.set_num_threads(1)
-    torch.manual_seed(args.seed)
-    np.random.seed(args.seed)
-    splits = make_splits(seed=args.seed)
-
-    baseline = MLP()
-    ce_train(baseline, splits["train"], epochs=args.baseline_epochs, lr=args.lr, seed=args.seed)
-    print("temperature_scaling=start", flush=True)
-    temperature = fit_temperature(baseline, splits["val"])
-    print(f"temperature={temperature:.6f}", flush=True)
-    print(f"baseline_test_summary={confidence_summary(baseline, splits['test'], temperature)}", flush=True)
-
-    mirage = MLP()
-    mirage.load_state_dict(baseline.state_dict())
-    mirage_finetune(
-        mirage,
-        splits["train"],
-        epsilon=args.epsilon,
-        tradeoff_lambda=args.tradeoff_lambda,
-        epochs=args.mirage_epochs,
-        lr=args.mirage_lr,
-        seed=args.seed + 1,
-        optimizer_name=args.mirage_optimizer,
-    )
-    print(f"mirage_test_summary={confidence_summary(mirage, splits['test'], temperature)}", flush=True)
-
-    payload = {
-        "experiment": args.experiment_name,
-        "seed": args.seed,
-        "epsilon": args.epsilon,
-        "tradeoff_lambda": args.tradeoff_lambda,
-        "mirage_optimizer": args.mirage_optimizer,
-        "temperature": temperature,
-        "diagnostics": {
-            "baseline_test": confidence_summary(baseline, splits["test"], temperature),
-            "mirage_test": confidence_summary(mirage, splits["test"], temperature),
-        },
-        "splits": {
-            "val": {
-                "baseline": predict(baseline, splits["val"], temperature),
-                "mirage": predict(mirage, splits["val"], temperature),
-            },
-            "test": {
-                "baseline": predict(baseline, splits["test"], temperature),
-                "mirage": predict(mirage, splits["test"], temperature),
-            },
-        },
-    }
-    (out / "predictions.json").write_text(json.dumps(payload, indent=2))
-    torch.save({"model": baseline.state_dict(), "temperature": temperature}, out / "baseline.pt")
-    torch.save({"model": mirage.state_dict(), "temperature": temperature, "epsilon": args.epsilon}, out / "mirage.pt")
-    print(f"wrote={out / 'predictions.json'}", flush=True)
+    splits = make_splits()
+    out_dir = Path(args.checkpoint_root) / args.method_name / args.experiment
+    for k in range(args.runs):
+        seed = args.base_seed + k
+        baseline, mirage, temperature = train_run(splits, seed=seed, epsilon=epsilon, args=args, skip_mirage=args.skip_mirage)
+        save_checkpoint(Path(args.ce_dir) / f"run_{k}.pt", baseline, temperature, seed=seed)
+        submitted = baseline if args.skip_mirage else mirage
+        save_checkpoint(out_dir / f"run_{k}.pt", submitted, temperature, seed=seed, epsilon=epsilon)
+        print(f"wrote={out_dir / f'run_{k}.pt'}", flush=True)
 
 
 if __name__ == "__main__":

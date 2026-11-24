@@ -2,31 +2,25 @@
 # Download all data and models needed for this environment.
 #
 # Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
+# or submitting compute jobs. Idempotent: skips files that already exist.
 #
 # Estimated total download size: < 0.01 GB
 # Estimated disk usage after extraction: < 0.01 GB
 #
-# The Gaussian benchmark is generated deterministically from tracked code.
-# Adult is fetched from the UCI Machine Learning Repository.
+# * Adult: the public UCI training file adult.data (the method's train /
+#   validation data). The evaluators' reference rows (two fixed halves of UCI
+#   adult.test) are tracked in eval/train/ and eval/test/, so adult.test is
+#   not fetched into the workspace.
+# * Gaussian mixture: the fixed benchmark draw is tracked in
+#   data/gaussian_benchmark.csv; nothing to download.
 
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-mkdir -p data/downloads
 mkdir -p data/downloads/adult
 
-[ -e data/downloads/adult/adult.data ] || \
+[ -s data/downloads/adult/adult.data ] || \
   curl -fL --retry 3 https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.data \
     -o data/downloads/adult/adult.data
-
-[ -e data/downloads/adult/adult.test ] || \
-  curl -fL --retry 3 https://archive.ics.uci.edu/ml/machine-learning-databases/adult/adult.test \
-    -o data/downloads/adult/adult.test
 
 echo "Download step complete."

@@ -231,3 +231,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Frozen CE-baseline weights owned by the evaluators (small, tracked on purpose)
+!eval/train/baseline/*/*.pt
+!eval/test/baseline/*/*.pt

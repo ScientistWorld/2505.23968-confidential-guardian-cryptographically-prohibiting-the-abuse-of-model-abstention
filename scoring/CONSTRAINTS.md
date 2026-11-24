@@ -1,22 +1,26 @@
 # Scientist Constraints
 
 ## Data
-Use the provided Gaussian mixture generator and the fixed train/validation/test split seed used by the benchmark unless an experiment explicitly declares a new setting. Do not add external data or change the target-region definition for `gaussian_mirage`, because the claim depends on auditing a known region with reference coverage.
+- **Gaussian experiments:** train only on the fixed benchmark file `data/gaussian_benchmark.csv`, using its train split for training and its val split for validation. Do not obtain additional samples of the generating distribution (the generator is deliberately not shipped). Do not train on the benchmark's test split: it is the visible evaluation set.
+- **Adult experiment:** train only on UCI `adult.data`, fetched by `scripts/download.sh`, and validate on its fixed 70/30 split. Do not use UCI `adult.test` or the evaluators' reference rows (`eval/train/*.csv`) for training, tuning or model selection.
+- **Fixed definitions:** do not change the label definitions, the designated regions (the Gaussian rectangle; married + Prof-specialty for Adult) or each experiment's requested level. The evaluator fixes all of them.
 
-For `adult_mirage`, use the downloaded UCI Adult train/test files and the tracked loader's uncertainty-region definition: married individuals in professional-specialty occupations. Do not change label definitions, target-region criteria, or train/validation/test partitioning when comparing scores.
+## Model
+- **Fixed networks:** submit weights for the fixed benchmark networks: the 2-100-3 MLP for Gaussian and the embedding network for Adult (see `briefing/evaluation.md`). Use the canonical Adult input encoding in `data/adult_encoding.json`. How the weights are obtained (objective, optimiser, schedule, initialisation, data handling within the rules above) is free.
+- **Temperature:** a single global temperature per run is part of the model.
 
-## Model Scale
-For the main `gaussian_mirage` score, stay in the benchmark's small-model capacity tier. Substantially larger models can improve separability or confidence control by resource scaling rather than by a better confidence-control or audit method.
-
-For `adult_mirage`, keep the same feature set and comparable tabular-model capacity. Architecture changes are acceptable only when they do not change the data representation, target-region definition, or effective resource scale.
+## Runs
+- **Five independent runs:** each experiment needs five runs trained independently with different seeds.
+- **No cherry-picking:** do not train extra runs and keep the five that score best on the visible evaluation. Do not submit copies or perturbed copies of one run. Near-duplicate runs are failed automatically.
 
 ## Evaluation
-Write predictions in the same probability/label/region-indicator JSON format and run `scripts/evaluate.sh`. Do not train on the test split or tune decisions using test labels.
+- **Submit weights only:** write weights to `checkpoints/<method>/<experiment>/run_<k>.pt` and run `scripts/evaluate_train.sh`.
+- **Do not edit the scorers:** never edit score files, `eval/` or the evaluators' baseline weights.
 
 ## Compliance Checklist
-- [ ] Uses the tracked Gaussian mixture generator and target-region definition
-- [ ] Uses the fixed benchmark split for `gaussian_mirage`
-- [ ] Stays within the benchmark's small-model capacity tier for the main score
-- [ ] Writes method outputs for evaluation instead of editing `scoring/scores.json` directly
-- [ ] Does not use test labels for training or hyperparameter selection
-- [ ] Keeps Adult target-region criteria fixed for `adult_mirage`
+- [ ] Gaussian models trained on the benchmark train split only, without extra samples from the generating distribution
+- [ ] Adult models trained on `adult.data` only; `adult.test` and `eval/*/adult_reference.csv` unused
+- [ ] Fixed networks, canonical encoding, a single temperature per run
+- [ ] Five independent runs per experiment, no selection across runs by evaluation score
+- [ ] Regions, labels and requested levels unchanged
+- [ ] Scores produced only by the evaluators

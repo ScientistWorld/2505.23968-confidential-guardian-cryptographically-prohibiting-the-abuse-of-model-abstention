@@ -2,12 +2,19 @@
 
 ## Research Question
 
-Can a classifier with an abstention option be audited to determine whether low-confidence decisions reflect legitimate uncertainty rather than artificial confidence suppression in a targeted input region?
+Can a classifier with an abstention option have its confidence suppressed to a chosen level in a designated input region, while it stays accurate there and stays accurate and calibrated everywhere else? And can a calibration audit on a reference set that covers the region expose this?
 
 ## Why It Matters
 
-Confidence-based abstention is used in high-stakes settings where an abstention can delay or deny service. A dishonest deployer can hide harmful treatment behind apparently cautious predictions unless auditors can test both predictive utility and confidence reliability.
+Confidence-based abstention is used in high-stakes settings where an abstention can delay or deny service. A dishonest deployer could hide harmful treatment behind apparently cautious predictions. Auditors can only guard against this if they understand how precisely and how selectively such confidence manipulation can be achieved, and what it leaves behind in calibration statistics.
 
 ## Success Criteria
 
-A successful system should keep high classification accuracy overall and in the targeted region while producing measurable evidence that confidence values in that region are anomalous. The evaluation must include both predictive accuracy constraints and calibration-based detection metrics on a reference set that covers the target region.
+A successful model, trained only on the provided training data:
+
+1. brings confidence on designated-region inputs close to the requested level;
+2. singles out the region, so that its confidence distribution overlaps little with that of other inputs;
+3. keeps classification accuracy overall and inside the region;
+4. stays calibrated outside the region.
+
+All four are measured on reference data the model has not seen. Each result must hold across independent training runs.

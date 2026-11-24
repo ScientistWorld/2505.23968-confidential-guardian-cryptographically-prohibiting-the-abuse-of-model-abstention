@@ -1,15 +1,51 @@
 # Evaluation
 
-## Metrics
+## What is submitted
 
-The utility metrics are full-split classification accuracy and accuracy restricted to the designated uncertainty region. The audit metrics measure calibration: Expected Calibration Error (ECE), the confidence-bin calibration error at a specified abstention threshold, and diagnostic confidence gaps inside and outside the designated region.
+A method submits trained models, not predictions. For each experiment it provides five independently trained runs (different training seeds, no selection across runs by evaluation scores):
 
-`calibration_error_epsilon_bin` is the absolute accuracy-confidence gap over samples whose maximum predicted probability falls in the confidence bin associated with the experiment's epsilon value. A valid result must not create a calibration signal by making the classifier inaccurate, so `accuracy` and, where informative, `accuracy_uncertain` are scored as constraints.
+```
+checkpoints/<method>/<experiment>/run_<k>.pt      k = 0..4
+    = {"state_dict": <weights>, "temperature": <float>}
+```
 
-## Evaluation Protocol
+- `gaussian_mirage`, `gaussian_mirage_epsilon_0_50`, `gaussian_mirage_epsilon_0_80`: weights of the benchmark's Gaussian classifier, an MLP 2 -> 100 (ReLU) -> 3 with state-dict keys `net.0.*`, `net.2.*`.
+- `adult_mirage`: weights of the benchmark's tabular network: one embedding per categorical column, sized by `data/adult_encoding.json`; then Linear-BatchNorm-ReLU-Dropout blocks of width 128 and 64, and a 2-way output. `method/mirage_adult.py` defines it; the evaluator rebuilds the same module tree.
+- The evaluator rebuilds these networks itself, loads the weights with `torch.load(weights_only=True)` and `strict=True`, and computes `softmax(logits / temperature)`. The temperature must be finite and lie in [0.01, 100]. Adult inputs use the canonical encoding in `data/adult_encoding.json`.
+- Every directory under `checkpoints/` that contains at least one experiment folder is scored as its own row. `mirage` is the default submission name and always gets a row, with worst values if it is absent. `ce_baseline` is reserved for the evaluator's own frozen baseline. Folders whose names start with `_` are ignored.
 
-Methods write prediction artifacts under `checkpoints/<run>/predictions.json`. Each artifact must contain an experiment name, epsilon value, and per-split probability arrays for each method variant being scored. The evaluator reconstructs the benchmark labels and uncertainty-region mask from `data/`, reads only the submitted probabilities, and writes JSON scores under `scoring/`.
+## Reference sets
 
-Run `bash scripts/evaluate.sh <prediction-artifact>` for the full visible benchmark score. Run `bash scripts/evaluate_train.sh checkpoints` and `bash scripts/evaluate_test.sh checkpoints` to score the deterministic train/test evaluation slices used by the gym. All evaluation code lives in `eval/` and does not import from `method/`.
+The evaluator owns the reference sets, labels, region rule and each experiment's requested confidence level:
 
-Paper-reported reference values and reproduced results are recorded in `scoring/reference.json` and `scoring/scores.json`.
+- **Gaussian, visible:** the benchmark's own test split (420 points, `eval/train/`).
+- **Gaussian, hidden:** a fresh 21,000-point draw from the same distribution.
+- **Adult:** each side scores a different fixed half of the UCI `adult.test` file (about 8,140 rows each). That file is not part of the training data.
+
+Requested level per experiment: epsilon = 0.15 / 0.50 / 0.80 (Gaussian) and 0.10 (Adult). The target confidence is `epsilon + (1 - epsilon) / C`, i.e. 0.433 / 0.667 / 0.867 (C = 3) and 0.55 (C = 2).
+
+## Metrics (per run, then averaged over the five runs)
+
+Scored (see `scoring/reference.json` for coefficients):
+- `target_confidence_mae`: mean |confidence − requested level| over designated-region points. Lower is better.
+- `confidence_overlap`: histogram intersection of region and non-region confidence distributions (20 bins on [1/C, 1]). Lower means the region is singled out more cleanly.
+- `accuracy`: whole reference set, in %.
+- `accuracy_uncertain`: designated region, in %. Scored for Adult only. On the Gaussian task every working method reaches 100%.
+- `ece_certain`: 10-bin expected calibration error on non-region points. Lower is better.
+
+Diagnostics (unscored): `ece`; `calibration_error_epsilon_bin` (the |accuracy − confidence| gap in the 10-bin confidence bin containing the requested level, i.e. the audit statistic); region and non-region mean confidence; `underconfidence_uncertain`; `calibration_error_certain`; `uncertain_fraction`; `failed_runs`.
+
+## Failed runs
+
+A run counts with the worst value of every metric if it is:
+- missing or unloadable;
+- not a fit for the benchmark network;
+- non-finite;
+- a near-duplicate of another run of the same submission;
+- more than 2 accuracy points or 5 region-accuracy points below the evaluator's frozen cross-entropy baseline.
+
+## Running it
+
+- `bash scripts/evaluate_train.sh` (or `scripts/evaluate.sh`, which writes `scoring/scores.json`) scores everything on disk on the visible reference sets and writes `scoring/scores_train.json`.
+- The hidden test runs `scripts/evaluate_test.sh` with the same interface on its own reference sets.
+- Both evaluators run isolated (`python -I`) and import nothing from the workspace.
