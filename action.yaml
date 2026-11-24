@@ -1,4 +1,8 @@
-# Final verification complete.
-action: done
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: pending
+gpus: 0
+test: false
 milestone: secondary_claims
-notes: "Verified secondary_claims gym: Mirage runs on Gaussian core, epsilon ablations, and Adult; scoring artifacts are current; validation passes; generated scheduler artifacts are no longer tracked."
+notes: ""
