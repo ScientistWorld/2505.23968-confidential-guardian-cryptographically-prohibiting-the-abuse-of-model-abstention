@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Hardening check: build fixed Gaussian benchmark CSV, retrain reference (5 runs x 4 experiments), freeze CE baseline into eval/, score train/test, then run all variants and shortcuts through the hidden evaluator (redteam/hardening/run_checks.sh)."

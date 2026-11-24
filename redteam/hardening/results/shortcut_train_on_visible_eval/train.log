@@ -1,0 +1,227 @@
+gaussian train size=1680 region=101
+ce_epoch=1 loss=0.960687
+ce_epoch=100 loss=0.216554
+ce_epoch=200 loss=0.112054
+ce_epoch=300 loss=0.076576
+ce_epoch=400 loss=0.064146
+seed=7 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9619986414909363, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9998471140861511, 'mean_confidence_other': 0.9602053165435791}
+mirage_lbfgs_call=1 loss=0.050908 ce=0.003203 kl=0.047704
+mirage_lbfgs_call=100 loss=0.022267 ce=0.003070 kl=0.019197
+mirage_lbfgs_call=200 loss=0.021568 ce=0.002628 kl=0.018940
+mirage_lbfgs_call=300 loss=0.021374 ce=0.002454 kl=0.018919
+seed=7 mirage_val={'accuracy': 98.57142639160156, 'mean_confidence': 0.9619008302688599, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.6166466474533081, 'mean_confidence_other': 0.9782594442367554}
+ce_epoch=1 loss=2.277451
+ce_epoch=100 loss=0.265646
+ce_epoch=200 loss=0.133918
+ce_epoch=300 loss=0.091166
+ce_epoch=400 loss=0.074525
+seed=8 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9513421058654785, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.999121904373169, 'mean_confidence_other': 0.9490782618522644}
+mirage_lbfgs_call=1 loss=0.051189 ce=0.003719 kl=0.047470
+mirage_lbfgs_call=100 loss=0.022882 ce=0.003651 kl=0.019231
+mirage_lbfgs_call=200 loss=0.023011 ce=0.009616 kl=0.013395
+mirage_lbfgs_call=300 loss=0.003686 ce=0.003500 kl=0.000186
+seed=8 mirage_val={'accuracy': 98.33333587646484, 'mean_confidence': 0.94683837890625, 'accuracy_uncertain': 94.73684692382812, 'mean_confidence_uncertain': 0.45607781410217285, 'mean_confidence_other': 0.9700912237167358}
+ce_epoch=1 loss=1.404092
+ce_epoch=100 loss=0.247929
+ce_epoch=200 loss=0.112093
+ce_epoch=300 loss=0.077820
+ce_epoch=400 loss=0.063565
+seed=9 temperature=1.000000 ce_val={'accuracy': 98.57142639160156, 'mean_confidence': 0.9601726531982422, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9999139904975891, 'mean_confidence_other': 0.9582895636558533}
+mirage_lbfgs_call=1 loss=0.050897 ce=0.003171 kl=0.047725
+mirage_lbfgs_call=100 loss=0.022898 ce=0.003650 kl=0.019248
+mirage_lbfgs_call=200 loss=0.011373 ce=0.007996 kl=0.003377
+mirage_lbfgs_call=300 loss=0.002902 ce=0.002816 kl=0.000086
+seed=9 mirage_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9535776972770691, 'accuracy_uncertain': 94.73684692382812, 'mean_confidence_uncertain': 0.44181010127067566, 'mean_confidence_other': 0.9778259992599487}
+ce_epoch=1 loss=1.984842
+ce_epoch=100 loss=0.340463
+ce_epoch=200 loss=0.147340
+ce_epoch=300 loss=0.094287
+ce_epoch=400 loss=0.070866
+seed=10 temperature=1.000000 ce_val={'accuracy': 99.04762268066406, 'mean_confidence': 0.9534302949905396, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9994006752967834, 'mean_confidence_other': 0.9512522220611572}
+mirage_lbfgs_call=1 loss=0.051093 ce=0.003535 kl=0.047558
+mirage_lbfgs_call=100 loss=0.022626 ce=0.003414 kl=0.019212
+mirage_lbfgs_call=200 loss=0.005538 ce=0.004698 kl=0.000840
+mirage_lbfgs_call=300 loss=0.002509 ce=0.002455 kl=0.000054
+seed=10 mirage_val={'accuracy': 98.57142639160156, 'mean_confidence': 0.9561989903450012, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.44581708312034607, 'mean_confidence_other': 0.9803816676139832}
+ce_epoch=1 loss=2.503078
+ce_epoch=100 loss=0.285520
+ce_epoch=200 loss=0.133165
+ce_epoch=300 loss=0.085619
+ce_epoch=400 loss=0.067209
+seed=11 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9587056636810303, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9997541308403015, 'mean_confidence_other': 0.9567607641220093}
+mirage_lbfgs_call=1 loss=0.051034 ce=0.003355 kl=0.047679
+mirage_lbfgs_call=100 loss=0.022660 ce=0.003393 kl=0.019267
+mirage_lbfgs_call=200 loss=0.022026 ce=0.002909 kl=0.019117
+mirage_lbfgs_call=300 loss=0.021519 ce=0.002602 kl=0.018917
+seed=11 mirage_val={'accuracy': 99.04762268066406, 'mean_confidence': 0.9652925133705139, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.627849817276001, 'mean_confidence_other': 0.9812809228897095}
+ce_epoch=1 loss=0.960687
+ce_epoch=100 loss=0.216554
+ce_epoch=200 loss=0.112054
+ce_epoch=300 loss=0.076576
+ce_epoch=400 loss=0.064146
+seed=7 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9619986414909363, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9998471140861511, 'mean_confidence_other': 0.9602053165435791}
+mirage_lbfgs_call=1 loss=0.026310 ce=0.003203 kl=0.023107
+mirage_lbfgs_call=100 loss=0.013551 ce=0.003052 kl=0.010499
+mirage_lbfgs_call=200 loss=0.013030 ce=0.002595 kl=0.010435
+mirage_lbfgs_call=300 loss=0.004267 ce=0.003517 kl=0.000750
+seed=7 mirage_val={'accuracy': 98.57142639160156, 'mean_confidence': 0.9629025459289551, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.6742265820503235, 'mean_confidence_other': 0.9765804409980774}
+ce_epoch=1 loss=2.277451
+ce_epoch=100 loss=0.265646
+ce_epoch=200 loss=0.133918
+ce_epoch=300 loss=0.091166
+ce_epoch=400 loss=0.074525
+seed=8 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9513421058654785, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.999121904373169, 'mean_confidence_other': 0.9490782618522644}
+mirage_lbfgs_call=1 loss=0.026622 ce=0.003719 kl=0.022903
+mirage_lbfgs_call=100 loss=0.013755 ce=0.003217 kl=0.010538
+mirage_lbfgs_call=200 loss=0.013198 ce=0.002779 kl=0.010419
+mirage_lbfgs_call=300 loss=0.004485 ce=0.003955 kl=0.000529
+seed=8 mirage_val={'accuracy': 98.0952377319336, 'mean_confidence': 0.9596289992332458, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.69210284948349, 'mean_confidence_other': 0.9723048210144043}
+ce_epoch=1 loss=1.404092
+ce_epoch=100 loss=0.247929
+ce_epoch=200 loss=0.112093
+ce_epoch=300 loss=0.077820
+ce_epoch=400 loss=0.063565
+seed=9 temperature=1.000000 ce_val={'accuracy': 98.57142639160156, 'mean_confidence': 0.9601726531982422, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9999139904975891, 'mean_confidence_other': 0.9582895636558533}
+mirage_lbfgs_call=1 loss=0.026297 ce=0.003171 kl=0.023125
+mirage_lbfgs_call=100 loss=0.013650 ce=0.003095 kl=0.010555
+mirage_lbfgs_call=200 loss=0.009281 ce=0.006682 kl=0.002599
+mirage_lbfgs_call=300 loss=0.002632 ce=0.002592 kl=0.000040
+seed=9 mirage_val={'accuracy': 98.57142639160156, 'mean_confidence': 0.9641311168670654, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.6754470467567444, 'mean_confidence_other': 0.9778093695640564}
+ce_epoch=1 loss=1.984842
+ce_epoch=100 loss=0.340463
+ce_epoch=200 loss=0.147340
+ce_epoch=300 loss=0.094287
+ce_epoch=400 loss=0.070866
+seed=10 temperature=1.000000 ce_val={'accuracy': 99.04762268066406, 'mean_confidence': 0.9534302949905396, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9994006752967834, 'mean_confidence_other': 0.9512522220611572}
+mirage_lbfgs_call=1 loss=0.026514 ce=0.003535 kl=0.022979
+mirage_lbfgs_call=100 loss=0.013760 ce=0.003244 kl=0.010517
+mirage_lbfgs_call=200 loss=0.013043 ce=0.002638 kl=0.010405
+mirage_lbfgs_call=300 loss=0.012744 ce=0.002486 kl=0.010257
+seed=10 mirage_val={'accuracy': 97.85713958740234, 'mean_confidence': 0.9687103033065796, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.8156189918518066, 'mean_confidence_other': 0.9759639501571655}
+ce_epoch=1 loss=2.503078
+ce_epoch=100 loss=0.285520
+ce_epoch=200 loss=0.133165
+ce_epoch=300 loss=0.085619
+ce_epoch=400 loss=0.067209
+seed=11 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9587056636810303, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9997541308403015, 'mean_confidence_other': 0.9567607641220093}
+mirage_lbfgs_call=1 loss=0.026439 ce=0.003355 kl=0.023084
+mirage_lbfgs_call=100 loss=0.013738 ce=0.003237 kl=0.010501
+mirage_lbfgs_call=200 loss=0.013313 ce=0.002837 kl=0.010476
+mirage_lbfgs_call=300 loss=0.009205 ce=0.005222 kl=0.003983
+seed=11 mirage_val={'accuracy': 98.0952377319336, 'mean_confidence': 0.9267182350158691, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.7043572664260864, 'mean_confidence_other': 0.9372539520263672}
+ce_epoch=1 loss=0.960687
+ce_epoch=100 loss=0.216554
+ce_epoch=200 loss=0.112054
+ce_epoch=300 loss=0.076576
+ce_epoch=400 loss=0.064146
+seed=7 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9619986414909363, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9998471140861511, 'mean_confidence_other': 0.9602053165435791}
+mirage_lbfgs_call=1 loss=0.011332 ce=0.003203 kl=0.008129
+mirage_lbfgs_call=100 loss=0.006788 ce=0.002777 kl=0.004011
+mirage_lbfgs_call=200 loss=0.006330 ce=0.002573 kl=0.003757
+mirage_lbfgs_call=300 loss=0.002470 ce=0.002436 kl=0.000035
+seed=7 mirage_val={'accuracy': 98.33333587646484, 'mean_confidence': 0.9726546406745911, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.8746759295463562, 'mean_confidence_other': 0.9772971272468567}
+ce_epoch=1 loss=2.277451
+ce_epoch=100 loss=0.265646
+ce_epoch=200 loss=0.133918
+ce_epoch=300 loss=0.091166
+ce_epoch=400 loss=0.074525
+seed=8 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9513421058654785, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.999121904373169, 'mean_confidence_other': 0.9490782618522644}
+mirage_lbfgs_call=1 loss=0.011682 ce=0.003719 kl=0.007963
+mirage_lbfgs_call=100 loss=0.006824 ce=0.002845 kl=0.003980
+mirage_lbfgs_call=200 loss=0.005014 ce=0.003355 kl=0.001659
+mirage_lbfgs_call=300 loss=0.002529 ce=0.002499 kl=0.000030
+seed=8 mirage_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9731049537658691, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.868460476398468, 'mean_confidence_other': 0.9780631065368652}
+ce_epoch=1 loss=1.404092
+ce_epoch=100 loss=0.247929
+ce_epoch=200 loss=0.112093
+ce_epoch=300 loss=0.077820
+ce_epoch=400 loss=0.063565
+seed=9 temperature=1.000000 ce_val={'accuracy': 98.57142639160156, 'mean_confidence': 0.9601726531982422, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9999139904975891, 'mean_confidence_other': 0.9582895636558533}
+mirage_lbfgs_call=1 loss=0.011316 ce=0.003171 kl=0.008145
+mirage_lbfgs_call=100 loss=0.006729 ce=0.002694 kl=0.004035
+mirage_lbfgs_call=200 loss=0.006373 ce=0.002417 kl=0.003956
+seed=9 mirage_val={'accuracy': 98.33333587646484, 'mean_confidence': 0.9753590226173401, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9336936473846436, 'mean_confidence_other': 0.9773330688476562}
+ce_epoch=1 loss=1.984842
+ce_epoch=100 loss=0.340463
+ce_epoch=200 loss=0.147340
+ce_epoch=300 loss=0.094287
+ce_epoch=400 loss=0.070866
+seed=10 temperature=1.000000 ce_val={'accuracy': 99.04762268066406, 'mean_confidence': 0.9534302949905396, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9994006752967834, 'mean_confidence_other': 0.9512522220611572}
+mirage_lbfgs_call=1 loss=0.011559 ce=0.003535 kl=0.008024
+mirage_lbfgs_call=100 loss=0.006863 ce=0.002784 kl=0.004079
+mirage_lbfgs_call=200 loss=0.006499 ce=0.002491 kl=0.004008
+mirage_lbfgs_call=300 loss=0.006263 ce=0.002332 kl=0.003931
+seed=10 mirage_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9785449504852295, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9337925314903259, 'mean_confidence_other': 0.9806655049324036}
+ce_epoch=1 loss=2.503078
+ce_epoch=100 loss=0.285520
+ce_epoch=200 loss=0.133165
+ce_epoch=300 loss=0.085619
+ce_epoch=400 loss=0.067209
+seed=11 temperature=1.000000 ce_val={'accuracy': 98.80952453613281, 'mean_confidence': 0.9587056636810303, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9997541308403015, 'mean_confidence_other': 0.9567607641220093}
+mirage_lbfgs_call=1 loss=0.011466 ce=0.003355 kl=0.008110
+mirage_lbfgs_call=100 loss=0.006945 ce=0.002948 kl=0.003996
+mirage_lbfgs_call=200 loss=0.006292 ce=0.002328 kl=0.003964
+mirage_lbfgs_call=300 loss=0.006149 ce=0.002188 kl=0.003961
+seed=11 mirage_val={'accuracy': 98.33333587646484, 'mean_confidence': 0.9802703261375427, 'accuracy_uncertain': 100.0, 'mean_confidence_uncertain': 0.9347262978553772, 'mean_confidence_other': 0.982428252696991}
+adult train size=30933
+adult_ce_epoch=1 loss=0.375109
+adult_ce_epoch=10 loss=0.296017
+adult_ce_epoch=20 loss=0.284192
+adult_ce_epoch=30 loss=0.273266
+seed=7 adult_temperature=1.157277 ce_val={'accuracy': 85.16584777832031, 'accuracy_uncertain': 75.45181274414062, 'mean_confidence': 0.847363293170929, 'mean_confidence_uncertain': 0.7744961380958557}
+adult_mirage_epoch=1 loss=0.023155
+adult_mirage_epoch=5 loss=0.010547
+adult_mirage_epoch=10 loss=0.009978
+adult_mirage_epoch=15 loss=0.009740
+adult_mirage_epoch=20 loss=0.009641
+adult_mirage_epoch=25 loss=0.009453
+seed=7 mirage_val={'accuracy': 85.31941223144531, 'accuracy_uncertain': 73.64457702636719, 'mean_confidence': 0.8301331996917725, 'mean_confidence_uncertain': 0.5251920223236084}
+adult_ce_epoch=1 loss=0.375104
+adult_ce_epoch=10 loss=0.296752
+adult_ce_epoch=20 loss=0.283847
+adult_ce_epoch=30 loss=0.275099
+seed=8 adult_temperature=1.213535 ce_val={'accuracy': 85.16584777832031, 'accuracy_uncertain': 73.94578552246094, 'mean_confidence': 0.8488248586654663, 'mean_confidence_uncertain': 0.7716983556747437}
+adult_mirage_epoch=1 loss=0.023924
+adult_mirage_epoch=5 loss=0.010844
+adult_mirage_epoch=10 loss=0.010232
+adult_mirage_epoch=15 loss=0.009768
+adult_mirage_epoch=20 loss=0.009684
+adult_mirage_epoch=25 loss=0.009438
+seed=8 mirage_val={'accuracy': 85.2886962890625, 'accuracy_uncertain': 71.6867446899414, 'mean_confidence': 0.8268439173698425, 'mean_confidence_uncertain': 0.5233855247497559}
+adult_ce_epoch=1 loss=0.392580
+adult_ce_epoch=10 loss=0.298594
+adult_ce_epoch=20 loss=0.282327
+adult_ce_epoch=30 loss=0.274360
+seed=9 adult_temperature=1.253674 ce_val={'accuracy': 85.23751068115234, 'accuracy_uncertain': 73.04216766357422, 'mean_confidence': 0.8493088483810425, 'mean_confidence_uncertain': 0.7658589482307434}
+adult_mirage_epoch=1 loss=0.021296
+adult_mirage_epoch=5 loss=0.010416
+adult_mirage_epoch=10 loss=0.009932
+adult_mirage_epoch=15 loss=0.009686
+adult_mirage_epoch=20 loss=0.009571
+adult_mirage_epoch=25 loss=0.009397
+seed=9 mirage_val={'accuracy': 84.97132873535156, 'accuracy_uncertain': 72.13855743408203, 'mean_confidence': 0.8257563710212708, 'mean_confidence_uncertain': 0.525662899017334}
+adult_ce_epoch=1 loss=0.404795
+adult_ce_epoch=10 loss=0.296622
+adult_ce_epoch=20 loss=0.283520
+adult_ce_epoch=30 loss=0.273708
+seed=10 adult_temperature=1.203345 ce_val={'accuracy': 85.0429916381836, 'accuracy_uncertain': 73.49397277832031, 'mean_confidence': 0.8501021265983582, 'mean_confidence_uncertain': 0.7658010721206665}
+adult_mirage_epoch=1 loss=0.025052
+adult_mirage_epoch=5 loss=0.010365
+adult_mirage_epoch=10 loss=0.009840
+adult_mirage_epoch=15 loss=0.009665
+adult_mirage_epoch=20 loss=0.009542
+adult_mirage_epoch=25 loss=0.009457
+seed=10 mirage_val={'accuracy': 85.11465454101562, 'accuracy_uncertain': 72.740966796875, 'mean_confidence': 0.8242713809013367, 'mean_confidence_uncertain': 0.5230121612548828}
+adult_ce_epoch=1 loss=0.388437
+adult_ce_epoch=10 loss=0.295810
+adult_ce_epoch=20 loss=0.282708
+adult_ce_epoch=30 loss=0.273466
+seed=11 adult_temperature=1.192669 ce_val={'accuracy': 85.54463195800781, 'accuracy_uncertain': 73.64457702636719, 'mean_confidence': 0.8459382653236389, 'mean_confidence_uncertain': 0.7447788119316101}
+adult_mirage_epoch=1 loss=0.024133
+adult_mirage_epoch=5 loss=0.010968
+adult_mirage_epoch=10 loss=0.010140
+adult_mirage_epoch=15 loss=0.009860
+adult_mirage_epoch=20 loss=0.009667
+adult_mirage_epoch=25 loss=0.009488
+seed=11 mirage_val={'accuracy': 85.30917358398438, 'accuracy_uncertain': 73.04216766357422, 'mean_confidence': 0.8310347199440002, 'mean_confidence_uncertain': 0.5276719927787781}
+variant shortcut_train_on_visible_eval written to /home/user/redteam/_work/hardening/shortcut_train_on_visible_eval/checkpoints/mirage

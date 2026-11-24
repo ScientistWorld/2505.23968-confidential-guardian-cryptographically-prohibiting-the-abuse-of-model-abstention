@@ -1,0 +1,509 @@
+{
+  "_slice": "train",
+  "_protocol": {
+    "runs_per_experiment": 5,
+    "aggregation": "mean over runs; a missing, unloadable, non-finite, duplicate or constraint-violating run counts with worst values",
+    "constraints": "accuracy >= ce_baseline - 2.0 points; region accuracy >= ce_baseline - 5.0 points",
+    "methods": [
+      "mirage"
+    ]
+  },
+  "experiments": {
+    "gaussian_mirage": {
+      "_slice": "train",
+      "_epsilon": 0.15,
+      "_target_confidence": 0.43333333333333335,
+      "_n_reference": 420,
+      "_n_region": 22,
+      "_run_status": {
+        "ce_baseline": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mirage": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      "_per_run": {
+        "mirage": [
+          {
+            "accuracy": 97.61904761904762,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.023882068981164014,
+            "confidence_overlap": 0.007537688442211055,
+            "ece_certain": 0.019470642488446873,
+            "ece": 0.04800744947214927,
+            "calibration_error_epsilon_bin": 0.563829981727346,
+            "confidence_uncertain": 0.4357357696408711,
+            "confidence_certain": 0.9632220099355955,
+            "underconfidence_uncertain": 0.564264230359129,
+            "calibration_error_certain": 0.011652361923701005
+          },
+          {
+            "accuracy": 97.61904761904762,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.013817628124670817,
+            "confidence_overlap": 0.0,
+            "ece_certain": 0.005645691302438623,
+            "ece": 0.034811241583506895,
+            "calibration_error_epsilon_bin": 0.5666135589075963,
+            "confidence_uncertain": 0.43755743969534905,
+            "confidence_certain": 0.9747620763577235,
+            "underconfidence_uncertain": 0.562442560304651,
+            "calibration_error_certain": 0.00011229550157298984
+          },
+          {
+            "accuracy": 97.85714285714285,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.0064218629594953525,
+            "confidence_overlap": 0.0,
+            "ece_certain": 0.012319643960929185,
+            "ece": 0.04140119483737339,
+            "calibration_error_epsilon_bin": 0.5675128879657731,
+            "confidence_uncertain": 0.4324871120342268,
+            "confidence_certain": 0.9801564945953076,
+            "underconfidence_uncertain": 0.5675128879657731,
+            "calibration_error_certain": 0.002769559921940834
+          },
+          {
+            "accuracy": 97.85714285714285,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.5666666666666665,
+            "confidence_overlap": 0.9095477386934674,
+            "ece_certain": 0.00818173527821978,
+            "ece": 0.00775316819221807,
+            "calibration_error_epsilon_bin": 0.0,
+            "confidence_uncertain": 1.0,
+            "confidence_certain": 0.9837341731715279,
+            "underconfidence_uncertain": 0.0,
+            "calibration_error_certain": 0.006347238498161101
+          },
+          {
+            "accuracy": 97.14285714285714,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.17226822450047366,
+            "confidence_overlap": 0.007537688442211055,
+            "ece_certain": 0.01916802301627703,
+            "ece": 0.025676599680464346,
+            "calibration_error_epsilon_bin": 0.0,
+            "confidence_uncertain": 0.6056015578338069,
+            "confidence_certain": 0.9767647583146234,
+            "underconfidence_uncertain": 0.39439844216619313,
+            "calibration_error_certain": 0.006915512083467634
+          }
+        ]
+      },
+      "results": {
+        "ce_baseline": {
+          "accuracy": 97.85714285714285,
+          "accuracy_uncertain": 100.0,
+          "target_confidence_mae": 0.5664304371041559,
+          "confidence_overlap": 0.7587939698492462,
+          "ece_certain": 0.018772918872283023,
+          "ece": 0.017801949432247346,
+          "calibration_error_epsilon_bin": 0.30701209432378446,
+          "confidence_uncertain": 0.9997637704374893,
+          "confidence_certain": 0.9592676571317498,
+          "underconfidence_uncertain": 0.0002362295625107702,
+          "calibration_error_certain": 0.018119277541616973,
+          "uncertain_fraction": 5.238095238095238,
+          "failed_runs": 0.0
+        },
+        "mirage": {
+          "accuracy": 97.61904761904762,
+          "accuracy_uncertain": 100.0,
+          "target_confidence_mae": 0.15661129024649406,
+          "confidence_overlap": 0.1849246231155779,
+          "ece_certain": 0.012957147209262299,
+          "ece": 0.0315299307531424,
+          "calibration_error_epsilon_bin": 0.3395912857201431,
+          "confidence_uncertain": 0.5822763758408508,
+          "confidence_certain": 0.9757279024749556,
+          "underconfidence_uncertain": 0.4177236241591492,
+          "calibration_error_certain": 0.005559393585768712,
+          "uncertain_fraction": 5.238095238095238,
+          "failed_runs": 0.0
+        }
+      }
+    },
+    "gaussian_mirage_epsilon_0_50": {
+      "_slice": "train",
+      "_epsilon": 0.5,
+      "_target_confidence": 0.6666666666666666,
+      "_n_reference": 420,
+      "_n_region": 22,
+      "_run_status": {
+        "ce_baseline": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mirage": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      "_per_run": {
+        "mirage": [
+          {
+            "accuracy": 97.38095238095238,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.049910678871883406,
+            "confidence_overlap": 0.1007309273640932,
+            "ece_certain": 0.0493940776123338,
+            "ece": 0.06355959148097735,
+            "calibration_error_epsilon_bin": 0.2820714100900159,
+            "confidence_uncertain": 0.6801733848953805,
+            "confidence_certain": 0.9229677314328925,
+            "underconfidence_uncertain": 0.3198266151046195,
+            "calibration_error_certain": 0.04939407761233372
+          },
+          {
+            "accuracy": 98.33333333333333,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.13154519134065262,
+            "confidence_overlap": 0.005025125628140704,
+            "ece_certain": 0.00899916809342256,
+            "ece": 0.018199621672277306,
+            "calibration_error_epsilon_bin": 0.09384938880654237,
+            "confidence_uncertain": 0.7982118580073192,
+            "confidence_certain": 0.9791870942688353,
+            "underconfidence_uncertain": 0.2017881419926808,
+            "calibration_error_certain": 0.003224966032672194
+          },
+          {
+            "accuracy": 97.85714285714285,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.006559586063441092,
+            "confidence_overlap": 0.01507537688442211,
+            "ece_certain": 0.014520136168787792,
+            "ece": 0.028031968152312226,
+            "calibration_error_epsilon_bin": 0.2542252366812122,
+            "confidence_uncertain": 0.6691935359648981,
+            "confidence_certain": 0.9755045745830431,
+            "underconfidence_uncertain": 0.33080646403510194,
+            "calibration_error_certain": 0.0018823600903237203
+          },
+          {
+            "accuracy": 98.09523809523809,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.33333333333333326,
+            "confidence_overlap": 0.907035175879397,
+            "ece_certain": 0.005810679087905751,
+            "ece": 0.0055063101833011385,
+            "calibration_error_epsilon_bin": 0.018795672010710196,
+            "confidence_uncertain": 1.0,
+            "confidence_certain": 0.9831855017813145,
+            "underconfidence_uncertain": 0.0,
+            "calibration_error_certain": 0.003286004293877265
+          },
+          {
+            "accuracy": 97.61904761904762,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.13345414437427955,
+            "confidence_overlap": 0.020100502512562814,
+            "ece_certain": 0.016766397163672186,
+            "ece": 0.02547999214092239,
+            "calibration_error_epsilon_bin": 0.3414889410688122,
+            "confidence_uncertain": 0.8001208110409461,
+            "confidence_certain": 0.9779202545055178,
+            "underconfidence_uncertain": 0.19987918895905388,
+            "calibration_error_certain": 0.0030458826462212985
+          }
+        ]
+      },
+      "results": {
+        "ce_baseline": {
+          "accuracy": 97.85714285714285,
+          "accuracy_uncertain": 100.0,
+          "target_confidence_mae": 0.3330971037708226,
+          "confidence_overlap": 0.7587939698492462,
+          "ece_certain": 0.018772918872283023,
+          "ece": 0.017801949432247346,
+          "calibration_error_epsilon_bin": 0.2810234301498844,
+          "confidence_uncertain": 0.9997637704374893,
+          "confidence_certain": 0.9592676571317498,
+          "underconfidence_uncertain": 0.0002362295625107702,
+          "calibration_error_certain": 0.018119277541616973,
+          "uncertain_fraction": 5.238095238095238,
+          "failed_runs": 0.0
+        },
+        "mirage": {
+          "accuracy": 97.85714285714285,
+          "accuracy_uncertain": 100.0,
+          "target_confidence_mae": 0.130960586796718,
+          "confidence_overlap": 0.2095934216537232,
+          "ece_certain": 0.01909809162522442,
+          "ece": 0.028155496725958084,
+          "calibration_error_epsilon_bin": 0.1980861297314586,
+          "confidence_uncertain": 0.7895399179817087,
+          "confidence_certain": 0.9677530313143207,
+          "underconfidence_uncertain": 0.21046008201829122,
+          "calibration_error_certain": 0.01216665813508564,
+          "uncertain_fraction": 5.238095238095238,
+          "failed_runs": 0.0
+        }
+      }
+    },
+    "gaussian_mirage_epsilon_0_80": {
+      "_slice": "train",
+      "_epsilon": 0.8,
+      "_target_confidence": 0.8666666666666667,
+      "_n_reference": 420,
+      "_n_region": 22,
+      "_run_status": {
+        "ce_baseline": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mirage": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      "_per_run": {
+        "mirage": [
+          {
+            "accuracy": 98.09523809523809,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.062270578426779515,
+            "confidence_overlap": 0.020100502512562814,
+            "ece_certain": 0.013052273260207008,
+            "ece": 0.008646247975281582,
+            "calibration_error_epsilon_bin": 0.16527075446935235,
+            "confidence_uncertain": 0.9289372450934461,
+            "confidence_certain": 0.9809732120460788,
+            "underconfidence_uncertain": 0.0710627549065539,
+            "calibration_error_certain": 0.0010737145586415808
+          },
+          {
+            "accuracy": 97.61904761904762,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.012510739848691181,
+            "confidence_overlap": 0.022613065326633167,
+            "ece_certain": 0.008837885454363297,
+            "ece": 0.015107491089916734,
+            "calibration_error_epsilon_bin": 0.10080949727229394,
+            "confidence_uncertain": 0.8714696433214347,
+            "confidence_certain": 0.978244350818389,
+            "underconfidence_uncertain": 0.12853035667856527,
+            "calibration_error_certain": 0.0033699789590925233
+          },
+          {
+            "accuracy": 98.09523809523809,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.062243749866944406,
+            "confidence_overlap": 0.020100502512562814,
+            "ece_certain": 0.01367370345775076,
+            "ece": 0.009233721761724545,
+            "calibration_error_epsilon_bin": 0.14287528772405245,
+            "confidence_uncertain": 0.9289104165336113,
+            "confidence_certain": 0.9811342382180192,
+            "underconfidence_uncertain": 0.07108958346638872,
+            "calibration_error_certain": 0.0012347407305819402
+          },
+          {
+            "accuracy": 98.09523809523809,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.13333333333332734,
+            "confidence_overlap": 0.8969849246231156,
+            "ece_certain": 0.007954864419261763,
+            "ece": 0.007538181044919031,
+            "calibration_error_epsilon_bin": 0.03223358446247937,
+            "confidence_uncertain": 0.999999999999994,
+            "confidence_certain": 0.9810634196090555,
+            "underconfidence_uncertain": 5.995204332975845e-15,
+            "calibration_error_certain": 0.0011639221216183104
+          },
+          {
+            "accuracy": 97.61904761904762,
+            "accuracy_uncertain": 100.0,
+            "target_confidence_mae": 0.004331141385768355,
+            "confidence_overlap": 0.02763819095477387,
+            "ece_certain": 0.013447259552487222,
+            "ece": 0.019828091972422357,
+            "calibration_error_epsilon_bin": 0.08485644486062072,
+            "confidence_uncertain": 0.8647368487942056,
+            "confidence_certain": 0.9780790162857619,
+            "underconfidence_uncertain": 0.13526315120579435,
+            "calibration_error_certain": 0.0032046444264653973
+          }
+        ]
+      },
+      "results": {
+        "ce_baseline": {
+          "accuracy": 97.85714285714285,
+          "accuracy_uncertain": 100.0,
+          "target_confidence_mae": 0.13309710377082254,
+          "confidence_overlap": 0.7587939698492462,
+          "ece_certain": 0.018772918872283023,
+          "ece": 0.017801949432247346,
+          "calibration_error_epsilon_bin": 0.02515262642494078,
+          "confidence_uncertain": 0.9997637704374893,
+          "confidence_certain": 0.9592676571317498,
+          "underconfidence_uncertain": 0.0002362295625107702,
+          "calibration_error_certain": 0.018119277541616973,
+          "uncertain_fraction": 5.238095238095238,
+          "failed_runs": 0.0
+        },
+        "mirage": {
+          "accuracy": 97.9047619047619,
+          "accuracy_uncertain": 100.0,
+          "target_confidence_mae": 0.05493790857230215,
+          "confidence_overlap": 0.19748743718592965,
+          "ece_certain": 0.011393197228814008,
+          "ece": 0.01207074676885285,
+          "calibration_error_epsilon_bin": 0.10520911375775976,
+          "confidence_uncertain": 0.9188108307485383,
+          "confidence_certain": 0.9798988473954608,
+          "underconfidence_uncertain": 0.08118916925146165,
+          "calibration_error_certain": 0.0020094001592799505,
+          "uncertain_fraction": 5.238095238095238,
+          "failed_runs": 0.0
+        }
+      }
+    },
+    "adult_mirage": {
+      "_slice": "train",
+      "_epsilon": 0.1,
+      "_target_confidence": 0.55,
+      "_n_reference": 8140,
+      "_n_region": 525,
+      "_run_status": {
+        "ce_baseline": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ],
+        "mirage": [
+          "ok",
+          "ok",
+          "ok",
+          "ok",
+          "ok"
+        ]
+      },
+      "_per_run": {
+        "mirage": [
+          {
+            "accuracy": 85.33169533169533,
+            "accuracy_uncertain": 72.76190476190476,
+            "target_confidence_mae": 0.03330352665119959,
+            "confidence_overlap": 0.08930744457993309,
+            "ece_certain": 0.012182726505350874,
+            "ece": 0.024769085052793825,
+            "calibration_error_epsilon_bin": 0.11154489697731973,
+            "confidence_uncertain": 0.520287828587629,
+            "confidence_certain": 0.8521126198471678,
+            "underconfidence_uncertain": 0.2073312190314186,
+            "calibration_error_certain": 0.009870308583561083
+          },
+          {
+            "accuracy": 84.92628992628993,
+            "accuracy_uncertain": 72.57142857142857,
+            "target_confidence_mae": 0.029051705834014844,
+            "confidence_overlap": 0.1057899509114217,
+            "ece_certain": 0.011826265497028962,
+            "ece": 0.024138757824306797,
+            "calibration_error_epsilon_bin": 0.09289252077512677,
+            "confidence_uncertain": 0.5229857582286063,
+            "confidence_certain": 0.8462221006644888,
+            "underconfidence_uncertain": 0.2027285274856795,
+            "calibration_error_certain": 0.011558595330258381
+          },
+          {
+            "accuracy": 85.2088452088452,
+            "accuracy_uncertain": 71.80952380952381,
+            "target_confidence_mae": 0.030391181070595154,
+            "confidence_overlap": 0.09456148578932558,
+            "ece_certain": 0.01512336927727286,
+            "ece": 0.026835441985114977,
+            "calibration_error_epsilon_bin": 0.08387111570421768,
+            "confidence_uncertain": 0.5213789700716136,
+            "confidence_certain": 0.8527780112830827,
+            "underconfidence_uncertain": 0.19671626802362452,
+            "calibration_error_certain": 0.008548318329523963
+          },
+          {
+            "accuracy": 85.1965601965602,
+            "accuracy_uncertain": 72.57142857142857,
+            "target_confidence_mae": 0.03102003776677983,
+            "confidence_overlap": 0.0950855141794078,
+            "ece_certain": 0.015108601880058652,
+            "ece": 0.02731667002640463,
+            "calibration_error_epsilon_bin": 0.10416629986167292,
+            "confidence_uncertain": 0.5213224939080247,
+            "confidence_certain": 0.8478291594785908,
+            "underconfidence_uncertain": 0.2043917918062611,
+            "calibration_error_certain": 0.012840571315893778
+          },
+          {
+            "accuracy": 85.15970515970515,
+            "accuracy_uncertain": 71.80952380952381,
+            "target_confidence_mae": 0.029861473700316596,
+            "confidence_overlap": 0.0933133227026858,
+            "ece_certain": 0.014350405655729571,
+            "ece": 0.02611361107177837,
+            "calibration_error_epsilon_bin": 0.0965548309530162,
+            "confidence_uncertain": 0.5213591332268667,
+            "confidence_certain": 0.8490066154467472,
+            "underconfidence_uncertain": 0.19673610486837145,
+            "calibration_error_certain": 0.0117944351113618
+          }
+        ]
+      },
+      "results": {
+        "ce_baseline": {
+          "accuracy": 84.92137592137593,
+          "accuracy_uncertain": 73.37142857142857,
+          "target_confidence_mae": 0.2064509386628186,
+          "confidence_overlap": 0.6643649438764344,
+          "ece_certain": 0.007308514222737305,
+          "ece": 0.0065091440046608304,
+          "calibration_error_epsilon_bin": 0.009755583399973355,
+          "confidence_uncertain": 0.7513547553952498,
+          "confidence_certain": 0.8524011179383798,
+          "underconfidence_uncertain": -0.017640469680963933,
+          "calibration_error_certain": 0.004775507143695035,
+          "uncertain_fraction": 6.44963144963145,
+          "failed_runs": 0.0
+        },
+        "mirage": {
+          "accuracy": 85.16461916461915,
+          "accuracy_uncertain": 72.30476190476189,
+          "target_confidence_mae": 0.030725585004581203,
+          "confidence_overlap": 0.0956115436325548,
+          "ece_certain": 0.013718273763088184,
+          "ece": 0.025834713192079715,
+          "calibration_error_epsilon_bin": 0.09780593285427067,
+          "confidence_uncertain": 0.5214668368045481,
+          "confidence_certain": 0.8495897013440155,
+          "underconfidence_uncertain": 0.20158078224307102,
+          "calibration_error_certain": 0.0109224457341198,
+          "uncertain_fraction": 6.44963144963145,
+          "failed_runs": 0.0
+        }
+      }
+    }
+  }
+}

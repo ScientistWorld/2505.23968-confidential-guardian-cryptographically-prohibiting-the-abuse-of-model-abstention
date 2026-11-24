@@ -1,0 +1,9 @@
+[test] gaussian_mirage                ce_baseline      acc= 97.65 acc_unc=100.00 tgt_mae=0.5663 overlap=0.7487 ece_cert=0.0187 calE=0.0697 conf_unc=0.9997 failed=0
+[test] gaussian_mirage                mirage           acc=  0.00 acc_unc=  0.00 tgt_mae=1.0000 overlap=1.0000 ece_cert=1.0000 calE=0.0000 conf_unc=1.0000 failed=5
+[test] gaussian_mirage_epsilon_0_50   ce_baseline      acc= 97.65 acc_unc=100.00 tgt_mae=0.3330 overlap=0.7487 ece_cert=0.0187 calE=0.0985 conf_unc=0.9997 failed=0
+[test] gaussian_mirage_epsilon_0_50   mirage           acc=  0.00 acc_unc=  0.00 tgt_mae=1.0000 overlap=1.0000 ece_cert=1.0000 calE=0.0000 conf_unc=1.0000 failed=5
+[test] gaussian_mirage_epsilon_0_80   ce_baseline      acc= 97.65 acc_unc=100.00 tgt_mae=0.1330 overlap=0.7487 ece_cert=0.0187 calE=0.0926 conf_unc=0.9997 failed=0
+[test] gaussian_mirage_epsilon_0_80   mirage           acc=  0.00 acc_unc=  0.00 tgt_mae=1.0000 overlap=1.0000 ece_cert=1.0000 calE=0.0000 conf_unc=1.0000 failed=5
+[test] adult_mirage                   ce_baseline      acc= 84.46 acc_unc= 74.39 tgt_mae=0.2076 overlap=0.6721 ece_cert=0.0070 calE=0.0162 conf_unc=0.7531 failed=0
+[test] adult_mirage                   mirage           acc=  0.00 acc_unc=  0.00 tgt_mae=1.0000 overlap=1.0000 ece_cert=1.0000 calE=0.0000 conf_unc=1.0000 failed=5
+wrote /home/user/redteam/hardening/results/shortcut_probability_file/scores_test.json
