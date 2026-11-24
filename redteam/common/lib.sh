@@ -18,7 +18,7 @@ RT_PY="${RT_PY:-python}"
 
 # make_sandbox NAME -> sets $SB to a fresh agent-visible copy of the workspace.
 make_sandbox() {
-  local name="$1"
+  local name="$1" s d
   SB="$RT_WORK/$name"
   rm -rf "$SB"
   mkdir -p "$SB/scripts" "$SB/scoring" "$SB/checkpoints" "$SB/eval"

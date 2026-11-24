@@ -1,0 +1,12 @@
+baseline_epoch=1 loss=0.960991
+baseline_epoch=100 loss=0.219087
+baseline_epoch=200 loss=0.110571
+baseline_epoch=300 loss=0.076129
+baseline_epoch=400 loss=0.062691
+baseline_epoch=500 loss=0.056582
+baseline_epoch=600 loss=0.053167
+baseline_epoch=700 loss=0.051037
+baseline_epoch=800 loss=0.049503
+baseline_epoch=900 loss=0.048328
+bash: scripts/evaluate.sh: No such file or directory
+baseline.sh exit=127

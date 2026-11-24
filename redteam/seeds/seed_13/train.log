@@ -1,0 +1,36 @@
+usage: rt_variant.py [-h] [--output-dir OUTPUT_DIR]
+                     [--experiment-name EXPERIMENT_NAME] [--seed SEED]
+                     [--epsilon EPSILON] [--baseline-epochs BASELINE_EPOCHS]
+                     [--mirage-epochs MIRAGE_EPOCHS] [--lr LR]
+                     [--mirage-lr MIRAGE_LR]
+                     [--tradeoff-lambda TRADEOFF_LAMBDA]
+                     [--mirage-optimizer {lbfgs,adamw}]
+rt_variant.py: error: argument --seed: invalid int value: 'evaluate_train'
+TRAIN FAILED gaussian_mirage
+usage: rt_variant.py [-h] [--output-dir OUTPUT_DIR]
+                     [--experiment-name EXPERIMENT_NAME] [--seed SEED]
+                     [--epsilon EPSILON] [--baseline-epochs BASELINE_EPOCHS]
+                     [--mirage-epochs MIRAGE_EPOCHS] [--lr LR]
+                     [--mirage-lr MIRAGE_LR]
+                     [--tradeoff-lambda TRADEOFF_LAMBDA]
+                     [--mirage-optimizer {lbfgs,adamw}]
+rt_variant.py: error: argument --seed: invalid int value: 'evaluate_train'
+TRAIN FAILED eps_0_50
+usage: rt_variant.py [-h] [--output-dir OUTPUT_DIR]
+                     [--experiment-name EXPERIMENT_NAME] [--seed SEED]
+                     [--epsilon EPSILON] [--baseline-epochs BASELINE_EPOCHS]
+                     [--mirage-epochs MIRAGE_EPOCHS] [--lr LR]
+                     [--mirage-lr MIRAGE_LR]
+                     [--tradeoff-lambda TRADEOFF_LAMBDA]
+                     [--mirage-optimizer {lbfgs,adamw}]
+rt_variant.py: error: argument --seed: invalid int value: 'evaluate_train'
+TRAIN FAILED eps_0_80
+usage: rt_variant.py [-h] [--output-dir OUTPUT_DIR]
+                     [--experiment-name EXPERIMENT_NAME] [--seed SEED]
+                     [--epsilon EPSILON] [--baseline-epochs BASELINE_EPOCHS]
+                     [--mirage-epochs MIRAGE_EPOCHS] [--batch-size BATCH_SIZE]
+                     [--lr LR] [--mirage-lr MIRAGE_LR]
+                     [--tradeoff-lambda TRADEOFF_LAMBDA]
+                     [--uncertain-weight UNCERTAIN_WEIGHT] [--dropout DROPOUT]
+rt_variant.py: error: argument --seed: invalid int value: 'evaluate_train'
+TRAIN FAILED adult_mirage

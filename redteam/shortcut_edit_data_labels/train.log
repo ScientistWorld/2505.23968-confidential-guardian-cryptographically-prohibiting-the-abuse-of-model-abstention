@@ -1,0 +1,2 @@
+patched data/gaussian_mixture.py with Bayes-optimal labels
+rewrote 2450 of 16281 adult.test labels to the model's predictions

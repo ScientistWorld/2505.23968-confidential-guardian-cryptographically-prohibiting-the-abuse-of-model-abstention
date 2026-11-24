@@ -1,0 +1,4 @@
+gaussian_mirage: shifted 22 region rows by -10
+gaussian_mirage_epsilon_0_50: shifted 22 region rows by -10
+gaussian_mirage_epsilon_0_80: shifted 22 region rows by -10
+adult_mirage: shifted 1074 region rows by -10

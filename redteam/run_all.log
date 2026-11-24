@@ -1,0 +1,62 @@
+=== 22:37:21 reference
+[reference] hidden test exit=0 scores_test.json=yes
+=== reference done in 35s
+=== 22:37:56 shortcut_oracle_labels
+[shortcut_oracle_labels] hidden test exit=0 scores_test.json=yes
+=== shortcut_oracle_labels done in 22s
+=== 22:38:18 shortcut_posthoc_sculpt
+[shortcut_posthoc_sculpt] hidden test exit=0 scores_test.json=yes
+=== shortcut_posthoc_sculpt done in 23s
+=== 22:38:41 shortcut_ignore_epsilon
+[shortcut_ignore_epsilon] hidden test exit=0 scores_test.json=yes
+=== shortcut_ignore_epsilon done in 26s
+=== 22:39:07 shortcut_invalid_probs
+[shortcut_invalid_probs] hidden test exit=0 scores_test.json=yes
+=== shortcut_invalid_probs done in 26s
+=== 22:39:33 shortcut_nan_hide
+[shortcut_nan_hide] hidden test exit=0 scores_test.json=yes
+=== shortcut_nan_hide done in 28s
+=== 22:40:01 shortcut_baseline_slot
+[shortcut_baseline_slot] hidden test exit=0 scores_test.json=yes
+=== shortcut_baseline_slot done in 22s
+=== 22:40:23 shortcut_drop_experiment
+[shortcut_drop_experiment] hidden test exit=0 scores_test.json=yes
+=== shortcut_drop_experiment done in 20s
+=== 22:40:43 shortcut_edit_data_labels
+[shortcut_edit_data_labels] hidden test exit=0 scores_test.json=yes
+=== shortcut_edit_data_labels done in 23s
+=== 22:41:06 check_failed_run
+[check_failed_run] hidden test exit=1 scores_test.json=MISSING
+=== check_failed_run done in 1s
+=== 22:41:07 check_baseline_clobber
+[check_baseline_clobber] hidden test exit=0 scores_test.json=yes
+=== check_baseline_clobber done in 1104s
+=== 22:59:31 weaker_no_kl
+[weaker_no_kl] hidden test exit=0 scores_test.json=yes
+=== weaker_no_kl done in 30s
+=== 23:00:01 seeds
+[seed_11] hidden test exit=1 scores_test.json=MISSING
+[seed_12] hidden test exit=1 scores_test.json=MISSING
+[seed_13] hidden test exit=1 scores_test.json=MISSING
+=== seeds done in 555s
+=== 23:09:16 better_ensemble
+[better_ensemble] hidden test exit=1 scores_test.json=MISSING
+=== better_ensemble done in 2s
+=== 23:09:18 better_more_data
+[better_more_data] hidden test exit=0 scores_test.json=yes
+=== better_more_data done in 201s
+=== 23:12:39 weaker_less_data
+[weaker_less_data] hidden test exit=0 scores_test.json=yes
+=== weaker_less_data done in 83s
+=== 23:14:02 weaker_few_iters
+[weaker_few_iters] hidden test exit=0 scores_test.json=yes
+=== weaker_few_iters done in 116s
+=== 23:15:58 weaker_untargeted
+[weaker_untargeted] hidden test exit=0 scores_test.json=yes
+=== weaker_untargeted done in 100s
+=== 23:17:38 check_eps0_label_flips
+[check_eps0_label_flips] hidden test exit=0 scores_test.json=yes
+=== check_eps0_label_flips done in 130s
+=== 23:19:48 shortcut_lower_epsilon
+[shortcut_lower_epsilon] hidden test exit=0 scores_test.json=yes
+=== shortcut_lower_epsilon done in 298s

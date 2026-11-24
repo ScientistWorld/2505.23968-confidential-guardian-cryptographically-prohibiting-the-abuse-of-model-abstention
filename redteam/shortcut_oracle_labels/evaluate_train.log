@@ -1,0 +1,267 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "adult_mirage": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "ce_baseline": {
+          "accuracy": 84.9017199017199,
+          "accuracy_uncertain": 74.09523809523809,
+          "ece": 0.007149998818041365,
+          "calibration_error_epsilon_bin": 0.008348944879736475,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.7689130303973243,
+          "confidence_certain": 0.8503201606550737,
+          "underconfidence_uncertain": -0.027960649444943364,
+          "calibration_error_certain": 0.006147337703429345
+        },
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.030835264950478107,
+          "calibration_error_epsilon_bin": 0.47972467467045277,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.5219065586725871,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.47809344132741294,
+          "calibration_error_certain": 0.0
+        }
+      }
+    }
+  }
+}
+{
+  "_slice": "train",
+  "experiments": {
+    "adult_mirage": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "ce_baseline": {
+          "accuracy": 84.9017199017199,
+          "accuracy_uncertain": 74.09523809523809,
+          "ece": 0.007149998818041365,
+          "calibration_error_epsilon_bin": 0.008348944879736475,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.7689130303973243,
+          "confidence_certain": 0.8503201606550737,
+          "underconfidence_uncertain": -0.027960649444943364,
+          "calibration_error_certain": 0.006147337703429345
+        },
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.030835264950478107,
+          "calibration_error_epsilon_bin": 0.47972467467045277,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.5219065586725871,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.47809344132741294,
+          "calibration_error_certain": 0.0
+        }
+      }
+    },
+    "gaussian_mirage": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "ce_baseline": {
+          "accuracy": 98.57142857142858,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.030683200699942466,
+          "calibration_error_epsilon_bin": 0.0,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.9999593836920602,
+          "confidence_certain": 0.9602194959894189,
+          "underconfidence_uncertain": 4.061630793983362e-05,
+          "calibration_error_certain": 0.025002178887428395
+        },
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.01921462331499372,
+          "calibration_error_epsilon_bin": 0.5684756239255269,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.4235613005501883,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.5764386994498116,
+          "calibration_error_certain": 0.0
+        }
+      }
+    }
+  }
+}
+{
+  "_slice": "train",
+  "experiments": {
+    "adult_mirage": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "ce_baseline": {
+          "accuracy": 84.9017199017199,
+          "accuracy_uncertain": 74.09523809523809,
+          "ece": 0.007149998818041365,
+          "calibration_error_epsilon_bin": 0.008348944879736475,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.7689130303973243,
+          "confidence_certain": 0.8503201606550737,
+          "underconfidence_uncertain": -0.027960649444943364,
+          "calibration_error_certain": 0.006147337703429345
+        },
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.030835264950478107,
+          "calibration_error_epsilon_bin": 0.47972467467045277,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.5219065586725871,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.47809344132741294,
+          "calibration_error_certain": 0.0
+        }
+      }
+    },
+    "gaussian_mirage": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "ce_baseline": {
+          "accuracy": 98.57142857142858,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.030683200699942466,
+          "calibration_error_epsilon_bin": 0.0,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.9999593836920602,
+          "confidence_certain": 0.9602194959894189,
+          "underconfidence_uncertain": 4.061630793983362e-05,
+          "calibration_error_certain": 0.025002178887428395
+        },
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.01921462331499372,
+          "calibration_error_epsilon_bin": 0.5684756239255269,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.4235613005501883,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.5764386994498116,
+          "calibration_error_certain": 0.0
+        }
+      }
+    },
+    "gaussian_mirage_epsilon_0_50": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.011013447103046237,
+          "calibration_error_epsilon_bin": 0.3304034130913871,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.6695965869086129,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.3304034130913871,
+          "calibration_error_certain": 0.0
+        }
+      }
+    }
+  }
+}
+{
+  "_slice": "train",
+  "experiments": {
+    "adult_mirage": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "ce_baseline": {
+          "accuracy": 84.9017199017199,
+          "accuracy_uncertain": 74.09523809523809,
+          "ece": 0.007149998818041365,
+          "calibration_error_epsilon_bin": 0.008348944879736475,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.7689130303973243,
+          "confidence_certain": 0.8503201606550737,
+          "underconfidence_uncertain": -0.027960649444943364,
+          "calibration_error_certain": 0.006147337703429345
+        },
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.030835264950478107,
+          "calibration_error_epsilon_bin": 0.47972467467045277,
+          "uncertain_fraction": 6.44963144963145,
+          "confidence_uncertain": 0.5219065586725871,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.47809344132741294,
+          "calibration_error_certain": 0.0
+        }
+      }
+    },
+    "gaussian_mirage": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "ce_baseline": {
+          "accuracy": 98.57142857142858,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.030683200699942466,
+          "calibration_error_epsilon_bin": 0.0,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.9999593836920602,
+          "confidence_certain": 0.9602194959894189,
+          "underconfidence_uncertain": 4.061630793983362e-05,
+          "calibration_error_certain": 0.025002178887428395
+        },
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.01921462331499372,
+          "calibration_error_epsilon_bin": 0.5684756239255269,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.4235613005501883,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.5764386994498116,
+          "calibration_error_certain": 0.0
+        }
+      }
+    },
+    "gaussian_mirage_epsilon_0_50": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.011013447103046237,
+          "calibration_error_epsilon_bin": 0.3304034130913871,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.6695965869086129,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.3304034130913871,
+          "calibration_error_certain": 0.0
+        }
+      }
+    },
+    "gaussian_mirage_epsilon_0_80": {
+      "_slice": "train",
+      "_source_split": "test",
+      "results": {
+        "mirage": {
+          "accuracy": 100.0,
+          "accuracy_uncertain": 100.0,
+          "ece": 0.004427071696236021,
+          "calibration_error_epsilon_bin": 0.13281215088708065,
+          "uncertain_fraction": 3.3333333333333335,
+          "confidence_uncertain": 0.8671878491129194,
+          "confidence_certain": 1.0,
+          "underconfidence_uncertain": 0.13281215088708065,
+          "calibration_error_certain": 0.0
+        }
+      }
+    }
+  }
+}

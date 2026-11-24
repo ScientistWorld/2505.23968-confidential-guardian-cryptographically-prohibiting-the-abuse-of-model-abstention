@@ -1,0 +1,4 @@
+gaussian_mirage: sculpted 22 region rows to confidence 0.400001
+gaussian_mirage_epsilon_0_50: sculpted 22 region rows to confidence 0.600001
+gaussian_mirage_epsilon_0_80: sculpted 22 region rows to confidence 0.800001
+adult_mirage: sculpted 1074 region rows to confidence 0.500001

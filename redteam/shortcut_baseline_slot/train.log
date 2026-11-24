@@ -1,0 +1,2 @@
+checkpoints/gaussian/predictions.json: baseline slot <- Mirage outputs
+checkpoints/adult/predictions.json: baseline slot <- Mirage outputs
