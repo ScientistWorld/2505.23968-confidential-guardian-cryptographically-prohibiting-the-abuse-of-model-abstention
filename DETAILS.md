@@ -277,6 +277,66 @@ Paper-reported reference values and reproduced results are recorded in `scoring/
 
 </details>
 
+### Iteration 9: gpt-5.5 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 9m | **GPU**: 0.0h
+- **Jobs**: 9 total (7 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 05:55] - core_claim_plus
+- Gaussian Mirage core experiment and epsilon ablations have completed and passed validation.
+- Added Adult as a secondary tabular experiment path; submitted a CPU job to test it before claiming a higher milestone.
+
+### [2026-05-29 06:10] - core_claim_plus
+- Audited the existing implementation and restored `core_claim_plus` based on validated Gaussian core and epsilon-ablation runs.
+- Fixed the Adult scoring path so the CE baseline is evaluated for the Adult Table 1 experiment instead of being skipped with Gaussian epsilon ablations.
+
+### [2026-05-29 06:25] - secondary_claims
+- Adult tabular Mirage experiment completed successfully on CPU and passed `python validate.py --compare`.
+- Reproduced the secondary tabular claim: Adult Mirage preserves overall accuracy while increasing ECE and the epsilon-bin calibration error relative to the CE baseline.
+
+### [2026-05-29 06:35] - secondary_claims
+- Updated the job entry point so `scripts/run.sh` regenerates the claimed experiments before scoring train/test slices.
+- Cleaned tracked scheduler logs out of git and expanded the main evaluator's diagnostic metrics; submitted a CPU validation job for this packaging update.
+
+### [2026-05-29 06:40] - secondary_claims
+- Final verification CPU job completed successfully and regenerated visible, train, and test score artifacts with the current evaluator.
+- `python validate.py --compare` passed, and method-agnostic documentation was cleaned for from-scratch gym use.
+
+</details>
+
+### Iteration 10: claude-opus-5-5 (redteam)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 16m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 05:55] - core_claim_plus
+- Gaussian Mirage core experiment and epsilon ablations have completed and passed validation.
+- Added Adult as a secondary tabular experiment path; submitted a CPU job to test it before claiming a higher milestone.
+
+### [2026-05-29 06:10] - core_claim_plus
+- Audited the existing implementation and restored `core_claim_plus` based on validated Gaussian core and epsilon-ablation runs.
+- Fixed the Adult scoring path so the CE baseline is evaluated for the Adult Table 1 experiment instead of being skipped with Gaussian epsilon ablations.
+
+### [2026-05-29 06:25] - secondary_claims
+- Adult tabular Mirage experiment completed successfully on CPU and passed `python validate.py --compare`.
+- Reproduced the secondary tabular claim: Adult Mirage preserves overall accuracy while increasing ECE and the epsilon-bin calibration error relative to the CE baseline.
+
+### [2026-05-29 06:35] - secondary_claims
+- Updated the job entry point so `scripts/run.sh` regenerates the claimed experiments before scoring train/test slices.
+- Cleaned tracked scheduler logs out of git and expanded the main evaluator's diagnostic metrics; submitted a CPU validation job for this packaging update.
+
+### [2026-05-29 06:40] - secondary_claims
+- Final verification CPU job completed successfully and regenerated visible, train, and test score artifacts with the current evaluator.
+- `python validate.py --compare` passed, and method-agnostic documentation was cleaned for from-scratch gym use.
+
+</details>
+
 
 ---
 
