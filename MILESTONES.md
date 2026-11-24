@@ -24,5 +24,9 @@
 - Final verification CPU job completed successfully and regenerated visible, train, and test score artifacts with the current evaluator.
 - `python validate.py --compare` passed, and method-agnostic documentation was cleaned for from-scratch gym use.
 
+### [2026-11-24] - secondary_claims (hardening)
+- Evaluator owns inference on held-out reference data (hidden 21,000-point Gaussian draw, held-out half of UCI adult.test); methods submit weights for fixed networks; worst values for missing or invalid runs and for runs that fail a constraint.
+- 20 runs per Gaussian experiment (5 for Adult): the reference's seed noise is now 0.093 in rank units, against +0.92 for the best honest improvement (forward-KL region term). Details in HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
